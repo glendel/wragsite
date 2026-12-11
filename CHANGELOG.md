@@ -1,0 +1,15 @@
+# Changelog
+
+Notable changes to Wragsite are documented here. This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Release versioning follows [Semantic Versioning](https://semver.org/), with the initial-development policy described in CONTRIBUTING.md.
+
+## [Unreleased]
+
+### Added
+
+- Node.js ESM foundation with ESLint, dependency lockfile, and a combined check command.
+- Clone-based framework/website ownership boundaries and assistant entry points.
+- Architecture and workflows covering multilingual static publishing, Markdown companions, llms.txt, and llms-full.txt. These publishing features are specified, not implemented.
+- Help-only CLI with explicit failure for unsupported arguments.
+- Automated CLI contract tests and Windows/Linux CI configuration.
+- MIT license, contribution guidelines, and documented compatibility expectations.
+- UTF-8/LF editor defaults, Git text attributes, and Linux-compatible development guidance.

@@ -1,0 +1,25 @@
+{
+  "name": "wragsite",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Glendel Joubert Fyne Acosta <glendeljfyne@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/glendel/wragsite.git"
+  },
+  "description": "A foundation for AI-assisted, information-first static website publishing.",
+  "type": "module",
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
+  "scripts": {
+    "help": "node framework/cli.js --help",
+    "lint": "eslint .",
+    "test": "node --test",
+    "check": "npm run lint && npm test"
+  },
+  "devDependencies": {
+    "eslint": "^10.17.0"
+  }
+}
