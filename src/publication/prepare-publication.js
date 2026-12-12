@@ -10,6 +10,7 @@ export function preparePublicationFromSnapshot(prepared) {
   const exports = discoveryExports(prepared, inventory);
   const artifact = { ...rendered, stage: 'publication', inventory,
     origin: prepared.project.config.origin,
+    basePath: prepared.project.config.basePath,
     files: [...rendered.files, ...exports.files], warnings: [...rendered.warnings, ...exports.warnings] };
   artifact.validation = validatePublication(prepared, artifact);
   artifact.deferred = artifact.validation.deferred;

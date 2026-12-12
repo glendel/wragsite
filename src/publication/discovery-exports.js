@@ -2,6 +2,7 @@ import { Buffer } from 'node:buffer';
 import { DOMImplementation, XMLSerializer } from '@xmldom/xmldom';
 import { inspectPage } from '../project/open-project.js';
 import { fail } from '../project/diagnostics.js';
+import { publicPath, publicUrl } from '../project/public-urls.js';
 import { aggregateBody } from './markdown-document.js';
 
 export const SITEMAP_NS = 'http://www.sitemaps.org/schemas/sitemap/0.9';
@@ -52,13 +53,13 @@ function sitemap(records) {
 
 export function discoveryExports(prepared, records = publicationInventory(prepared)) {
   const { project } = prepared;
-  const origin = project.config.origin;
+  const url = (relative) => publicUrl(project.config, relative);
   const name = markdownText(project.config.site.name);
   const summary = markdownText(project.shared[project.languages.defaultLocale].summary);
   const compact = [`# ${name}`, '', `> ${summary}`, '', '## Resources', '',
-    `- [Full content](${origin}/llms-full.txt)`, `- [Sitemap](${origin}/sitemap.xml)`];
+    `- [Full content](${url('llms-full.txt')})`, `- [Sitemap](${url('sitemap.xml')})`];
   if (project.config.site.repositoryUrl) compact.push(`- [Repository](${project.config.site.repositoryUrl})`);
-  const full = [`# ${name}`, '', `> ${summary}`, '', `[Content index](${origin}/llms.txt)`, '', '## Contents', ''];
+  const full = [`# ${name}`, '', `> ${summary}`, '', `[Content index](${url('llms.txt')})`, '', '## Contents', ''];
   for (const record of records) full.push(`- [${markdownText(record.title)} (${record.locale})](#${record.anchor})`);
   const files = [];
   for (const { code } of project.languages.locales) {
@@ -82,11 +83,15 @@ export function discoveryExports(prepared, records = publicationInventory(prepar
   }
   const output = (kind, file, value) => files.push({ kind, path: file, bytes: Buffer.from(`${value.replace(/\r\n?/g, '\n').trimEnd()}\n`, 'utf8') });
   output('sitemap', 'sitemap.xml', sitemap(records));
-  output('robots', 'robots.txt', `User-agent: *\n${project.config.crawl === 'disallow' ? 'Disallow: /' : 'Allow: /'}\nSitemap: ${origin}/sitemap.xml`);
+  output('robots', 'robots.txt', `User-agent: *\n${project.config.crawl === 'disallow' ? 'Disallow' : 'Allow'}: ${publicPath(project.config)}\nSitemap: ${url('sitemap.xml')}`);
   output('llms', 'llms.txt', compact.join('\n'));
   output('llms-full', 'llms-full.txt', full.join('\n'));
   const fullFile = files.find((file) => file.kind === 'llms-full');
   const warnings = [];
+  if (publicPath(project.config) !== '/') warnings.push({
+    code: 'W_SUBDIRECTORY_ROBOTS', file: 'robots.txt', field: '',
+    reason: 'Only the host-root robots.txt is authoritative. Ask the host owner to merge scoped policy and the sitemap reference; do not overwrite other websites rules.',
+  });
   if (fullFile.bytes.length > (project.config.budgets?.llmsFullBytes ?? 1024 * 1024)) warnings.push({
     code: 'W_LLMS_FULL_SIZE', file: 'llms-full.txt', field: '', reason: 'Full guide exceeds its advisory byte budget; no content was truncated.',
   });

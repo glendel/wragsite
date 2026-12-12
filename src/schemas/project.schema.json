@@ -9,6 +9,7 @@
       "type": "object", "additionalProperties": false, "required": ["origin", "site"],
       "properties": {
         "origin": { "type": "string", "format": "site-origin" },
+        "basePath": { "type": "string", "format": "base-path" },
         "site": {
           "type": "object", "additionalProperties": false, "required": ["name"],
           "properties": {

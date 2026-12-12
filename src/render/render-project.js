@@ -91,7 +91,7 @@ function assertDocument(html, page, locale, context, file) {
     && meta('description').length === 1 && inHead(meta('description')[0]) && attribute(meta('description')[0], 'content') === page.content[locale].description
     && meta('viewport').length === 1 && inHead(meta('viewport')[0]) && meta('robots').length === 1 && inHead(meta('robots')[0])
     && select('a', (node) => attribute(node, 'href') === '#main' && normalized(textOf(node)) === normalized(context.site.content.labels.skipLink)).length > 0
-    && one('link', (node) => inHead(node) && attribute(node, 'type')?.toLowerCase() === 'text/markdown' && attribute(node, 'href') === `/${page.routes[locale].markdownOutput}`)
+    && one('link', (node) => inHead(node) && attribute(node, 'type')?.toLowerCase() === 'text/markdown' && attribute(node, 'href') === page.routes[locale].markdownPath)
     && one('script', (node) => inHead(node) && attribute(node, 'type')?.toLowerCase() === 'application/ld+json');
   if (!valid) fail('E_RENDER_DOCUMENT', file, '', 'Rendered page does not satisfy the mandatory document shell.', { page: page.key, locale });
   return `${serialize(dom).replace(/\r\n?/g, '\n')}\n`;
@@ -116,7 +116,7 @@ export function renderPreparedProject(prepared) {
       const labels = project.shared[code].labels;
       if (!labels) fail('E_RENDER_LABELS', project.sources.shared[code], '/labels', 'Localized rendering labels are required.', { locale: code });
       const pageAssets = prepared.pageAssets.get(`${page.key}:${code}`);
-      const context = { ...view, derived: { ...view.derived, homePath: `/${code.toLowerCase()}/` }, rendered: {} };
+      const context = { ...view, rendered: {} };
       const rendered = context.rendered;
       const paragraphs = (values) => raw(values.map((value) => `<p>${escape(value)}</p>`).join(''));
       rendered.body = paragraphs(page.content[code].body?.paragraphs ?? []);
@@ -152,7 +152,7 @@ export function renderPreparedProject(prepared) {
         `<li>${link(page.routes[target].path, project.shared[target].languageName ?? target,
           ` lang="${escape(target)}" hreflang="${escape(target)}"${target === code ? ' aria-current="page"' : ''}`)}</li>`).join('')}</ul></nav>`);
       rendered.footerLinks = raw(project.footerLinks[code].length ? listLinks(project.footerLinks[code]) : '');
-      rendered.machineLinks = raw(`<ul><li>${link(`/${page.routes[code].markdownOutput}`, labels.markdown)}</li><li>${link('/llms.txt', labels.llms)}</li><li>${link('/llms-full.txt', labels.llmsFull)}</li></ul>`);
+      rendered.machineLinks = raw(`<ul><li>${link(view.derived.markdownPath, labels.markdown)}</li><li>${link(view.derived.llmsPath, labels.llms)}</li><li>${link(view.derived.llmsFullPath, labels.llmsFull)}</li></ul>`);
       rendered.copyright = raw(project.shared[code].footer?.copyright ? `<p>${escape(project.shared[code].footer.copyright)}</p>` : '');
       rendered.metadata = metadataFragment(project, page, code, view, pageAssets);
       rendered.resources = raw((prepared.resources.get(code) ?? []).map((asset) => asset.role === 'stylesheets'

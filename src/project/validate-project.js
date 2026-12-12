@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { publicPath } from './public-urls.js';
 import { ProjectLoadError } from './diagnostics.js';
 import { openProject } from './open-project.js';
 import { parseCompanion } from './markdown.js';
@@ -93,9 +94,9 @@ async function assetsFor(project, definitions, code, issue, captureAssets, prefi
     try {
       const bytes = captureAssets ? await readBinary(root, source) : undefined;
       if (!captureAssets) await requireSourceFile(root, source);
-      paths.push({ key, definition: asset, path: `/${output}`, kind: asset.kind, scope: asset.scope,
+      paths.push({ key, definition: asset, path: publicPath(project.config, output), kind: asset.kind, scope: asset.scope,
         ownership: asset.scope === 'existing-public' ? 'preserve' : 'copy',
-        source, sourceRoot: root, output, href: `/${output}`, bytes });
+        source, sourceRoot: root, output, href: publicPath(project.config, output), bytes });
     } catch (error) {
       if (!(error instanceof ProjectLoadError)) throw error;
       issue('E_ASSET', `${field}/src`, 'Referenced local asset is missing or invalid.',
@@ -130,12 +131,12 @@ export async function prepareProject(websiteRoot, options = {}, { captureAssets 
       await template(project.root, file, issue, prepared.templates);
     }
   }
-  const targets = new Map(['/sitemap.xml', '/robots.txt', '/llms.txt', '/llms-full.txt'].map((target) => [target, 'guide']));
+  const targets = new Map(['sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt'].map((target) => [publicPath(project.config, target), 'guide']));
   for (const page of project.pages) {
     for (const route of Object.values(page.routes)) {
       targets.set(route.path, 'page');
-      targets.set(`/${route.htmlOutput}`, 'page');
-      targets.set(`/${route.markdownOutput}`, 'markdown');
+      targets.set(publicPath(project.config, route.htmlOutput), 'page');
+      targets.set(route.markdownPath, 'markdown');
     }
   }
   const companions = [];

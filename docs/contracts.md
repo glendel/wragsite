@@ -22,6 +22,8 @@ tests/cli.test.js checks this contract against real child processes. Future feat
 
 ## Project Loading
 
+Public deployment paths support an optional validated basePath (default /) independently of origin and physical output paths. See [AI-Operated Hosting Configuration](hosting-configuration.md) for URL, template, Markdown, preview, robots, and hosting ownership contracts.
+
 Slice 1 adds a read-only loadProject API, base schemas, structured ProjectLoadError diagnostics, and isolated fixtures. See [Project Loading](project-loading.md) for exact inputs, defaults, return values, error codes, and current limitations. tests/project-loader.test.js exercises the source-loading contract.
 
 ## Discovery and Inspection

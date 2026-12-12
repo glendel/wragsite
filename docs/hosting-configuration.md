@@ -1,0 +1,45 @@
+# AI-Operated Hosting Configuration
+
+Hosting is website-owned configuration, not brand-specific builder logic. A human can say "publish at https://example.org/catalog/ using Apache and .htaccess"; the assistant translates this into explicit source changes, validates them, and prepares a static artifact. No Node.js server is required on hosting.
+
+## URL Contract
+
+Set website/config/build.json:
+
+```json
+{
+  "origin": "https://example.org",
+  "basePath": "/catalog/",
+  "site": { "name": "Example" }
+}
+```
+
+origin contains only the HTTP(S) origin. basePath defaults to / and is either / or slash-delimited lowercase alphanumeric/kebab-case segments, with leading and trailing slashes. Invalid paths fail schema validation rather than being normalized silently.
+
+basePath prefixes public URLs, not physical output directories. dist/en/index.html is served at /catalog/en/; dist/assets/site.css is served at /catalog/assets/site.css. Copy the CONTENTS of dist into the server directory mapped to /catalog/, not into an extra nested catalog folder.
+
+The same mount applies to routes, asset URLs, canonical/hreflang/social metadata, WebSite JSON-LD identity, sitemap references, both AI guides, and Markdown discovery. Templates use derived.homePath, derived.markdownPath, derived.llmsPath, derived.llmsFullPath, derived.sitemapPath, derived.basePath, and derived.siteUrl. Never construct URLs from physical output paths.
+
+Standalone Markdown remains byte-identical to its authored source. When changing a mount, the assistant deliberately updates root-relative links in Markdown and any authored same-site content links. Validation rejects links missing the mount; it does not rewrite source content secretly. Origin overrides change the origin only, not basePath.
+
+## Assistant Workflow
+
+1. Confirm the full public URL, server family, default language entry route, and preview-versus-production indexing intent. Use established website guidance when these decisions already exist. Do not invent access credentials.
+2. Configure origin/basePath and project-owned templates, content links, and hosting files together. Keep server-specific configuration under website/hosting/. For hosts without Apache, use that host's supported configuration instead; never change src/ to recognize a domain or server.
+3. Run npm run check, npm run validate -- --rendered, and a build dry-run. Build locally after approval. No command implies remote deployment or production promotion.
+4. Prepare hosting files explicitly: inspect any existing dist/.htaccess before copying website/hosting/.htaccess. If absent, copy it; if present, compare it and preserve/merge existing human rules with approval. Do not blindly overwrite unrelated redirects, security, or access policies. The builder deliberately does not own or overwrite .htaccess.
+5. Preview at the configured mount, check both languages, images/CSS, canonical/alternate links, Markdown and AI guides. The loopback tool does not interpret Apache rules; a local preview cannot certify a remote server.
+6. Prepare an upload package containing only public dist contents, including hidden hosting files. Never include website/, .build/, private reviews, credentials, or this repository's AGENTS.md. Preserve unrelated remote files; do not instruct a whole-server wipe.
+7. After an authorized upload, check live HTTP status, entry redirect, resource types, headers, crawl policy, and machine links. Report configuration readiness separately from observed server behavior.
+
+## Host-Root Responsibilities
+
+Only the origin-root robots.txt is authoritative for crawling. A subdirectory build emits a scoped policy artifact and W_SUBDIRECTORY_ROBOTS; the host owner must merge the appropriate path rules and sitemap reference into the existing root policy. Do not overwrite other websites' rules. See [Google's location/range specification](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec).
+
+Subdirectory llms.txt and llms-full.txt remain directly discoverable through HTML and companion links, but automatic lookup at an origin root is not guaranteed. An optional root-level guide can link to them if the host owner agrees; do not replace another site's guide. Neither file guarantees AI adoption.
+
+Indexing directives do not provide authentication. Keep preview HTML and HTTP headers aligned, including Markdown and guide responses. For production, change both intentionally after human approval. Do not disallow crawling as a substitute for a readable noindex directive.
+
+## Evidence
+
+tests/base-path.test.js covers safe mounts, nested pages, assets, metadata, discovery, origin overrides, unchanged companions, missing-prefix failures, root compatibility, and preserved hosting files. tests/preview.test.js covers mounted HTTP resources and path isolation. Website-owned checks verify the included consumer's selected hosting policy. Remote server verification remains separate.

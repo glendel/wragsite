@@ -1,4 +1,5 @@
 import { fail } from './diagnostics.js';
+import { publicPath as mountedPath } from './public-urls.js';
 
 function reference(file, field = '') {
   return { kind: 'source', file, field };
@@ -51,10 +52,10 @@ export function resolveProject(loaded) {
     const routes = Object.fromEntries(loaded.languages.locales.map(({ code }) => {
       const outputDir = code.toLowerCase();
       const suffix = page.key === 'index' ? '' : `${page.key}/`;
-      const publicPath = `/${outputDir}/${suffix}`;
-      const markdownPath = `/${outputDir}/${page.key}.md`;
+      const publicPath = mountedPath(loaded.config, `${outputDir}/${suffix}`);
+      const markdownPath = mountedPath(loaded.config, `${outputDir}/${page.key}.md`);
       return [code, {
-        locale: code, outputDir, path: publicPath,
+        locale: code, outputDir, path: publicPath, markdownPath,
         canonicalUrl: `${loaded.config.origin}${publicPath}`,
         markdownUrl: `${loaded.config.origin}${markdownPath}`,
         htmlOutput: `${outputDir}/${suffix}index.html`,

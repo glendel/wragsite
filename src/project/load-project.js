@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import Ajv from 'ajv';
+import { isBasePath } from './public-urls.js';
 import { fail, ProjectLoadError } from './diagnostics.js';
 import { readSource, websiteDirectory } from './source-files.js';
 
@@ -31,6 +32,7 @@ function isLocale(value) {
 const schema = JSON.parse(readFileSync(new URL('../schemas/project.schema.json', import.meta.url), 'utf8'));
 const ajv = new Ajv({ strict: true, allErrors: true });
 ajv.addFormat('site-origin', isOrigin);
+ajv.addFormat('base-path', isBasePath);
 ajv.addFormat('http-url', (value) => Boolean(httpUrl(value)));
 ajv.addFormat('locale-code', isLocale);
 ajv.addSchema(schema);
@@ -81,6 +83,7 @@ export async function loadProject(websiteRoot, options = {}) {
   const authoredConfig = await readJson(root, 'config/build.json', 'build');
   const config = {
     defaultTemplate: 'basic',
+    basePath: '/',
     robots: 'index,follow',
     ...authoredConfig,
     origin: new URL(options.origin ?? authoredConfig.origin).origin,

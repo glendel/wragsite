@@ -2,6 +2,7 @@ import { Buffer } from 'node:buffer';
 import { TextDecoder } from 'node:util';
 import { DOMParser } from '@xmldom/xmldom';
 import { parse } from 'parse5';
+import { publicPath, publicUrl } from '../project/public-urls.js';
 import { discoveryExports, publicationInventory, SITEMAP_NS, XHTML_NS } from './discovery-exports.js';
 import { markdownDocument } from './markdown-document.js';
 
@@ -88,7 +89,7 @@ function metadataChecks(document, record, project, issue) {
   let valid = canonical.length === 1 && attr(canonical[0], 'href') === record.canonicalUrl
     && alternate.length === expected.length && expected.every((item) => alternate.filter((node) =>
       attr(node, 'hreflang') === item.hreflang && attr(node, 'href') === item.href).length === 1)
-    && markdown.length === 1 && tokens(attr(markdown[0], 'rel')).includes('alternate') && attr(markdown[0], 'href') === `/${record.markdownOutput}`
+    && markdown.length === 1 && tokens(attr(markdown[0], 'rel')).includes('alternate') && attr(markdown[0], 'href') === record.markdownPath
     && titles.length === 1 && titles[0].parentNode?.tagName === 'head'
     && titleText === (pageContent.meta?.title ?? pageContent.title).replace(/\s+/g, ' ').trim()
     && descriptions.length === 1 && descriptions[0].parentNode?.tagName === 'head'
@@ -140,7 +141,7 @@ export function validatePublication(prepared, artifact) {
       document = markdownDocument(prepared.companions.get(`${record.page}:${record.locale}`).body);
     }
     if (['llms', 'llms-full'].includes(file.kind)) document = markdownDocument(text);
-    targets.set(`/${file.path}`, { kind: file.kind, path: file.path, document });
+    targets.set(publicPath(project.config, file.path), { kind: file.kind, path: file.path, document });
     if (document) {
       documents.set(file.path, document);
       const ids = new Set();
@@ -154,7 +155,7 @@ export function validatePublication(prepared, artifact) {
   }
   for (const [path] of expected) if (!files.has(path)) issue('E_OUTPUT_INVENTORY', path, '', 'Required publication file is missing.');
   for (const record of records) {
-    const target = targets.get(`/${record.htmlOutput}`);
+    const target = targets.get(publicPath(project.config, record.htmlOutput));
     if (target) {
       targets.set(new URL(record.canonicalUrl).pathname, target);
       graph.set(record.htmlOutput, new Set());
@@ -172,7 +173,7 @@ export function validatePublication(prepared, artifact) {
       continue;
     }
     seenAssets.add(asset.path);
-    targets.set(`/${asset.path}`, { kind: asset.kind, path: asset.path });
+    targets.set(publicPath(project.config, asset.path), { kind: asset.kind, path: asset.path });
   }
   for (const source of captures) if (source.output && !seenAssets.has(source.output)) issue('E_OUTPUT_ASSET', source.output, '', 'Declared local asset is missing from the plan.');
   for (const [file, document] of documents) {
@@ -183,7 +184,7 @@ export function validatePublication(prepared, artifact) {
         if (!value || /[\u0000-\u0020\\]/.test(value) || value.startsWith('//')) throw new Error('unsafe URL');
         if (!link.image && /^(mailto|tel):[^\s]+$/i.test(value)) continue;
         if (!value.startsWith('/') && !value.startsWith('#') && !/^https?:\/\//i.test(value)) throw new Error('relative URL');
-        const url = new URL(value, `${project.config.origin}/${file}`);
+        const url = new URL(value, publicUrl(project.config, file));
         if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) throw new Error('unsafe URL');
         if (url.origin !== project.config.origin) continue;
         if (link.xDefault && value === project.config.homepageXDefaultUrl) continue;

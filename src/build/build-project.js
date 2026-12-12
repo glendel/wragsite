@@ -28,7 +28,7 @@ async function publication(root, options) {
 }
 function summary(command, plan, artifact, applied) {
   const obsolete = command === 'clean' && applied ? (plan.manifest?.files ?? []).filter((item) => item.status === 'obsolete') : plan.obsolete;
-  return { schemaVersion: 1, command, applied, deployed: false, output: 'dist', origin: artifact.origin,
+  return { schemaVersion: 1, command, applied, deployed: false, output: 'dist', origin: artifact.origin, basePath: artifact.basePath,
     placeholderOrigin: new URL(artifact.origin).hostname.endsWith('.invalid'), reviewStatus: 'not-assessed',
     changes: plan.changes.map(({ path, action, before, sha256 }) => ({ path, action, before, sha256 })),
     obsolete: obsolete.map((item) => item.path), preserved: plan.preserved.map((item) => item.path),

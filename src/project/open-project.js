@@ -1,6 +1,7 @@
 import { fail } from './diagnostics.js';
 import { discoverPages } from './discover-pages.js';
 import { loadProject } from './load-project.js';
+import { publicPath, publicUrl } from './public-urls.js';
 import { originReference, resolveProject, sourceReference } from './resolve-project.js';
 
 export async function openProject(websiteRoot, options = {}) {
@@ -85,10 +86,18 @@ export function inspectPage(project, pageKey, locale) {
       ? 'homepage has no parent' : 'nearest ancestor page, otherwise index', inputs: [pageKeySource] };
   }
   const titleField = page.content[locale].meta?.title === undefined ? '/title' : '/meta/title';
-  const inputs = [originReference(project), pageKeySource,
+  const basePathSource = Object.hasOwn(project.authoredConfig, 'basePath')
+    ? sourceReference(project.sources.config, '/basePath') : { kind: 'default', rule: '/' };
+  const inputs = [originReference(project), basePathSource, pageKeySource,
     sourceReference(project.sources.languages, `/locales/${localeIndex}/code`)];
   const derived = {
     ...route,
+    basePath: project.config.basePath,
+    siteUrl: publicUrl(project.config),
+    homePath: byKey.get('index').routes[locale].path,
+    llmsPath: publicPath(project.config, 'llms.txt'),
+    llmsFullPath: publicPath(project.config, 'llms-full.txt'),
+    sitemapPath: publicPath(project.config, 'sitemap.xml'),
     metaTitle: page.content[locale].meta?.title ?? page.content[locale].title,
     description: page.content[locale].description,
     alternates: project.languages.locales.map(({ code }) => ({ hreflang: code, href: page.routes[code].canonicalUrl })),
@@ -103,6 +112,7 @@ export function inspectPage(project, pageKey, locale) {
   for (const key of Object.keys(derived)) {
     provenance[`/derived/${key}`] = { kind: 'derived', rule: `resolved ${key}`, inputs };
   }
+  provenance['/derived/basePath'] = { kind: 'derived', rule: 'configured mount, otherwise /', inputs: [basePathSource] };
   const relationshipInputs = [sourceReference(page.sources.config),
     ...project.pages.map((item) => sourceReference(item.sources.config)),
     ...project.pages.map((item) => sourceReference(item.sources.content[locale], '/title')),
@@ -117,11 +127,11 @@ export function inspectPage(project, pageKey, locale) {
         ...project.pages.map((item) => sourceReference(`content/pages/${item.key}`))] };
   }
   provenance['/derived/alternates'] = { kind: 'derived', rule: 'one canonical URL per declared locale',
-    inputs: [originReference(project), pageKeySource, sourceReference(project.sources.languages, '/locales')] };
+    inputs: [basePathSource, originReference(project), pageKeySource, sourceReference(project.sources.languages, '/locales')] };
   provenance['/derived/xDefaultUrl'] = { kind: 'derived', rule: 'configured homepage x-default, otherwise default-locale page',
     inputs: page.key === 'index' && project.config.homepageXDefaultUrl
       ? [sourceReference(project.sources.config, '/homepageXDefaultUrl')]
-      : [originReference(project), pageKeySource, sourceReference(project.sources.languages, '/defaultLocale')] };
+      : [basePathSource, originReference(project), pageKeySource, sourceReference(project.sources.languages, '/defaultLocale')] };
   provenance['/derived/metaTitle'] = { kind: 'derived', rule: 'meta.title, otherwise title',
     inputs: [sourceReference(page.sources.content[locale], titleField)] };
   provenance['/derived/description'] = { kind: 'derived', rule: 'page description',
