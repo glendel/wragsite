@@ -6,6 +6,9 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 ### Added
 
+- Generic basePath support across routes, assets, metadata, sitemap, Markdown discovery, and both AI guides, with strict link validation and a warning about host-root robots policy. Physical dist layout and existing hosting-file ownership are unchanged.
+- Mounted local previews and an AI-operated hosting workflow, plus website-owned Apache preview configuration for the requested todoenunico.com/wragsite target. Remote deployment is still external.
+
 - Slice 7 review report with actual build determinism, desktop/mobile/browser observations, measured file sizes, explicit pending human approval, and the failed/deferred hosted CI result. Slice 8 remains the final independent-consumer acceptance step.
 - Slice 7 dependency-free local static preview with loopback binding, nonindexing headers, guarded public-file access, and HTTP/content-type regression checks.
 - Slice 7 website-owned bilingual demonstration: complete JSON/Markdown, localized HTML templates, shared CSS, a compressed conceptual visual, explicit preview policy, and website-owned acceptance checks without core customization. Generated dist/ is ignored and rebuilt from tracked sources.

@@ -11,7 +11,8 @@ This is private website maintenance evidence, not public page content or authori
 - Assistant review: English/Spanish identity, intended meaning, delivered-versus-planned claims, and HTML/Markdown agreement reviewed.
 - Structural validation: passed for the complete in-memory publication.
 - Human editorial/translation approval: pending, not inferred from successful validation.
-- Production readiness: pending a real origin, explicit hosting/indexing decisions, and human review.
+- Deployment target: https://todoenunico.com/wragsite/, configured as a noindex preview with website-owned Apache rules. Remote upload and Apache-runtime behavior have not been verified by these local checks.
+- Production readiness: pending human review and an explicit indexing/promotion decision. A real origin alone is not approval.
 - Hosted CI for Slice 6: failed at commit 346972230f3644be0095627c53e385a15155547d; further investigation explicitly deferred by the human. Do not describe it as green.
 
 ## Browser Evidence
@@ -22,7 +23,17 @@ Verified English-to-Spanish language navigation, the keyboard skip link focusing
 
 Desktop and mobile screenshot evidence is retained in the local review artifacts and summarized in docs/demo-review.md. Viewport overrides were reset after testing. The preview server is loopback-only and applies noindex headers to all responses, including Markdown and guides.
 
-## Maintenance
+## Subdirectory Preview Follow-Up
+
+On 2026-12-12, the human supplied https://todoenunico.com/wragsite/ with .htaccess hosting. Configured generic basePath support and the website-owned Apache source, synchronized the previously absent dist/.htaccess, and rebuilt the public artifact. The final local check passed ESLint and all 254 tests. A repeat build dry-run reports all ten generated files unchanged; the unowned .htaccess is preserved separately.
+
+The mounted loopback preview on port 4174 was checked in the browser: English-to-Spanish navigation stayed under /wragsite/, the shared stylesheet loaded, the image decoded at 1536x1024, and desktop/mobile checks showed no horizontal overflow. Local HTTP requests returned 200 with the expected content types for both HTML pages, both companions, CSS, WebP, both AI guides, and sitemap.xml. This does not verify remote Apache redirects or headers; Node preview intentionally does not execute .htaccess.
+
+Prepared a separate ignored upload archive at .build/releases/wragsite-subdirectory-preview.zip, with eleven public files including .htaccess and no wrapper dist directory. The existing user dist.zip was left untouched. No remote upload, root robots modification, production promotion, new push, or renewed CI investigation was performed.
+
+Final generated HTML sizes are 9,289 bytes (en) and 9,930 bytes (es); llms-full.txt is 18,744 bytes. CSS and image bytes remain unchanged from the initial review. Human approval and remote-host acceptance remain pending.
+
+## Review Maintenance
 
 Review evidence describes this authored snapshot. Content, template, CSS, asset, or configuration changes require renewed checks. Automatic source-revision review tracking remains planned framework work; this note is not an implementation of that feature.
 

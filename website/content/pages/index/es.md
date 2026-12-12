@@ -8,7 +8,7 @@ language: es
 
 Wragsite es un framework para sitios web estáticos multilingües sencillos, centrado en la información. Un asistente de IA administra el repositorio mediante contratos documentados y herramientas deterministas. Una persona aporta el rumbo, los hechos autorizados y la revisión. El framework no contiene un LLM, no elige un proveedor de asistentes ni decide automáticamente qué es verdadero.
 
-[Página HTML canónica](/es/) | [HTML en inglés](/en/) | [Markdown en inglés](/en/index.md)
+[Página HTML canónica](/wragsite/es/) | [HTML en inglés](/wragsite/en/) | [Markdown en inglés](/wragsite/en/index.md)
 
 ## Propósito y Alcance
 
@@ -72,7 +72,7 @@ La limpieza y la recuperación requieren una aplicación explícita separada. Lo
 
 ## Acceso Público para Máquinas
 
-[llms.txt](/llms.txt) es el índice por idiomas de todas las páginas públicas y sus documentos Markdown. [llms-full.txt](/llms-full.txt) incluye el cuerpo completo de cada documento, con página, idioma, URLs fuente y fecha de modificación explícitos. [sitemap.xml](/sitemap.xml) enumera las URLs HTML canónicas y sus alternativas de idioma, no el Markdown como páginas de entrada independientes para buscadores.
+[llms.txt](/wragsite/llms.txt) es el índice por idiomas de todas las páginas públicas y sus documentos Markdown. [llms-full.txt](/wragsite/llms-full.txt) incluye el cuerpo completo de cada documento, con página, idioma, URLs fuente y fecha de modificación explícitos. [sitemap.xml](/wragsite/sitemap.xml) enumera las URLs HTML canónicas y sus alternativas de idioma, no el Markdown como páginas de entrada independientes para buscadores.
 
 Las copias Markdown individuales conservan sus bytes originales. El agregado es un documento derivado: los metadatos iniciales se convierten en un bloque identificado, el formato puede normalizarse, los enlaces de fragmento se refieren al documento original y se mantienen separados los ámbitos de referencias y anclas. Ningún cuerpo ni idioma se resume o recorta silenciosamente.
 
@@ -80,11 +80,11 @@ El HTML contiene la URL exacta de la alternativa text/markdown y enlaces accesib
 
 ## Límites de la Vista Previa y la Revisión
 
-El origen configurado es https://example.invalid, deliberadamente ajeno a producción. El HTML usa noindex,follow para esta vista previa. robots.txt permite la consulta para que los rastreadores que respetan estas indicaciones puedan leer noindex; robots.txt no es control de acceso. Una vista previa alojada públicamente debería usar además una cabecera noindex del alojamiento para respuestas Markdown y guías, o autenticación cuando se deba restringir el acceso.
+Esta vista previa está configurada para https://todoenunico.com/wragsite/, con origen https://todoenunico.com y basePath /wragsite/. Un dominio real no implica aprobación para producción. El HTML usa noindex,follow; la configuración Apache del sitio también aplica cabeceras noindex al Markdown y las guías. El robots.txt de la raíz del dominio controla el rastreo; /wragsite/robots.txt es solo un archivo de política limitado a esta ruta, no una entrada autoritativa para rastreadores. Ni robots.txt ni noindex proporcionan control de acceso; usa autenticación cuando sea necesario restringirlo.
 
-Antes de producción, elige un origen real, regenera las URLs canónicas y de descubrimiento, revisa la política de indexación y ambos idiomas. Esta demostración usa CSS local compartido, una ilustración comprimida del flujo, fuentes del sistema y ningún JavaScript de cliente. Estas decisiones reducen los archivos transferidos, pero no demuestran una puntuación de rendimiento ni conformidad completa de accesibilidad.
+Antes de producción, confirma la URL definitiva, regenera el sitio si cambia, aprueba la política de indexación y revisa ambos idiomas. Esta demostración usa CSS local compartido, una ilustración comprimida del flujo, fuentes del sistema y ningún JavaScript de cliente. Estas decisiones reducen los archivos transferidos, pero no demuestran una puntuación de rendimiento ni conformidad completa de accesibilidad.
 
-![Flujo conceptual de publicación: fuentes, comprobación y ensamblaje, y versiones por idioma.](/assets/publishing-flow.webp)
+![Flujo conceptual de publicación: fuentes, comprobación y ensamblaje, y versiones por idioma.](/wragsite/assets/publishing-flow.webp)
 
 Las revisiones privadas, los prompts y el estado de generación no se incluyen en las exportaciones. El texto público sigue siendo público: el framework no identifica un secreto incluido deliberadamente en el contenido.
 
@@ -93,6 +93,6 @@ Las revisiones privadas, los prompts y el estado de generación no se incluyen e
 - [Repositorio del framework](https://github.com/glendel/wragsite)
 - [Documentación del framework](https://github.com/glendel/wragsite/tree/main/docs)
 - [Licencia MIT del framework](https://github.com/glendel/wragsite/blob/main/LICENSE)
-- [Sección HTML del flujo](/es/#workflow)
+- [Sección HTML del flujo](/wragsite/es/#workflow)
 
 La licencia MIT del framework no determina automáticamente la licencia del contenido de sitios independientes. Revisa por separado los avisos del repositorio y las decisiones de cada sitio sobre contenido y recursos.

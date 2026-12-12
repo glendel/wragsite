@@ -1,5 +1,6 @@
 {
-  "origin": "https://example.invalid",
+  "origin": "https://todoenunico.com",
+  "basePath": "/wragsite/",
   "site": {
     "name": "Wragsite",
     "repositoryUrl": "https://github.com/glendel/wragsite"

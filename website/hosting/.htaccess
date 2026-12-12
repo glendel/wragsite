@@ -1,0 +1,16 @@
+# Website-owned preview policy. See README.md before changing deployment targets.
+Options -Indexes
+DirectoryIndex index.html
+
+RewriteEngine On
+RewriteRule ^$ /wragsite/en/ [R=302,L]
+
+# Apply to HTML, Markdown, AI guides, and other responses in this directory.
+Header always set X-Robots-Tag "noindex, follow"
+Header always set X-Content-Type-Options "nosniff"
+
+AddType text/markdown .md
+AddType text/plain .txt
+AddType application/xml .xml
+AddType image/webp .webp
+AddCharset UTF-8 .html .md .txt .xml .css

@@ -13,7 +13,7 @@ Status: Foundation procedures with implemented local build, cleanup, and recover
 
 Before applying a build, inspect npm run build -- --dry-run. Existing unowned targets require separately reviewed exact path/hash adoption; do not invent approval to resolve a conflict. clean and recover default to dry-run. Apply them only after reviewing bounded changes and lock/recovery evidence. See [Safe Local Publishing](safe-publishing.md). Never apply writer commands directly to committed fixture folders.
 
-The included real demonstration can be built with npm run build and reviewed with npm run preview at /en/ and /es/. It is a placeholder-origin, noindex preview, not production approval. Replace website-owned content, assets, templates, and checks deliberately when creating another consumer. Review evidence belongs in website/.ai/ and framework milestone reports, never in generated public output.
+The included real demonstration can be built with npm run build and reviewed with npm run preview at /wragsite/en/ and /wragsite/es/. It is a real-domain, noindex review preview, not production approval. Follow [Hosting Configuration](hosting-configuration.md) when the human supplies a public URL and hosting type; the assistant configures website-owned settings without brand-specific core changes. Replace website-owned content, assets, templates, hosting rules, and checks deliberately when creating another consumer. Review evidence belongs in website/.ai/ and framework milestone reports, never in generated public output.
 
 ## Maintain Information
 

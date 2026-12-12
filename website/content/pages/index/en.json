@@ -51,7 +51,7 @@
       "items": [
         "Available: a clone-based Node.js ESM framework and local build tools.",
         "Still planned: semantic retrieval, plugins, source-revision review tracking, and deployment integrations.",
-        "Before production: choose a real origin, review both languages, and configure hosting and indexing policy."
+        "Before production: confirm the final publishing URL, review both languages, and approve hosting and indexing policy."
       ],
       "actions": [{ "label": "Read the framework documentation", "href": "https://github.com/glendel/wragsite/tree/main/docs" }]
     }

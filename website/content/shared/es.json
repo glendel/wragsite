@@ -14,7 +14,7 @@
     "children": "Páginas secundarias"
   },
   "footer": {
-    "copyright": "Vista previa en desarrollo. Antes de producción se requieren un dominio real y revisión editorial humana.",
+    "copyright": "Vista previa en desarrollo. La revisión editorial humana y la aprobación para producción siguen pendientes.",
     "links": [
       { "label": "Repositorio de código", "href": "https://github.com/glendel/wragsite" },
       { "label": "Licencia del framework", "href": "https://github.com/glendel/wragsite/blob/main/LICENSE" }

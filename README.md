@@ -6,7 +6,7 @@ Clone the project into an independent website repository, connect an assistant, 
 
 ## Status
 
-This foundation loads, inspects, validates, renders, and builds multilingual static websites into local dist/. The bilingual demo is built and locally reviewed; see [Demo Review](docs/demo-review.md). It includes discovery exports, hash-based ownership, private staging/backups, explicit recovery, and obsolete-file cleanup. validate --rendered remains read-only; build writes locally, while clean/recover default to dry-run. Hosting deployment is not implemented. The placeholder origin and pending human review mean this is not production approval.
+This foundation loads, inspects, validates, renders, and builds multilingual static websites into local dist/. The bilingual demo is built and locally reviewed; see [Demo Review](docs/demo-review.md). It includes discovery exports, configurable public mount paths, hash-based ownership, private staging/backups, explicit recovery, and obsolete-file cleanup. validate --rendered remains read-only; build writes locally, while clean/recover default to dry-run. The demo is configured for a noindex preview at https://todoenunico.com/wragsite/, with website-owned Apache rules. Remote deployment is not implemented; pending human review means this is not production approval. See [Hosting Configuration](docs/hosting-configuration.md).
 
 Local lint/tests pass; the pushed Slice 6 hosted CI run failed and investigation was explicitly deferred. See the review report for the exact result and remaining work.
 
@@ -34,7 +34,7 @@ npm run preview
 
 The foundation includes automated CLI, loader, rendering/export, validation, ownership, failure-preservation, and subprocess recovery tests. Package publication and naming availability remain undecided; the package is private to prevent accidental npm publication. GitHub Actions is configured to run lint and tests on Windows and Linux with Node.js 22.13 and 24. Use silent npm or direct node invocation when parsing JSON output.
 
-For the included demo, use npm run build -- --dry-run to inspect the plan, then npm run build to write local output. npm run preview serves [English](http://127.0.0.1:4173/en/) and [Spanish](http://127.0.0.1:4173/es/) on loopback only. See [Local Preview](docs/local-preview.md). npm run clean and npm run recover are read-only by default. Do not apply builds directly to committed fixture directories; automated tests use isolated copies. See [Safe Local Publishing](docs/safe-publishing.md) for explicit adoption and recovery requirements.
+For the included demo, use npm run build -- --dry-run to inspect the plan, then npm run build to write local output. npm run preview serves [English](http://127.0.0.1:4173/wragsite/en/) and [Spanish](http://127.0.0.1:4173/wragsite/es/) on loopback only. See [Local Preview](docs/local-preview.md). npm run clean and npm run recover are read-only by default. Do not apply builds directly to committed fixture directories; automated tests use isolated copies. See [Safe Local Publishing](docs/safe-publishing.md) for explicit adoption and recovery requirements.
 
 ## License and Contributions
 

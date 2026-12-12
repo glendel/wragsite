@@ -18,7 +18,7 @@ Source files are versioned; generated dist/ is ignored. A fresh clone rebuilds o
 
 The page explains purpose, the human/assistant/framework workflow, information ownership, multilingual completeness, machine access, and implemented versus planned capabilities. Markdown expands on source authority, routes, commands, ownership/recovery limits, and production review. Both languages express the same scope; HTML/Markdown factual agreement still requires editorial judgment.
 
-https://example.invalid is an explicit placeholder. HTML is noindex,follow for preview. robots.txt allows fetching rather than pretending that a crawl block guarantees de-indexing. Public preview hosting should additionally apply noindex response headers to Markdown/guides or require authentication. Neither a hostname nor robots.txt is access control. Human translation/editorial approval remains pending.
+The current preview target is https://todoenunico.com/wragsite/, configured with a separate origin and basePath. HTML is noindex,follow; website-owned Apache rules apply the matching response header to Markdown/guides too. The origin-root robots.txt remains the host owner's responsibility; the nested generated policy is not authoritative. Neither a hostname nor robots.txt is access control. Human translation/editorial approval remains pending. See [Hosting Configuration](hosting-configuration.md) and website/hosting/README.md.
 
 Website-owned checks validate the actual content through the complete publication API, byte-identical companions, deterministic output, no client scripts/external resources, budget adherence, and exclusion of the private review marker. Core tests remain synthetic and brand-independent. The checks do not imply production approval or hosted CI success.
 

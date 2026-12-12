@@ -15,6 +15,23 @@ function nodes(root) {
 }
 const attr = (node, key) => node.attrs?.find((item) => item.name === key)?.value;
 
+test('website-owned Apache policy agrees with the build mount and preview intent', async () => {
+  const rules = await readFile(new URL('../hosting/.htaccess', import.meta.url), 'utf8');
+  const home = artifact.inventory.find((item) => item.page === 'index' && item.locale === 'en');
+  assert.ok(rules.includes(`RewriteRule ^$ ${home.path} [R=302,L]`));
+  assert.ok(rules.includes('Options -Indexes'));
+  assert.ok(rules.includes('DirectoryIndex index.html'));
+  assert.ok(rules.includes('Header always set X-Robots-Tag "noindex, follow"'));
+  assert.ok(rules.includes('Header always set X-Content-Type-Options "nosniff"'));
+  assert.ok(rules.includes('AddType text/markdown .md'));
+  assert.ok(!rules.includes('IfModule'));
+  assert.ok(!rules.includes('\r'));
+  for (const file of artifact.files.filter((item) => item.kind === 'html')) {
+    assert.ok(!file.bytes.toString('utf8').includes('href="/assets/'));
+    assert.ok(file.bytes.toString('utf8').includes(`href="${config.basePath}llms.txt"`));
+  }
+});
+
 test('the actual website validates completely and renders deterministically without publishing', async () => {
   assert.equal(artifact.validation.valid, true, JSON.stringify(artifact.validation.diagnostics));
   assert.equal(artifact.published, false);
@@ -39,7 +56,8 @@ test('the website stays within its explicitly declared review byte budgets', () 
 });
 
 test('the preview is explicitly nonproduction, has no client scripts, and keeps private review data out', async () => {
-  assert.ok(new URL(config.origin).hostname.endsWith('.invalid'));
+  assert.equal(config.origin, 'https://todoenunico.com');
+  assert.equal(config.basePath, '/wragsite/');
   assert.ok(config.robots.split(',').includes('noindex'));
   assert.equal(config.crawl, 'allow');
   const privateRecord = await readFile(new URL('../.ai/review.md', import.meta.url), 'utf8');

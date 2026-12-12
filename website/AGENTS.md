@@ -10,7 +10,7 @@ Follow ../docs/first-website-milestone.md for the content brief, implementation 
 
 ## Current Decisions
 
-- Origin: https://example.invalid. This is not production-ready; rebuild with a real origin before deployment.
+- Hosting target: https://todoenunico.com/wragsite/; origin https://todoenunico.com, basePath /wragsite/. This is a noindex review preview, not production approval. Read hosting/README.md and ../docs/hosting-configuration.md before preparing an upload. Hosting files are website-owned and explicitly synchronized after checking existing dist files; build preserves them rather than owning them.
 - Indexing: HTML noindex,follow; crawling allowed so compliant crawlers can read the directive. Publicly hosted previews additionally need appropriate response headers or authentication. The local preview server supplies noindex headers for all files.
 - Presentation: system fonts, local shared CSS, no client JavaScript, and a conceptual generated WebP illustration with localized alt text.
 - Content review: assistant review performed; human editorial/translation approval remains pending. See .ai/review.md. Never publish private review records or generation prompts.

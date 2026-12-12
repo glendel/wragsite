@@ -14,7 +14,7 @@
     "children": "Child pages"
   },
   "footer": {
-    "copyright": "Development preview. A real domain and human editorial review are still required before production.",
+    "copyright": "Development preview. Human editorial review and production approval are still pending.",
     "links": [
       { "label": "Source repository", "href": "https://github.com/glendel/wragsite" },
       { "label": "Framework license", "href": "https://github.com/glendel/wragsite/blob/main/LICENSE" }

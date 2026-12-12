@@ -51,7 +51,7 @@
       "items": [
         "Disponible: un framework Node.js ESM basado en clonar el repositorio, con herramientas de generación local.",
         "Pendiente: recuperación semántica, plugins, seguimiento de revisiones por cambios en las fuentes e integraciones de despliegue.",
-        "Antes de producción: elegir un origen real, revisar ambos idiomas y configurar el alojamiento y la política de indexación."
+        "Antes de producción: confirmar la URL definitiva, revisar ambos idiomas y aprobar el alojamiento y la política de indexación."
       ],
       "actions": [{ "label": "Leer la documentación del framework", "href": "https://github.com/glendel/wragsite/tree/main/docs" }]
     }

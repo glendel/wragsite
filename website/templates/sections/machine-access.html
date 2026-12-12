@@ -3,10 +3,10 @@
   <div class="machine-resources">
     {{ rendered.items }}
     <ul class="resource-links">
-      <li><a href="/{{ derived.markdownOutput }}">{{ site.content.labels.markdown }} <span aria-hidden="true">.md</span></a></li>
-      <li><a href="/llms.txt">{{ site.content.labels.llms }} <span aria-hidden="true">llms.txt</span></a></li>
-      <li><a href="/llms-full.txt">{{ site.content.labels.llmsFull }} <span aria-hidden="true">llms-full.txt</span></a></li>
-      <li><a href="/sitemap.xml">sitemap.xml</a></li>
+      <li><a href="{{ derived.markdownPath }}">{{ site.content.labels.markdown }} <span aria-hidden="true">.md</span></a></li>
+      <li><a href="{{ derived.llmsPath }}">{{ site.content.labels.llms }} <span aria-hidden="true">llms.txt</span></a></li>
+      <li><a href="{{ derived.llmsFullPath }}">{{ site.content.labels.llmsFull }} <span aria-hidden="true">llms-full.txt</span></a></li>
+      <li><a href="{{ derived.sitemapPath }}">sitemap.xml</a></li>
     </ul>
   </div>
 </div>
