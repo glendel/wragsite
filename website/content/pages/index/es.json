@@ -1,0 +1,59 @@
+{
+  "title": "Wragsite",
+  "description": "Un framework de sitios web estáticos con asistencia de IA, centrado en la estructura de la información, traducciones completas y acceso en Markdown.",
+  "updatedAt": "2026-12-12",
+  "meta": { "title": "Wragsite | Publicación web estática con asistencia de IA" },
+  "assets": {
+    "publishing-flow": {
+      "scope": "shared", "kind": "image", "src": "publishing-flow.webp",
+      "alt": "Documentos fuente estructurados pasan por validación y ensamblaje para convertirse en varias versiones publicadas por idioma.",
+      "width": 1536, "height": 1024
+    }
+  },
+  "sections": {
+    "introduction": {
+      "title": "Un framework web para tu asistente de IA.",
+      "paragraphs": ["Empieza por la información. Organiza las páginas, traduce el contenido y publica un sitio web estático ligero. Tú defines el rumbo; tu asistente trabaja con contratos claros y herramientas deterministas."],
+      "actions": [{ "label": "Explorar el repositorio", "href": "https://github.com/glendel/wragsite" }],
+      "image": "publishing-flow"
+    },
+    "workflow": {
+      "title": "Un flujo de publicación claro",
+      "paragraphs": ["La intención humana se convierte en contenido fuente estructurado y luego en archivos públicos validados. El framework no reemplaza a tu asistente ni elige los hechos por ti."],
+      "items": [
+        "Definir: acordar el propósito, los hechos, las relaciones entre páginas y los idiomas.",
+        "Crear: permitir que un asistente mantenga JSON, Markdown ampliado, plantillas y recursos en el repositorio del sitio.",
+        "Validar y generar: inspeccionar toda la publicación y escribir los archivos administrados con preparación privada y recuperación.",
+        "Revisar: comprobar ambas versiones en el navegador antes de desplegar en el alojamiento."
+      ]
+    },
+    "information-model": {
+      "title": "La estructura antes de la presentación",
+      "paragraphs": ["Cada sitio web es un repositorio independiente. El código reutilizable del framework permanece separado del contenido, las plantillas y los recursos propios del sitio.", "Las carpetas definen las páginas y las rutas anidadas. Cada idioma declarado requiere archivos JSON y Markdown completos; las traducciones ausentes provocan un error, sin sustituciones silenciosas."],
+      "items": [
+        "Los datos compartidos del sitio y los textos globales traducidos tienen ubicaciones explícitas.",
+        "Las relaciones entre páginas determinan la navegación y las rutas de navegación por idioma.",
+        "Las plantillas HTML sencillas presentan la información resuelta sin un servidor de aplicaciones en cada solicitud."
+      ]
+    },
+    "machine-access": {
+      "title": "Contenido público, sin adivinanzas",
+      "paragraphs": ["Las personas reciben HTML semántico. Los bots y las IA pueden seguir las mismas páginas canónicas, leer versiones Markdown más amplias o acceder mediante las dos guías globales de contenido.", "El sitemap enumera el HTML canónico y sus alternativas de idioma. llms.txt sirve de índice; llms-full.txt contiene el cuerpo completo de cada documento Markdown. Son rutas de descubrimiento, no garantías de indexación ni de citas."],
+      "items": [
+        "El HTML anuncia la URL exacta de su versión Markdown.",
+        "El Markdown individual conserva sus bytes originales y puede ampliar la información de la página.",
+        "Ambas guías para IA incluyen todas las páginas y los idiomas declarados."
+      ]
+    },
+    "project-status": {
+      "title": "Una vista previa transparente",
+      "paragraphs": ["Esta página bilingüe es la primera demostración real de Wragsite. Ya existen inspección de fuentes, validación estructural, generación estática, exportaciones y generación local con control de propiedad.", "El framework también ofrece limpieza y recuperación explícitas. No despliega al alojamiento, no aprueba traducciones ni verifica la veracidad de cada afirmación."],
+      "items": [
+        "Disponible: un framework Node.js ESM basado en clonar el repositorio, con herramientas de generación local.",
+        "Pendiente: recuperación semántica, plugins, seguimiento de revisiones por cambios en las fuentes e integraciones de despliegue.",
+        "Antes de producción: elegir un origen real, revisar ambos idiomas y configurar el alojamiento y la política de indexación."
+      ],
+      "actions": [{ "label": "Leer la documentación del framework", "href": "https://github.com/glendel/wragsite/tree/main/docs" }]
+    }
+  }
+}

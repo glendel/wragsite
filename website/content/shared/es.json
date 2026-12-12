@@ -1,0 +1,23 @@
+{
+  "summary": "Wragsite es un framework de sitios web estáticos centrado en la información y administrado mediante un asistente de IA, con contenido multilingüe estructurado y acceso público en Markdown.",
+  "languageName": "Español",
+  "tagline": "Primero la información. Publicada con asistencia de IA.",
+  "labels": {
+    "skipLink": "Saltar al contenido",
+    "navigation": "Navegación",
+    "languages": "Idiomas",
+    "markdown": "Versión Markdown",
+    "llms": "Índice de contenido para IA",
+    "llmsFull": "Exportación completa",
+    "breadcrumbs": "Ruta de navegación",
+    "related": "Páginas relacionadas",
+    "children": "Páginas secundarias"
+  },
+  "footer": {
+    "copyright": "Vista previa en desarrollo. Antes de producción se requieren un dominio real y revisión editorial humana.",
+    "links": [
+      { "label": "Repositorio de código", "href": "https://github.com/glendel/wragsite" },
+      { "label": "Licencia del framework", "href": "https://github.com/glendel/wragsite/blob/main/LICENSE" }
+    ]
+  }
+}

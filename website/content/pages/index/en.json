@@ -1,0 +1,59 @@
+{
+  "title": "Wragsite",
+  "description": "An AI-assisted static website framework built around information structure, complete translations, clear discovery, and rich Markdown access.",
+  "updatedAt": "2026-12-12",
+  "meta": { "title": "Wragsite | AI-assisted static website publishing" },
+  "assets": {
+    "publishing-flow": {
+      "scope": "shared", "kind": "image", "src": "publishing-flow.webp",
+      "alt": "Structured source documents pass through validation and assembly to become several published language versions.",
+      "width": 1536, "height": 1024
+    }
+  },
+  "sections": {
+    "introduction": {
+      "title": "A website framework for your AI assistant.",
+      "paragraphs": ["Start with the information. Shape the pages, translate the content, and publish a lightweight static website. You set the direction; your assistant works with clear contracts and deterministic tools."],
+      "actions": [{ "label": "Explore the repository", "href": "https://github.com/glendel/wragsite" }],
+      "image": "publishing-flow"
+    },
+    "workflow": {
+      "title": "A clear publishing workflow",
+      "paragraphs": ["Human intent becomes structured source content, then validated public files. The framework does not replace your assistant or choose facts on your behalf."],
+      "items": [
+        "Define: agree on purpose, facts, page relationships, and languages.",
+        "Author: let an assistant maintain JSON, rich Markdown, templates, and assets in the website repository.",
+        "Validate and build: inspect the complete publication, then write owned files with staging and recovery safeguards.",
+        "Review: check both language versions in a browser before deploying to hosting."
+      ]
+    },
+    "information-model": {
+      "title": "Structure before presentation",
+      "paragraphs": ["Each website is an independent repository. Reusable framework code stays separate from the content, templates, and assets owned by that website.", "Folders define pages and nested routes. Every declared language requires complete JSON and Markdown companions; missing translations fail instead of silently falling back."],
+      "items": [
+        "Shared site facts and translated global copy have explicit homes.",
+        "Page relationships drive localized navigation and breadcrumbs.",
+        "Simple HTML templates present the resolved information without a request-time application server."
+      ]
+    },
+    "machine-access": {
+      "title": "Public content, without the guesswork",
+      "paragraphs": ["People receive semantic HTML. Bots and AI systems can follow the same canonical pages, read richer Markdown companions, or enter through the two global content guides.", "The sitemap lists canonical HTML and language alternatives. llms.txt indexes the public content; llms-full.txt contains every complete companion body. These are discovery paths, not guarantees of indexing or citation."],
+      "items": [
+        "HTML announces the exact Markdown companion URL.",
+        "Standalone Markdown keeps its authored bytes and can explain more than the page.",
+        "Both AI guides include every declared page and language."
+      ]
+    },
+    "project-status": {
+      "title": "An honest development preview",
+      "paragraphs": ["This bilingual page is Wragsite's first real demonstration. Source inspection, structural validation, static rendering, discovery exports, and ownership-aware local builds are implemented.", "The framework also provides explicit cleanup and recovery. It does not deploy to hosting, approve translations, or verify that every statement is true."],
+      "items": [
+        "Available: a clone-based Node.js ESM framework and local build tools.",
+        "Still planned: semantic retrieval, plugins, source-revision review tracking, and deployment integrations.",
+        "Before production: choose a real origin, review both languages, and configure hosting and indexing policy."
+      ],
+      "actions": [{ "label": "Read the framework documentation", "href": "https://github.com/glendel/wragsite/tree/main/docs" }]
+    }
+  }
+}

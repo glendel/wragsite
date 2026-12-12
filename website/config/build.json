@@ -1,0 +1,21 @@
+{
+  "origin": "https://example.invalid",
+  "site": {
+    "name": "Wragsite",
+    "repositoryUrl": "https://github.com/glendel/wragsite"
+  },
+  "defaultTemplate": "landing",
+  "robots": "noindex,follow",
+  "crawl": "allow",
+  "resources": {
+    "stylesheets": [{ "scope": "shared", "kind": "file", "src": "site.css" }],
+    "scripts": []
+  },
+  "budgets": {
+    "htmlBytes": 32768,
+    "cssBytes": 16384,
+    "jsBytes": 0,
+    "initialImageBytes": 102400,
+    "llmsFullBytes": 131072
+  }
+}

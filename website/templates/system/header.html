@@ -1,0 +1,11 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="{{ derived.homePath }}">{{ site.config.name }}<span aria-hidden="true">/</span></a>
+    <nav class="section-nav" aria-label="{{ site.content.labels.navigation }}">
+      <a href="#workflow">{{ page.content.sections.workflow.title }}</a>
+      <a href="#machine-access">{{ page.content.sections.machine-access.title }}</a>
+    </nav>
+    {{ rendered.navigation }}
+    <div class="language-nav">{{ rendered.languages }}</div>
+  </div>
+</header>

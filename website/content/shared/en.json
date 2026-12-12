@@ -1,0 +1,23 @@
+{
+  "summary": "Wragsite is an information-first static website framework operated through an AI assistant, with structured multilingual content and public Markdown access.",
+  "languageName": "English",
+  "tagline": "Information first. Published with AI assistance.",
+  "labels": {
+    "skipLink": "Skip to content",
+    "navigation": "Navigation",
+    "languages": "Languages",
+    "markdown": "Markdown version",
+    "llms": "AI content index",
+    "llmsFull": "Full content export",
+    "breadcrumbs": "Breadcrumbs",
+    "related": "Related pages",
+    "children": "Child pages"
+  },
+  "footer": {
+    "copyright": "Development preview. A real domain and human editorial review are still required before production.",
+    "links": [
+      { "label": "Source repository", "href": "https://github.com/glendel/wragsite" },
+      { "label": "Framework license", "href": "https://github.com/glendel/wragsite/blob/main/LICENSE" }
+    ]
+  }
+}

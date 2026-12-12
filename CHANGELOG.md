@@ -6,6 +6,7 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 ### Added
 
+- Slice 7 website-owned bilingual demonstration: complete JSON/Markdown, localized HTML templates, shared CSS, a compressed conceptual visual, explicit preview policy, and website-owned acceptance checks without core customization. Generated dist/ is ignored and rebuilt from tracked sources.
 - Slice 6 build/clean/recover commands and npm scripts, with no-write planning, repeatable exact adoption approvals, explicit cleanup/recovery application, machine-readable summaries, and no implicit deployment.
 - Slice 6 local publishing APIs with hash-based ownership/adoption, staged writes, backups and recovery journals, process-interruption recovery, explicit obsolete cleanup, and failure-preservation tests. No hosting deployment is performed.
 - Slice 6 guarded filesystem/state primitives: fixed sibling output paths, strict ownership/journal schemas, exact-case and symlink/junction protection, and exclusive token-checked writer locks without age-based expiration.
