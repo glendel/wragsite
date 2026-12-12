@@ -1,6 +1,6 @@
 # Publication Preparation and Validation
 
-Status: Slice 5 is implemented in memory. No public files are written. Publishing, ownership manifests, recovery, and cleanup remain Slice 6 work.
+Status: Slice 5 is implemented in memory. These preparation/validation APIs write no public files. Slice 6 now adds separate ownership-aware local publishing, recovery, and cleanup; see [Safe Local Publishing](safe-publishing.md).
 
 ## API
 
@@ -33,7 +33,7 @@ node src/cli.js validate --rendered --project tests/fixtures/minimal
 
 validate without --rendered remains source-only for backward compatibility. The flag is accepted only by validate, with the existing --project, --origin, --json, and --help conventions. Page/locale selection is still forbidden: partial validation must not hide missing translations. Duplicate flags and unsupported options exit 2.
 
-JSON remains one stdout envelope with ok, command, data, and failure diagnostics. Success exits 0, structural failure exits 1, usage failure exits 2. Human output explicitly says in-memory, not published, and not editorially approved. Use silent npm to suppress its wrapper banners. There is still no render/build command.
+JSON remains one stdout envelope with ok, command, data, and failure diagnostics. Success exits 0, structural failure exits 1, usage failure exits 2. Human validation output explicitly says in-memory, not published, and not editorially approved. Use silent npm to suppress its wrapper banners. The separate build command is documented in safe-publishing.md.
 
 ## Checked Invariants
 

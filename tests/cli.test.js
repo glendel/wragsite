@@ -27,7 +27,7 @@ for (const args of [[], ['--help']]) {
   });
 }
 
-for (const args of [['build'], ['--unknown'], ['--help', 'build'], ['--help', '--help']]) {
+for (const args of [['deploy'], ['--unknown'], ['--help', 'deploy'], ['--help', '--help']]) {
   test(`rejects unsupported arguments ${JSON.stringify(args)}`, () => {
     const result = runCli(args);
     assert.equal(result.status, 2);

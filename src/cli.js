@@ -14,11 +14,16 @@ Usage:
   node src/cli.js inventory [--project <website-directory>] [--origin <url>] [--json]
   node src/cli.js inspect --page <key> --locale <code> [--project <directory>] [--origin <url>] [--json]
   node src/cli.js validate [--rendered] [--project <website-directory>] [--origin <url>] [--json]
+  node src/cli.js build [--dry-run] [--adopt <path=sha256>] [--project <directory>] [--origin <url>] [--json]
+  node src/cli.js clean [--dry-run | --apply] [--project <directory>] [--origin <url>] [--json]
+  node src/cli.js recover [--dry-run | --apply] [--token <lock-token>] [--project <directory>] [--json]
 
 The default project is website/ relative to your working directory.
-Use --help for this message. All commands are read-only.
+Use --help for this message. Inspection and validation are read-only.
 Validate checks sources by default; --rendered also checks the in-memory publication.
-Rendering and publishing commands are not implemented yet.`);
+Build writes validated local dist/ files. Clean and recover default to dry-run.
+Adoption is repeatable and requires an exact path and existing SHA-256.
+Deployment is not implemented yet.`);
 }
 
 function usage(reason) {
@@ -37,6 +42,8 @@ async function main() {
       project: { type: 'string' }, origin: { type: 'string' }, page: { type: 'string' },
       locale: { type: 'string' }, json: { type: 'boolean' }, help: { type: 'boolean' },
       rendered: { type: 'boolean' },
+      'dry-run': { type: 'boolean' }, apply: { type: 'boolean' },
+      adopt: { type: 'string', multiple: true }, token: { type: 'string' },
     } });
   } catch {
     usage('An option is unknown or has an invalid value.');
@@ -44,15 +51,21 @@ async function main() {
   const seen = new Set();
   for (const token of parsed.tokens) {
     if (token.kind === 'option') {
-      if (seen.has(token.name)) usage('Options must not be repeated.');
+      if (seen.has(token.name) && token.name !== 'adopt') usage('Options must not be repeated, except --adopt.');
       seen.add(token.name);
     }
   }
-  if (parsed.positionals.length !== 1 || !['inventory', 'inspect', 'validate'].includes(parsed.positionals[0])) {
-    usage('Choose inventory, inspect, or validate.');
+  if (parsed.positionals.length !== 1 || !['inventory', 'inspect', 'validate', 'build', 'clean', 'recover'].includes(parsed.positionals[0])) {
+    usage('Choose inventory, inspect, validate, build, clean, or recover.');
   }
   command = parsed.positionals[0];
   const { values } = parsed;
+  if (values['dry-run'] && !['build', 'clean', 'recover'].includes(command)) usage('--dry-run is only supported by build, clean, or recover.');
+  if (values.apply && !['clean', 'recover'].includes(command)) usage('--apply is only supported by clean or recover.');
+  if (values.apply && values['dry-run']) usage('Choose --apply or --dry-run, not both.');
+  if (values.adopt && command !== 'build') usage('--adopt is only supported by build.');
+  if (values.token !== undefined && (command !== 'recover' || !values.apply || !values.token)) usage('--token requires recover --apply and a nonempty value.');
+  if (command === 'recover' && values.origin !== undefined) usage('Recovery uses private state, not an origin override.');
   if (values.rendered && command !== 'validate') usage('--rendered is only supported by validate.');
   if (command !== 'inspect' && (values.page !== undefined || values.locale !== undefined)) {
     usage('Page and locale selection are only supported by inspect.');
@@ -73,6 +86,17 @@ async function main() {
       const { validateRenderedProject } = await import('./publication/prepare-publication.js');
       data = await validateRenderedProject(root, options);
     } else data = await validateProject(root, options);
+  } else if (['build', 'clean', 'recover'].includes(command)) {
+    const { buildProject, cleanProject, recoverProject } = await import('./build/build-project.js');
+    if (command === 'build') {
+      const adopt = (values.adopt ?? []).map((value) => {
+        const parts = value.split('=');
+        if (parts.length !== 2 || !parts[0] || !/^[a-f0-9]{64}$/.test(parts[1])) usage('Use --adopt path=sha256 with an exact lowercase SHA-256 digest.');
+        return { path: parts[0], sha256: parts[1] };
+      });
+      data = await buildProject(root, { ...options, dryRun: values['dry-run'] ?? false, adopt });
+    } else if (command === 'clean') data = await cleanProject(root, { ...options, apply: values.apply ?? false });
+    else data = await recoverProject(root, { apply: values.apply ?? false, ...(values.token ? { token: values.token } : {}) });
   } else {
     const project = await openProject(root, options);
     data = command === 'inventory' ? inventoryProject(project) : inspectPage(project, values.page, values.locale);
@@ -87,6 +111,16 @@ async function main() {
       : `Source validation passed: ${data.pageCount} page(s), ${data.localeCount} locale(s). Rendered outputs not checked.`);
     for (const item of data.diagnostics) console.error(`${item.code} ${item.file}${item.field}: ${item.reason}`);
     for (const item of data.warnings) console.error(`${item.code} ${item.file}${item.field}: ${item.reason}`);
+  } else if (['build', 'clean', 'recover'].includes(command)) {
+    console.log(`${command}: ${data.applied ? 'applied locally' : 'dry-run; no files changed'}. Deployment not performed.`);
+    if (data.origin) console.log(`Origin: ${data.origin}`);
+    if (data.reviewStatus) console.log('Editorial review: not assessed.');
+    if (data.placeholderOrigin) console.error('W_PLACEHOLDER_ORIGIN: Rebuild with a real origin before production use.');
+    if (data.lock) console.log(`Lock token: ${data.lock.token}; owner confirmed dead: ${data.lock.ownerDead}`);
+    if (command === 'recover') console.log(`Recovery: ${data.action}; pending: ${data.pending}`);
+    for (const item of data.changes) console.log(`${item.action ?? data.action}: ${item.path}`);
+    for (const file of data.obsolete ?? []) console.log(`Obsolete (not automatically deleted): ${file}`);
+    for (const item of data.warnings ?? []) console.error(`${item.code} ${item.file}${item.field}: ${item.reason}`);
   } else if (command === 'inventory') {
     console.log(`${data.site.name}\nOrigin: ${data.site.origin}\nPages: ${data.pages.length}`);
     for (const page of data.pages) {

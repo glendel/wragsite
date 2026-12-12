@@ -6,7 +6,7 @@ Clone the project into an independent website repository, connect an assistant, 
 
 ## Status
 
-This foundation has source loading, discovery/inspection, safe multilingual HTML rendering, discovery exports, and in-memory publication validation. It is not a disk-publishing builder yet. See [Project Loading](docs/project-loading.md), [Project Inspection](docs/project-inspection.md), [Source Validation](docs/source-validation.md), [Project Rendering](docs/project-rendering.md), [Discovery Exports](docs/discovery-exports.md), and [Publication Validation](docs/publication-validation.md). validate --rendered checks the planned HTML, Markdown, assets, sitemap, and AI guides without changing dist/. Safe disk publication remains later work; there is no render/build CLI yet.
+This foundation loads, inspects, validates, renders, and builds multilingual static websites into local dist/. It includes discovery exports, hash-based ownership, private staging/backups, explicit recovery, and obsolete-file cleanup. See [Publication Validation](docs/publication-validation.md) and [Safe Local Publishing](docs/safe-publishing.md) for commands and safety limits. validate --rendered remains read-only; build writes locally, while clean/recover default to dry-run. The real Wragsite demo and browser review are next. Hosting deployment is not implemented.
 
 ## Toolchain
 
@@ -27,7 +27,9 @@ npm test
 npm run check
 ```
 
-The foundation includes automated CLI, loader, discovery, inspection, source-validation, rendering, export, and output-validation contract tests. Package publication and naming availability remain undecided; the package is private to prevent accidental npm publication. GitHub Actions is configured to run lint and tests on Windows and Linux with Node.js 22.13 and 24. Use silent npm or direct node invocation when parsing JSON output.
+The foundation includes automated CLI, loader, rendering/export, validation, ownership, failure-preservation, and subprocess recovery tests. Package publication and naming availability remain undecided; the package is private to prevent accidental npm publication. GitHub Actions is configured to run lint and tests on Windows and Linux with Node.js 22.13 and 24. Use silent npm or direct node invocation when parsing JSON output.
+
+After configuring website/, use npm run build -- --dry-run to inspect the plan, then npm run build to write local output. npm run clean and npm run recover are read-only by default. Do not apply builds directly to committed fixture directories; automated tests use isolated copies. See [Safe Local Publishing](docs/safe-publishing.md) for explicit adoption and recovery requirements.
 
 ## License and Contributions
 

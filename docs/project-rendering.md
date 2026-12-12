@@ -1,6 +1,6 @@
 # In-memory Rendering: Slice 4
 
-Status: HTML and asset planning APIs are implemented. Slice 5 now adds complete in-memory exports and validation through [Publication Preparation](publication-validation.md). No render/build command or disk publication step is available yet. Existing dist/ files and source files remain unchanged.
+Status: HTML and asset planning APIs are implemented and remain read-only. Slice 5 adds complete in-memory exports/validation through [Publication Preparation](publication-validation.md). Slice 6 adds a separate [Local Publishing](safe-publishing.md) build command. Calling the rendering APIs alone does not modify dist/ or sources.
 
 ## API
 
@@ -65,4 +65,4 @@ Synthetic tests exercise basic and landing layouts, English and Spanish, nested 
 
 Local verification on Windows with Node.js v24.11.1: npm run check passes ESLint and all 175 tests. The isolated template/preparation commit also passes its own 159-test suite. Hosted Windows/Linux CI results remain separate evidence.
 
-Discovery files, unchanged standalone Markdown emission, and planned rendered link/fragment validation are now implemented separately in Slice 5. Media decoding, safe disk promotion, and cleanup remain later work. Semantic accuracy and translation quality still require assistant/human review. Browser review of the real bilingual demonstration belongs to Slice 7; no browser performance or hosted CI results are claimed here.
+Discovery files, unchanged standalone Markdown emission, and planned rendered link/fragment validation are implemented separately in Slice 5; safe local disk promotion/recovery/cleanup is implemented in Slice 6. Media decoding, semantic accuracy, and translation quality still require later checks or assistant/human review. Browser review of the real bilingual demonstration belongs to Slice 7; no browser performance or hosted CI results are claimed here.

@@ -18,6 +18,9 @@
     "inventory": "node src/cli.js inventory",
     "inspect": "node src/cli.js inspect",
     "validate": "node src/cli.js validate",
+    "build": "node src/cli.js build",
+    "clean": "node src/cli.js clean",
+    "recover": "node src/cli.js recover",
     "lint": "eslint .",
     "test": "node --test",
     "check": "npm run lint && npm test"

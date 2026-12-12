@@ -12,7 +12,7 @@
 
 ## Active Milestone: First Successful Website
 
-Follow [First Successful Website](first-website-milestone.md) for the ordered slices and acceptance criteria. The selected first scenario is Wragsite's own introduction/demo, one logical landing page in en and es. Slices 0 through 5 are complete, including discovery exports and in-memory publication validation. Slice 6 (safe staged publishing, ownership, recovery, and cleanup) is next. See [Publication Validation](publication-validation.md), [Discovery Exports](discovery-exports.md), [Project Rendering](project-rendering.md), and [Source Validation](source-validation.md) for contracts and evidence.
+Follow [First Successful Website](first-website-milestone.md) for the ordered slices and acceptance criteria. Slices 0 through 6 are complete, including ownership-aware local publishing, recovery, and cleanup. Slice 7 is next: Wragsite's real introduction/demo, one logical landing page in en and es, with desktop/mobile browser review. See [Safe Local Publishing](safe-publishing.md), [Publication Validation](publication-validation.md), and [Discovery Exports](discovery-exports.md) for contracts and limits.
 
 This milestone connects the information model and publishing engine to a real consumer rather than postponing all consumer work until the broader framework is complete.
 

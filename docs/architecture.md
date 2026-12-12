@@ -109,7 +109,7 @@ AGENTS.md links to framework guidance and local website guidance. Workflows are 
 
 ## 9. Deterministic Tools and Output Protection
 
-Implemented commands: inventory, inspect, and validate, with source-only default and opt-in --rendered publication checks. In-memory rendering/export/preparation APIs are also available; see project-rendering.md, discovery-exports.md, and publication-validation.md. Planned commands: impact, build, and explicit clean. Supply readable and JSON diagnostics with page, locale, file, field, and reason. The promotion and publishing behavior below is planned.
+Implemented commands: inventory, inspect, validate, build, clean, and recover. Validation is source-only by default with opt-in --rendered publication checks. Build writes local output; clean/recover default to dry-run. In-memory APIs remain available. See publication-validation.md and safe-publishing.md. Impact analysis remains planned. Supply readable and JSON diagnostics with page, locale, file, field, and reason.
 
 Validate all required sources and output relationships before promotion. Stage rendering outside dist/. Record generated paths and hashes in a private manifest. Preserve unowned files and manually maintained .htaccess/assets. Explicit adoption is required before claiming existing outputs. Detect modified generated files and concurrent builds.
 

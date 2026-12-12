@@ -1,6 +1,6 @@
 # Implemented Foundation Contracts
 
-Status: Executable foundation behavior. This file does not claim the planned publishing engine exists.
+Status: Executable foundation behavior, including local publishing. Hosting deployment and the real consumer demo are not yet implemented.
 
 ## CLI
 
@@ -12,10 +12,11 @@ Invoke the entry point with node src/cli.js. File paths in this example assume t
 | --help alone | 0 | Foundation help and implementation status | Empty |
 | Valid inventory/inspect invocation | 0 | Readable result or JSON envelope | Empty |
 | Successful validation | 0 | Source or opt-in rendered-output report/JSON envelope | Warnings only in human mode |
+| Successful build/clean/recover | 0 | Local operation/plan summary or JSON envelope | Warnings only in human mode |
 | Project or selection failure | 1 | JSON error envelope in --json mode | Human diagnostics otherwise |
 | Invalid argument sequence | 2 | JSON error envelope in --json mode | Human diagnostics otherwise |
 
-Help must identify Wragsite, describe inventory, inspect, and validate with its opt-in --rendered flag, and explain that rendering/publishing commands are not implemented. It must not claim that build or deployment work. Exact help wording is not a compatibility promise; these behavioral facts are.
+Help must identify Wragsite and describe inventory, inspect, validate, build, clean, and recover. It must distinguish read-only modes from local writes, describe adoption/recovery safeguards, and state that deployment is not implemented. Exact help wording is not a compatibility promise; these behavioral facts are.
 
 tests/cli.test.js checks this contract against real child processes. Future feature work updates this contract and the tests together. The architecture's acceptance gates become executable tests as the corresponding engine behavior is introduced.
 
@@ -54,3 +55,7 @@ Slice 6 introduces fixed output/private-state layout, strict manifest/lock/journ
 ## Local Publishing APIs
 
 Slice 6 adds buildProject, cleanProject, and recoverProject with ownership planning, exact path/hash adoption, private stages/backups, journaled promotion/rollback, dead-owner recovery, and explicit obsolete cleanup. See [Safe Local Publishing](safe-publishing.md) and tests/build-project.test.js. Local artifact creation never implies hosting deployment or editorial approval.
+
+## Publishing Commands
+
+Slice 6 exposes build, clean, and recover through the existing CLI and npm scripts. See safe-publishing.md for exact flags, dry-run defaults, JSON envelopes, exit codes, and limits. tests/build-commands.test.js checks real subprocesses, silent npm output, argument rejection, adoption, and refusal to unlock live writers.

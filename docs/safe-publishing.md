@@ -81,3 +81,26 @@ Build/cleanup summaries identify applied versus dry-run, deployed=false, output=
 Structured diagnostics include E_BUILD_PATH, E_BUILD_STATE, E_BUILD_LOCK, E_BUILD_PENDING, E_BUILD_CONFLICT, E_BUILD_ADOPTION, E_BUILD_OWNERSHIP, E_OUTPUT_CHANGED, E_BUILD_IO, and E_BUILD_RECOVERY. Ordinary source/rendering diagnostics retain their existing codes. Unexpected filesystem messages do not expose workstation paths in command diagnostics.
 
 Tests use isolated websites and public directories. Internal JavaScript checkpoint hooks inject exceptions or terminate subprocesses at transaction boundaries; source JSON and CLI flags cannot request fault injection. Coverage includes initial builds, no-op rebuilds, manual assets/hosting files, adoption, invalid content, modified outputs, obsolete cleanup, reintroduced pages, write/delete/manifest failures, rollback failure, process interruption, interrupted rollback, terminal commit recovery, tampered backups/journals, and lock ownership. No production or real consumer files are used.
+
+## Commands
+
+```bash
+npm run --silent build -- --dry-run --json
+npm run --silent build -- --origin https://example.invalid --json
+npm run --silent clean -- --dry-run --json
+npm run --silent clean -- --apply --json
+npm run --silent recover -- --dry-run --json
+npm run --silent recover -- --apply --token <reviewed-dead-owner-token> --json
+```
+
+These examples assume website/ has been configured; the real demo arrives in Slice 7. --project selects the source directory, not an arbitrary public destination. Build applies by default; --dry-run requests an observation only. clean and recover default to dry-run and require --apply for changes. --apply and --dry-run cannot be combined. --origin is accepted by build/clean, not recover. --page/--locale are not accepted by any writer. --rendered remains validate-only.
+
+CLI adoption uses repeatable --adopt path=sha256, for example --adopt en/index.html=<reviewed-current-sha256>. Each approval must be separately reviewed. --token is restricted to recover --apply. Other options cannot be repeated. Help works without a configured website; unsupported/ambiguous usage exits 2. Structural/ownership/filesystem failures exit 1, successful plans/operations exit 0.
+
+JSON is a single stdout envelope with ok, command, and data, or failure diagnostics. No progress/parser/warning text is mixed into JSON stdout/stderr. Human output identifies dry-run/apply, effective origin, placeholder warnings, path actions, obsolete files, and the absence of deployment/editorial approval. Use silent npm to suppress npm's own banners. Neither build nor cleanup implicitly commits, pushes, releases, or deploys anything.
+
+## Verification Evidence
+
+Local Windows / Node.js v24.11.1 verification: npm run check passes ESLint and all 229 tests with no skips. Independently exported commit snapshots pass 203 tests for the guarded-state foundation and 223 tests for the publishing engine. UTF-8/LF/final-newline checks, JSON parsing, local documentation links, package/lock agreement, and Git whitespace checks pass. No dependencies were added for Slice 6.
+
+All build, cleanup, crash, and recovery exercises use temporary fixture copies, not the actual consumer dist/. Hosted Windows/Linux CI, browser performance/accessibility, real translations, and production deployment remain separate evidence and are not claimed by these local results.

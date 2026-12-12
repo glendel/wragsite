@@ -1,6 +1,6 @@
 # Source Validation: Slice 3
 
-Status: The read-only validateProject API and default validate CLI mode are implemented. Opt-in validate --rendered now checks the in-memory publication; see [Publication Validation](publication-validation.md). This document describes source-only behavior. Disk publication remains later work.
+Status: The read-only validateProject API and default validate CLI mode are implemented. Opt-in validate --rendered checks the in-memory publication; see [Publication Validation](publication-validation.md). This document describes source-only behavior. A separate local build command is documented in [Safe Local Publishing](safe-publishing.md).
 
 ## Command
 

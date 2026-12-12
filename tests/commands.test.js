@@ -83,7 +83,7 @@ test('bad page selection emits a structured failure', async (t) => {
 
 for (const args of [['inspect', '--json'], ['inventory', '--page', 'index', '--json'],
   ['inventory', '--project', 'one', '--project', 'two', '--json'],
-  ['inventory', '--unknown', '--json'], ['build', '--json'], ['inventory', '--json=false']]) {
+  ['inventory', '--unknown', '--json'], ['deploy', '--json'], ['inventory', '--json=false']]) {
   test(`usage errors fail with exit 2: ${JSON.stringify(args)}`, () => {
     const result = run(args, tmpdir());
     assert.equal(result.status, 2);

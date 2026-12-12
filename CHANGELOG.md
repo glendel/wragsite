@@ -6,11 +6,12 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 ### Added
 
+- Slice 6 build/clean/recover commands and npm scripts, with no-write planning, repeatable exact adoption approvals, explicit cleanup/recovery application, machine-readable summaries, and no implicit deployment.
 - Slice 6 local publishing APIs with hash-based ownership/adoption, staged writes, backups and recovery journals, process-interruption recovery, explicit obsolete cleanup, and failure-preservation tests. No hosting deployment is performed.
 - Slice 6 guarded filesystem/state primitives: fixed sibling output paths, strict ownership/journal schemas, exact-case and symlink/junction protection, and exclusive token-checked writer locks without age-based expiration.
 - Slice 5 publication preparation/validation and opt-in validate --rendered: complete planned-file checks, parsed HTML/Markdown fragments, local asset/link checks, sitemap coverage, metadata identity, locale-local reachability, and source-versus-output reports. No disk publication is performed.
 - Slice 5 in-memory publication inventory and discovery exports: canonical multilingual sitemap, explicit crawling policy, unchanged Markdown companions, complete llms.txt/llms-full.txt coverage, and scoped aggregate links/anchors with advisory size warnings.
-- Slice 4 in-memory HTML assembly, localized navigation and machine links, canonical/language/social metadata, common JSON-LD, deterministic captured asset plans, and document/collision regression checks. Discovery exports and publication remain unimplemented.
+- Slice 4 in-memory HTML assembly, localized navigation and machine links, canonical/language/social metadata, common JSON-LD, deterministic captured asset plans, and document/collision regression checks.
 - Slice 4 template/preparation primitives: context-checked interpolation, branded HTML fragments, safe JSON-LD serialization, captured source snapshots, localized labels, and explicit stylesheet/script declarations.
 
 - Slice 3 source-validation API with calendar/layout checks, parsed Markdown/YAML identity and backlinks, explicit image/file asset scopes, local reference checks, and nonblocking review boundaries.
@@ -19,14 +20,14 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 - Node.js ESM foundation with ESLint, dependency lockfile, and a combined check command.
 - Clone-based core/website ownership boundaries and assistant entry points.
-- Architecture and workflows covering multilingual static publishing, Markdown companions, llms.txt, and llms-full.txt. These publishing features are specified, not implemented.
+- Architecture and workflows covering multilingual static publishing, Markdown companions, llms.txt, and llms-full.txt.
 - CLI help with explicit failure for unsupported arguments.
 - Automated CLI contract tests and Windows/Linux CI configuration.
 - MIT license, contribution guidelines, and documented compatibility expectations.
 - UTF-8/LF editor defaults, Git text attributes, and Linux-compatible development guidance.
 - A sliced implementation milestone for the first bilingual Wragsite introduction/demo, including safety, discovery, and reuse acceptance criteria.
 - Slice 1: a read-only project-loading API with Ajv base schemas, explicit page selection, validated configuration/defaults, source provenance, and structured diagnostics.
-- Synthetic minimal, bilingual, and nested-page fixtures with loader tests for malformed inputs, locale requirements, path containment, source preservation, and unchanged Markdown bytes. Publishing remains unimplemented.
+- Synthetic minimal, bilingual, and nested-page fixtures with loader tests for malformed inputs, locale requirements, path containment, source preservation, and unchanged Markdown bytes.
 - Slice 2: deterministic discovery, derived HTML/Markdown routes, parent/related/navigation resolution, and read-only inventory/inspection with source/default/derived provenance.
 - Exact-case source checks across platforms, page-tree symlink rejection, reserved output planning, and command tests including silent npm JSON output.
 

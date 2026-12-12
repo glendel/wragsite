@@ -1,6 +1,6 @@
 # Assistant Workflows
 
-Status: Foundation procedures; publishing commands are planned until implemented.
+Status: Foundation procedures with implemented local build, cleanup, and recovery commands. Hosting deployment remains external.
 
 ## Start a Website
 
@@ -10,6 +10,8 @@ Status: Foundation procedures; publishing commands are planned until implemented
 4. Inspect and validate complete locale/page pairs.
 5. Build and review discovery coverage, output changes, freshness report, and human layout.
 6. Deliver dist/ as a copyable artifact with hosting assumptions documented.
+
+Before applying a build, inspect npm run build -- --dry-run. Existing unowned targets require separately reviewed exact path/hash adoption; do not invent approval to resolve a conflict. clean and recover default to dry-run. Apply them only after reviewing bounded changes and lock/recovery evidence. See [Safe Local Publishing](safe-publishing.md). Never apply writer commands directly to committed fixture folders.
 
 ## Maintain Information
 
