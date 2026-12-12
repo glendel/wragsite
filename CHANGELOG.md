@@ -6,6 +6,7 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 ### Added
 
+- Slice 6 guarded filesystem/state primitives: fixed sibling output paths, strict ownership/journal schemas, exact-case and symlink/junction protection, and exclusive token-checked writer locks without age-based expiration.
 - Slice 5 publication preparation/validation and opt-in validate --rendered: complete planned-file checks, parsed HTML/Markdown fragments, local asset/link checks, sitemap coverage, metadata identity, locale-local reachability, and source-versus-output reports. No disk publication is performed.
 - Slice 5 in-memory publication inventory and discovery exports: canonical multilingual sitemap, explicit crawling policy, unchanged Markdown companions, complete llms.txt/llms-full.txt coverage, and scoped aggregate links/anchors with advisory size warnings.
 - Slice 4 in-memory HTML assembly, localized navigation and machine links, canonical/language/social metadata, common JSON-LD, deterministic captured asset plans, and document/collision regression checks. Discovery exports and publication remain unimplemented.

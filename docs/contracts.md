@@ -46,3 +46,7 @@ Slice 5 adds publicationInventory and discoveryExports over captured inputs. See
 ## Publication Validation
 
 Slice 5 also adds preparePublication, preparePublicationFromSnapshot, validatePublication, validateRenderedProject, and validate --rendered. See [Publication Validation](publication-validation.md) for complete planned files, local links/fragments, metadata, sitemap coverage, reachability, reports, and explicit limits. tests/publication-validation.test.js and tests/commands.test.js exercise the contract. No API or command in this slice writes dist/ or authorizes deployment.
+
+## Guarded Build State
+
+Slice 6 introduces fixed output/private-state layout, strict manifest/lock/journal schemas, guarded filesystem access, and exclusive identity-checked locks. See [Guarded Build State](build-state.md). tests/build-state.test.js exercises this foundation independently of the publishing commands.
