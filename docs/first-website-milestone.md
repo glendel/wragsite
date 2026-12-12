@@ -1,6 +1,6 @@
 # Milestone: First Successful Website
 
-Status: In progress. Slices 0 through 6 are complete; Slice 7 is next. See safe-publishing.md for local build/recovery/cleanup and publication-validation.md for output checks and limits.
+Status: In progress. Slices 0 through 7 are complete; Slice 8 is next. See demo-review.md for real-demo build/browser evidence, pending human approval, and deferred hosted CI investigation.
 
 ## 1. Outcome
 
@@ -78,7 +78,7 @@ Update this table as work proceeds. Complete a slice only when its acceptance ev
 | 4 | In-memory HTML and asset rendering | 3 | Complete |
 | 5 | Discovery exports and rendered-link validation | 4 | Complete |
 | 6 | Safe staged build, ownership, recovery, and cleanup | 5 | Complete |
-| 7 | Real bilingual demo content and browser review | 6 | Planned |
+| 7 | Real bilingual demo content and browser review | 6 | Complete |
 | 8 | Consumer independence and final acceptance evidence | 7 | Planned |
 
 ## 6. Slice 1: Project Contract and Fixtures
@@ -157,6 +157,8 @@ Build and preview using a simple static server. Check desktop and mobile screens
 
 Acceptance: both pages and companions are usable, complete, factually consistent, and accurately describe implemented capability. Review feedback is recorded; unresolved human approval is reported rather than assumed. The artifact needs no Node.js server at request time.
 
+Implemented evidence: website/ contains the complete en/es landing source, rich companions, templates, CSS, and a compressed conceptual visual. The unchanged core produces the real ten-file artifact deterministically. Browser review across mobile/tablet/desktop widths, keyboard navigation, language switching, image loading, and discovery access is recorded in [Demo Review](demo-review.md), alongside byte measurements and local test results. Human editorial/translation approval is pending. Hosted Slice 6 CI failed; further investigation was explicitly deferred by the human. No production deployment or ranking/accessibility certification is claimed.
+
 ## 13. Slice 8: Prove Reuse and Close the Milestone
 
 Create an isolated second synthetic website with different name, origin, page content, section order, and assets. Build it without modifying framework code. This is a test fixture, not another maintained production consumer.
@@ -169,7 +171,7 @@ Acceptance: an assistant can follow repository instructions from project discove
 
 ## 14. Command Surface
 
-inventory, inspect, source-stage validate, opt-in validate --rendered, build, clean, and recover are implemented. Build applies locally by default; clean/recover default to dry-run. Impact analysis remains planned. Current help distinguishes read-only inspection from local file-writing commands.
+inventory, inspect, source-stage validate, opt-in validate --rendered, build, clean, and recover are implemented. A separate npm run preview tool serves the built static artifact on loopback. Build applies locally by default; clean/recover default to dry-run. Impact analysis remains planned. Current help distinguishes read-only inspection from local file-writing commands.
 
 ```bash
 npm run --silent inventory -- --json
@@ -180,6 +182,7 @@ npm run build -- --origin https://example.invalid
 npm run clean -- --dry-run
 npm run clean -- --apply
 npm run recover -- --dry-run
+npm run preview
 npm run check
 ```
 
@@ -206,4 +209,4 @@ Full source-revision translation tracking, general impact analysis, shared fact/
 
 For each slice, define its observable contracts, write focused failing tests for core behavior, implement, run relevant checks, and update status/evidence. Keep all tests isolated from the real consumer's output. Share progress and explain decisions that affect the contract. Refine the plan when implementation reveals a concrete problem, recording the reason rather than silently changing agreed requirements.
 
-The next executable step is Slice 7: configure the real bilingual Wragsite introduction/demo, build it through the generic engine, and review it in desktop/mobile browsers. Local disk publishing is implemented; no public demo, hosted deployment, or human editorial approval is claimed yet.
+The next executable step is Slice 8: prove an independent consumer without core customization and complete the milestone acceptance report. The real bilingual demo is built and locally reviewed; human editorial approval, deferred CI diagnosis, and production deployment remain explicitly separate.

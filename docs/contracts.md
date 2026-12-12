@@ -1,6 +1,6 @@
 # Implemented Foundation Contracts
 
-Status: Executable foundation behavior, including local publishing. Hosting deployment and the real consumer demo are not yet implemented.
+Status: Executable foundation behavior, including local publishing and the real bilingual demo. Hosting deployment is not implemented; independent-consumer proof and final milestone acceptance remain Slice 8 work.
 
 ## CLI
 
@@ -63,3 +63,7 @@ Slice 6 exposes build, clean, and recover through the existing CLI and npm scrip
 ## Static Preview
 
 Slice 7 adds the separate npm run preview development tool, with a loopback-only read-only static server, nonindexing headers, guarded paths, and correct text/media types. See [Local Preview](local-preview.md) and tests/preview.test.js. This tool is not a deployment service and does not change build ownership or public bytes.
+
+## Real Demonstration
+
+Slice 7 supplies the actual website-owned en/es demonstration and acceptance checks under website/checks/. See [Demo Website](demo-website.md) and [Demo Review](demo-review.md). The core remains brand-independent and unchanged; website customization, preview policy, and byte budgets are consumer-owned. Local structural/browser evidence does not imply human approval or green hosted CI.

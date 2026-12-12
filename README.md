@@ -6,7 +6,9 @@ Clone the project into an independent website repository, connect an assistant, 
 
 ## Status
 
-This foundation loads, inspects, validates, renders, and builds multilingual static websites into local dist/. It includes discovery exports, hash-based ownership, private staging/backups, explicit recovery, and obsolete-file cleanup. See [Publication Validation](docs/publication-validation.md) and [Safe Local Publishing](docs/safe-publishing.md) for commands and safety limits. validate --rendered remains read-only; build writes locally, while clean/recover default to dry-run. The real Wragsite demo and browser review are next. Hosting deployment is not implemented.
+This foundation loads, inspects, validates, renders, and builds multilingual static websites into local dist/. The bilingual demo is built and locally reviewed; see [Demo Review](docs/demo-review.md). It includes discovery exports, hash-based ownership, private staging/backups, explicit recovery, and obsolete-file cleanup. validate --rendered remains read-only; build writes locally, while clean/recover default to dry-run. Hosting deployment is not implemented. The placeholder origin and pending human review mean this is not production approval.
+
+Local lint/tests pass; the pushed Slice 6 hosted CI run failed and investigation was explicitly deferred. See the review report for the exact result and remaining work.
 
 ## Toolchain
 
@@ -22,14 +24,17 @@ npm run --silent inventory -- --project tests/fixtures/minimal --json
 npm run --silent inspect -- --project tests/fixtures/bilingual --page index --locale es --json
 npm run --silent validate -- --project tests/fixtures/bilingual --json
 npm run --silent validate -- --rendered --project tests/fixtures/bilingual --json
+npm run --silent validate -- --rendered --json
 npm run lint
 npm test
 npm run check
+npm run build
+npm run preview
 ```
 
 The foundation includes automated CLI, loader, rendering/export, validation, ownership, failure-preservation, and subprocess recovery tests. Package publication and naming availability remain undecided; the package is private to prevent accidental npm publication. GitHub Actions is configured to run lint and tests on Windows and Linux with Node.js 22.13 and 24. Use silent npm or direct node invocation when parsing JSON output.
 
-After configuring website/, use npm run build -- --dry-run to inspect the plan, then npm run build to write local output. npm run clean and npm run recover are read-only by default. Do not apply builds directly to committed fixture directories; automated tests use isolated copies. See [Safe Local Publishing](docs/safe-publishing.md) for explicit adoption and recovery requirements.
+For the included demo, use npm run build -- --dry-run to inspect the plan, then npm run build to write local output. npm run preview serves [English](http://127.0.0.1:4173/en/) and [Spanish](http://127.0.0.1:4173/es/) on loopback only. See [Local Preview](docs/local-preview.md). npm run clean and npm run recover are read-only by default. Do not apply builds directly to committed fixture directories; automated tests use isolated copies. See [Safe Local Publishing](docs/safe-publishing.md) for explicit adoption and recovery requirements.
 
 ## License and Contributions
 

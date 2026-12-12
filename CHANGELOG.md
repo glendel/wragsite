@@ -6,6 +6,7 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 ### Added
 
+- Slice 7 review report with actual build determinism, desktop/mobile/browser observations, measured file sizes, explicit pending human approval, and the failed/deferred hosted CI result. Slice 8 remains the final independent-consumer acceptance step.
 - Slice 7 dependency-free local static preview with loopback binding, nonindexing headers, guarded public-file access, and HTTP/content-type regression checks.
 - Slice 7 website-owned bilingual demonstration: complete JSON/Markdown, localized HTML templates, shared CSS, a compressed conceptual visual, explicit preview policy, and website-owned acceptance checks without core customization. Generated dist/ is ignored and rebuilt from tracked sources.
 - Slice 6 build/clean/recover commands and npm scripts, with no-write planning, repeatable exact adoption approvals, explicit cleanup/recovery application, machine-readable summaries, and no implicit deployment.
