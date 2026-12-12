@@ -8,6 +8,29 @@ import { createPreviewServer } from '../scripts/preview.js';
 
 const { fetch } = globalThis;
 
+test('preview mounts the same dist layout under an explicit safe path', async (t) => {
+  const root = await mkdtemp(path.join(tmpdir(), 'wragsite-mounted-preview-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(path.join(root, 'en'));
+  await mkdir(path.join(root, 'assets'));
+  await writeFile(path.join(root, 'en/index.html'), '<h1>Mounted</h1>');
+  await writeFile(path.join(root, 'assets/site.css'), 'body {}');
+  await writeFile(path.join(root, '.htaccess'), 'private server rules');
+  const server = await createPreviewServer(root, { basePath: '/nested/demo/' });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(async () => { server.closeAllConnections(); await new Promise((resolve) => server.close(resolve)); });
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  assert.equal((await fetch(`${origin}/nested/demo/en/`)).status, 200);
+  const css = await fetch(`${origin}/nested/demo/assets/site.css`);
+  assert.equal(css.status, 200);
+  assert.match(css.headers.get('content-type'), /text\/css/);
+  for (const file of ['/en/', '/assets/site.css', '/nested/demolition/en/', '/nested/demo/.htaccess', '/nested/demo/%2e%2e%2f.htaccess']) {
+    assert.equal((await fetch(`${origin}${file}`)).status, 404, file);
+  }
+  await assert.rejects(createPreviewServer(root, { basePath: '/unsafe' }), /basePath/);
+});
+
 test('preview serves only public files, correct types, HEAD, and nonindexing headers', async (t) => {
   const directory = await mkdtemp(path.join(tmpdir(), 'wragsite-preview-'));
   const root = path.join(directory, 'dist');
