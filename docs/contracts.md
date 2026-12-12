@@ -11,11 +11,11 @@ Invoke the entry point with node src/cli.js. File paths in this example assume t
 | None | 0 | Foundation help and implementation status | Empty |
 | --help alone | 0 | Foundation help and implementation status | Empty |
 | Valid inventory/inspect invocation | 0 | Readable result or JSON envelope | Empty |
-| Successful source validation | 0 | Source report or JSON envelope | Warnings only in human mode |
+| Successful validation | 0 | Source or opt-in rendered-output report/JSON envelope | Warnings only in human mode |
 | Project or selection failure | 1 | JSON error envelope in --json mode | Human diagnostics otherwise |
 | Invalid argument sequence | 2 | JSON error envelope in --json mode | Human diagnostics otherwise |
 
-Help must identify Wragsite, describe inventory, inspect, and source-stage validate, and explain that rendering/publishing commands are not implemented. It must not claim that build or deployment work. Exact help wording is not a compatibility promise; these behavioral facts are.
+Help must identify Wragsite, describe inventory, inspect, and validate with its opt-in --rendered flag, and explain that rendering/publishing commands are not implemented. It must not claim that build or deployment work. Exact help wording is not a compatibility promise; these behavioral facts are.
 
 tests/cli.test.js checks this contract against real child processes. Future feature work updates this contract and the tests together. The architecture's acceptance gates become executable tests as the corresponding engine behavior is introduced.
 
@@ -42,3 +42,7 @@ Slice 4 also adds renderProject and renderPreparedProject, localized system/page
 ## Discovery Exports
 
 Slice 5 adds publicationInventory and discoveryExports over captured inputs. See [Discovery Exports](discovery-exports.md) for sitemap, robots, unchanged companions, full-guide transformations, deterministic ordering, and limits. tests/discovery-exports.test.js exercises this contract. Generation alone does not validate every rendered link or authorize publication.
+
+## Publication Validation
+
+Slice 5 also adds preparePublication, preparePublicationFromSnapshot, validatePublication, validateRenderedProject, and validate --rendered. See [Publication Validation](publication-validation.md) for complete planned files, local links/fragments, metadata, sitemap coverage, reachability, reports, and explicit limits. tests/publication-validation.test.js and tests/commands.test.js exercise the contract. No API or command in this slice writes dist/ or authorizes deployment.

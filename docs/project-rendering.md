@@ -1,6 +1,6 @@
 # In-memory Rendering: Slice 4
 
-Status: HTML and asset planning APIs are implemented. No render/build command or publication step is available yet. All output stays in memory; existing dist/ files and source files remain unchanged.
+Status: HTML and asset planning APIs are implemented. Slice 5 now adds complete in-memory exports and validation through [Publication Preparation](publication-validation.md). No render/build command or disk publication step is available yet. Existing dist/ files and source files remain unchanged.
 
 ## API
 
@@ -30,7 +30,7 @@ The result has schemaVersion=1, stage=rendered, published=false, files, assets, 
 - Repeated assets may share a destination only when spelling, kind, ownership, and bytes agree. Case-folded conflicts and file/directory prefix conflicts fail before publication planning.
 - warnings and sourceReport preserve source-check evidence. No private absolute filesystem roots are placed in public artifact descriptors.
 
-The result is an internal API object containing Buffers, not a JSON command envelope. It does not yet include standalone Markdown or discovery-export files. Those enter the complete publication inventory in Slice 5.
+The result is an internal API object containing Buffers, not a JSON command envelope. renderProject returns HTML and asset plans only. Use the Slice 5 preparePublication API for standalone Markdown, discovery-export files, and complete planned-link checks.
 
 ## Templates and Localized Content
 
@@ -65,4 +65,4 @@ Synthetic tests exercise basic and landing layouts, English and Spanish, nested 
 
 Local verification on Windows with Node.js v24.11.1: npm run check passes ESLint and all 175 tests. The isolated template/preparation commit also passes its own 159-test suite. Hosted Windows/Linux CI results remain separate evidence.
 
-Discovery files, unchanged standalone Markdown emission, complete rendered link/fragment validation, media decoding, safe disk promotion, and cleanup remain later work. Semantic accuracy and translation quality still require assistant/human review. Browser review of the real bilingual demonstration belongs to Slice 7; no browser performance or hosted CI results are claimed here.
+Discovery files, unchanged standalone Markdown emission, and planned rendered link/fragment validation are now implemented separately in Slice 5. Media decoding, safe disk promotion, and cleanup remain later work. Semantic accuracy and translation quality still require assistant/human review. Browser review of the real bilingual demonstration belongs to Slice 7; no browser performance or hosted CI results are claimed here.

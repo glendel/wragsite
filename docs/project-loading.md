@@ -1,6 +1,6 @@
 # Project Loading: Slice 1 Contract
 
-Status: Implemented source-loading API. Slice 2 now builds discovery, routes, and inventory/inspection on top of this loader; see [Project Inspection](project-inspection.md). Full content validation, rendering, and publishing remain later slices.
+Status: Implemented source-loading API. Later slices build discovery, routes, inspection, source checks, and in-memory publication on this loader. See [Project Inspection](project-inspection.md), [Source Validation](source-validation.md), and [Publication Validation](publication-validation.md). Disk publishing remains later work.
 
 ## API
 

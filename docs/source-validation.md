@@ -1,6 +1,6 @@
 # Source Validation: Slice 3
 
-Status: The read-only validateProject API and validate CLI are implemented. Separate in-memory rendering APIs are now available; see [Project Rendering](project-rendering.md). The validate command remains source-only. Complete output validation and publishing remain later work.
+Status: The read-only validateProject API and default validate CLI mode are implemented. Opt-in validate --rendered now checks the in-memory publication; see [Publication Validation](publication-validation.md). This document describes source-only behavior. Disk publication remains later work.
 
 ## Command
 
@@ -10,7 +10,7 @@ node src/cli.js validate --project tests/fixtures/minimal
 node src/cli.js validate --project tests/fixtures/bilingual --origin https://preview.example.invalid --json
 ```
 
-The command checks the whole selected project. It accepts --project, --origin, --json, and --help; --page and --locale are rejected because they could hide incomplete website content. The project path follows the existing CLI conventions, defaulting to website/ relative to the caller. Use silent npm for machine-readable output.
+The command checks the whole selected project. Source-only mode accepts --project, --origin, --json, and --help; --rendered selects the additional pipeline documented separately. --page and --locale are rejected because they could hide incomplete website content. The project path follows the existing CLI conventions, defaulting to website/ relative to the caller. Use silent npm for machine-readable output.
 
 JSON success is one stdout envelope with ok=true, command=validate, and the report in data. Source failures exit 1 and emit ok=false, the report in data, and its diagnostics at the envelope level. No progress messages or parser warnings are mixed into JSON stdout/stderr. Usage errors retain exit 2 and the existing E_CLI envelope. Human success reports counts and the source-only limit; human diagnostics/warnings use stderr.
 
@@ -50,7 +50,7 @@ Parse CommonMark with remark and YAML frontmatter with the yaml library. Frontma
 
 Require exactly one top-level H1 whose parsed text matches the page title. Require body prose beyond headings and link-only content. This is a structural threshold, not proof of useful or accurate writing. An actual Markdown link or HTML anchor/area must lead back to the page's canonical HTML URL; a code-fenced example or HTML resource declaration does not count.
 
-Companions remain unchanged byte-for-byte. The parser retains full body text and metadata for later derived exports; it does not summarize, rewrite, render, or execute them.
+Companions remain unchanged byte-for-byte. The parser retains full body text and metadata used by the separate derived exports; source validation does not summarize, rewrite, render, or execute them.
 
 Use root-relative backlinks when building with different origins. Authored absolute canonicals/backlinks are checked against the effective origin, so a production-only canonical may need an explicit source decision before a staging build. The framework does not silently rewrite companion files.
 

@@ -6,7 +6,7 @@ Clone the project into an independent website repository, connect an assistant, 
 
 ## Status
 
-This foundation has source loading, discovery/inspection, a source-validation API/CLI, and in-memory HTML/asset rendering APIs, not a complete publishing builder yet. It includes safe template interpolation, localized document assembly, metadata, and deterministic asset plans. See [Project Loading](docs/project-loading.md), [Project Inspection](docs/project-inspection.md), [Source Validation](docs/source-validation.md), and [Project Rendering](docs/project-rendering.md). Discovery exports, complete rendered-link validation, and publishing remain later work. There is no render/build CLI yet.
+This foundation has source loading, discovery/inspection, safe multilingual HTML rendering, discovery exports, and in-memory publication validation. It is not a disk-publishing builder yet. See [Project Loading](docs/project-loading.md), [Project Inspection](docs/project-inspection.md), [Source Validation](docs/source-validation.md), [Project Rendering](docs/project-rendering.md), [Discovery Exports](docs/discovery-exports.md), and [Publication Validation](docs/publication-validation.md). validate --rendered checks the planned HTML, Markdown, assets, sitemap, and AI guides without changing dist/. Safe disk publication remains later work; there is no render/build CLI yet.
 
 ## Toolchain
 
@@ -21,12 +21,13 @@ npm run help
 npm run --silent inventory -- --project tests/fixtures/minimal --json
 npm run --silent inspect -- --project tests/fixtures/bilingual --page index --locale es --json
 npm run --silent validate -- --project tests/fixtures/bilingual --json
+npm run --silent validate -- --rendered --project tests/fixtures/bilingual --json
 npm run lint
 npm test
 npm run check
 ```
 
-The foundation includes automated CLI, loader, discovery, inspection, and source-validation contract tests. Package publication and naming availability remain undecided; the package is private to prevent accidental npm publication. GitHub Actions is configured to run lint and tests on Windows and Linux with Node.js 22.13 and 24. Use silent npm or direct node invocation when parsing JSON output.
+The foundation includes automated CLI, loader, discovery, inspection, source-validation, rendering, export, and output-validation contract tests. Package publication and naming availability remain undecided; the package is private to prevent accidental npm publication. GitHub Actions is configured to run lint and tests on Windows and Linux with Node.js 22.13 and 24. Use silent npm or direct node invocation when parsing JSON output.
 
 ## License and Contributions
 

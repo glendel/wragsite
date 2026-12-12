@@ -205,3 +205,49 @@ test('silent npm validate emits parseable JSON', async (t) => {
   assert.equal(result.stderr, '');
   assert.equal(JSON.parse(result.stdout).data.stage, 'source');
 });
+
+test('rendered validation emits an honest output-stage envelope and supports origin overrides', async (t) => {
+  const { root, directory } = await project(t);
+  const result = run(['validate', '--rendered', '--project', root, '--origin', 'https://preview.example.invalid', '--json'], directory);
+  assert.equal(result.status, 0, result.stdout);
+  assert.equal(result.stderr, '');
+  const envelope = JSON.parse(result.stdout);
+  assert.equal(envelope.ok, true);
+  assert.equal(envelope.data.stage, 'output');
+  assert.equal(envelope.data.rendered, true);
+  assert.equal(envelope.data.reviewStatus, 'not-assessed');
+  const human = run(['validate', '--rendered', '--project', root], directory);
+  assert.match(human.stdout, /Output validation passed/);
+  assert.match(human.stdout, /not published/);
+});
+
+test('rendered validation returns link failures without writing output', async (t) => {
+  const { root, directory } = await project(t);
+  const file = path.join(root, 'templates/pages/landing.html');
+  await writeFile(file, `${await readFile(file, 'utf8')}<a href="/en/#missing">Broken</a>`);
+  const result = run(['validate', '--rendered', '--project', root, '--json'], directory);
+  assert.equal(result.status, 1);
+  assert.equal(result.stderr, '');
+  const envelope = JSON.parse(result.stdout);
+  assert.equal(envelope.data.valid, false);
+  assert.ok(envelope.diagnostics.some((item) => item.code === 'E_OUTPUT_FRAGMENT'));
+});
+
+test('rendered option is restricted to validate and repeated options fail', () => {
+  for (const args of [['inventory', '--rendered', '--json'], ['validate', '--rendered', '--rendered', '--json']]) {
+    const result = run(args, tmpdir());
+    assert.equal(result.status, 2);
+    assert.equal(JSON.parse(result.stdout).diagnostics[0].code, 'E_CLI');
+  }
+});
+
+test('silent npm rendered validation emits only a JSON envelope', async (t) => {
+  if (!process.env.npm_execpath) return t.skip('Run through npm run check to test the npm wrapper.');
+  const { root } = await project(t);
+  const result = spawnSync(process.execPath, [process.env.npm_execpath, 'run', '--silent', 'validate', '--',
+    '--rendered', '--project', root, '--json'], { cwd: fileURLToPath(new URL('../', import.meta.url)), encoding: 'utf8', timeout: 15000 });
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stdout);
+  assert.equal(result.stderr, '');
+  assert.equal(JSON.parse(result.stdout).data.stage, 'output');
+});

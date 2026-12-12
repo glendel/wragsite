@@ -1,6 +1,6 @@
 # Milestone: First Successful Website
 
-Status: In progress. Slices 0 through 4 are complete; Slice 5 is next. See source-validation.md and project-rendering.md for implemented APIs and their limits.
+Status: In progress. Slices 0 through 5 are complete; Slice 6 is next. See source-validation.md, project-rendering.md, discovery-exports.md, and publication-validation.md for implemented APIs and their limits.
 
 ## 1. Outcome
 
@@ -76,7 +76,7 @@ Update this table as work proceeds. Complete a slice only when its acceptance ev
 | 2 | Discovery, routes, inventory, and inspection | 1 | Complete |
 | 3 | Source validation and Markdown identity | 2 | Complete |
 | 4 | In-memory HTML and asset rendering | 3 | Complete |
-| 5 | Discovery exports and rendered-link validation | 4 | Planned |
+| 5 | Discovery exports and rendered-link validation | 4 | Complete |
 | 6 | Safe staged build, ownership, recovery, and cleanup | 5 | Planned |
 | 7 | Real bilingual demo content and browser review | 6 | Planned |
 | 8 | Consumer independence and final acceptance evidence | 7 | Planned |
@@ -133,6 +133,8 @@ Parse generated HTML/XML/Markdown as appropriate to verify local pages, assets, 
 
 Acceptance: no page/locale is omitted from discovery; special characters are serialized correctly; full exports never truncate; nested fixture links resolve correctly; private metadata stays private; HTML and companion bytes are checked without claiming semantic equivalence of their prose.
 
+Implemented evidence: preparePublication assembles the full in-memory inventory; validate --rendered checks exports, local links, fragments, metadata, and locale-local reachability. Standalone companions remain unchanged; aggregate bodies use structured serialization and scoped links/anchors. Synthetic tests cover malformed XML, missing coverage, private output paths, corrupted metadata, deterministic output, and unchanged dist/ files. See [Discovery Exports](discovery-exports.md) and [Publication Validation](publication-validation.md). Disk promotion remains Slice 6.
+
 ## 11. Slice 6: Safe Build and Cleanup
 
 Introduce build only after the full pipeline can validate and prepare all outputs. Stage privately, compare hashes, and promote only after successful validation. Record a private generated-file manifest and explicit source ownership.
@@ -165,12 +167,13 @@ Acceptance: an assistant can follow repository instructions from project discove
 
 ## 14. Command Surface
 
-inventory, inspect, and source-stage validate are implemented. build and clean remain planned. Add their scripts/help only when their slices implement them; current help accurately describes the read-only commands.
+inventory, inspect, source-stage validate, and opt-in validate --rendered are implemented. build and clean remain planned. Add their scripts/help only when their slices implement them; current help accurately describes the read-only commands.
 
 ```bash
 npm run --silent inventory -- --json
 npm run --silent inspect -- --page index --locale es --json
 npm run --silent validate -- --json
+npm run --silent validate -- --rendered --json
 npm run build -- --origin https://example.invalid
 npm run clean -- --dry-run
 npm run clean -- --apply
@@ -200,4 +203,4 @@ Full source-revision translation tracking, general impact analysis, shared fact/
 
 For each slice, define its observable contracts, write focused failing tests for core behavior, implement, run relevant checks, and update status/evidence. Keep all tests isolated from the real consumer's output. Share progress and explain decisions that affect the contract. Refine the plan when implementation reveals a concrete problem, recording the reason rather than silently changing agreed requirements.
 
-The next executable step is Slice 4: in-memory HTML and asset rendering, using the validated publication model. Source validation will gain rendered checks in Slice 5; safe publishing remains Slice 6.
+The next executable step is Slice 6: safe staged build, output ownership, recovery, and explicit cleanup, using the validated in-memory publication. No public demo or disk publishing command is available yet.
