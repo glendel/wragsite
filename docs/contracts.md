@@ -4,7 +4,7 @@ Status: Executable foundation behavior. This file does not claim the planned pub
 
 ## CLI
 
-Invoke the entry point with node framework/cli.js. File paths in this example assume the repository root; the entry point itself must also work when invoked by absolute path from another working directory.
+Invoke the entry point with node src/cli.js. File paths in this example assume the repository root; the entry point itself must also work when invoked by absolute path from another working directory.
 
 | Arguments | Exit status | Standard output | Standard error |
 |---|---|---|---|

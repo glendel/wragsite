@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
-const cliPath = fileURLToPath(new URL('../framework/cli.js', import.meta.url));
+const cliPath = fileURLToPath(new URL('../src/cli.js', import.meta.url));
 
 function runCli(args, cwd) {
   const result = spawnSync(process.execPath, [cliPath, ...args], {

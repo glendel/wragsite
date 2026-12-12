@@ -2,13 +2,26 @@
 
 ## Scope and Setup
 
-Read AGENTS.md and docs/architecture.md first. Keep reusable implementation in framework/ and individual website files in website/. Do not introduce brand-specific behavior into the core.
+Read AGENTS.md and docs/architecture.md first. Keep reusable implementation in src/ and individual website files in website/. Do not introduce brand-specific behavior into the core.
 
 Use Node.js 22.13+ within Node 22, or Node.js 24+. Install the locked dependencies with npm ci and run npm run check. Tests use node:test and node:assert/strict. No external test framework is required initially.
 
 Use UTF-8 text and LF line endings on every platform. .gitattributes enforces LF for text in Git; .editorconfig supplies matching editor defaults. For a new clone, set repository-local core.autocrlf=false and core.eol=lf if local Git configuration would otherwise convert line endings. These local settings are not distributed by cloning; the committed attributes are.
 
 Treat Linux compatibility as a development requirement: match filename/import casing exactly, use Node.js path APIs for filesystem paths, use forward slashes for URLs, and avoid platform-specific shell utilities in shared scripts. Preserve Windows support and verify Linux behavior through CI rather than forcing inaccurate case-sensitivity or permission settings on a Windows filesystem.
+
+## Layout and Naming
+
+- src/: reusable implementation; introduce responsibility-based subdirectories only as modules are implemented.
+- tests/: automated tests named *.test.js; reusable synthetic website inputs belong in tests/fixtures/ when introduced.
+- docs/: framework documentation using descriptive lowercase kebab-case filenames.
+- website/: consumer-owned configuration, content, templates, schemas, assets, and assistant guidance.
+- dist/: public website output; .build/: private generated state. These have distinct ownership and must never be confused.
+- .github/workflows/: CI workflows. Keep tool configuration at the root in standard tool-recognized filenames.
+
+Use lowercase kebab-case for ordinary module/directory names, camelCase for functions/variables, and PascalCase for classes. Preserve ecosystem conventions such as README.md, AGENTS.md, LICENSE, locale identities such as es-CO.json, and JSON Schema names ending in .schema.json. Use explicit .js extensions in relative ESM imports and node: prefixes for Node.js built-ins. These are project conventions rather than a claim that every Node.js project must use the same layout.
+
+Keep the CLI entry point at src/cli.js for now. Add bin/ or a package bin mapping only when a distributed executable is actually introduced. Avoid generic utils/ dumping grounds, empty placeholder directories, and speculative plugin/package structures.
 
 ## Contracts and Test-First Development
 

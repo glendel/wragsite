@@ -8,12 +8,12 @@ Wragsite equips AI assistants to create and administer structured multilingual i
 
 Information architecture, facts, relationships, and translations drive HTML presentation. The system remains small: Node.js ESM, JSON, separately authored Markdown, simple HTML templates, and static files. No embedded LLM, database, visual editor, or RAG service is initially required.
 
-Initially, clone this repository for each independent website. framework/ remains the shared, versioned core; website/ is project-owned. Website tasks must not modify core code. Framework releases are adopted deliberately, preserving project files. Selective core updates must be documented; blindly pulling upstream over a customized clone is not the update strategy. A separately distributed package can be introduced later without changing the ownership boundary.
+Initially, clone this repository for each independent website. src/ remains the shared, versioned core; website/ is project-owned. Website tasks must not modify core code. Framework releases are adopted deliberately, preserving project files. Selective core updates must be documented; blindly pulling upstream over a customized clone is not the update strategy. A separately distributed package can be introduced later without changing the ownership boundary.
 
 ## 2. Layout and Source Authority
 
 ```text
-framework/                    reusable engine and CLI
+src/                    reusable engine and CLI
 docs/                         reusable assistant workflows and architecture
 website/
   AGENTS.md                   local entry point and website-specific guidance
@@ -127,7 +127,7 @@ Measure HTML/CSS/JS/image bytes, require image dimensions and meaningful alt tex
 
 ## 11. Acceptance Gates
 
-- A clone can configure a new website without changing framework/.
+- A clone can configure a new website without changing src/.
 - Empty page shared.json renders a minimal valid page through documented defaults.
 - Nested pages and container folders produce correct routes and relationships.
 - Every locale/page produces HTML, Markdown, and entries in both AI guides and the sitemap.

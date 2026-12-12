@@ -7,9 +7,14 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 ### Added
 
 - Node.js ESM foundation with ESLint, dependency lockfile, and a combined check command.
-- Clone-based framework/website ownership boundaries and assistant entry points.
+- Clone-based core/website ownership boundaries and assistant entry points.
 - Architecture and workflows covering multilingual static publishing, Markdown companions, llms.txt, and llms-full.txt. These publishing features are specified, not implemented.
 - Help-only CLI with explicit failure for unsupported arguments.
 - Automated CLI contract tests and Windows/Linux CI configuration.
 - MIT license, contribution guidelines, and documented compatibility expectations.
 - UTF-8/LF editor defaults, Git text attributes, and Linux-compatible development guidance.
+
+### Changed
+
+- Move the reusable implementation from framework/ to src/ and update the CLI path, tests, and guidance. Direct callers should use node src/cli.js; npm run help is unchanged.
+- Document module naming, explicit ESM import extensions, fixture placement, and responsibility-based source organization.

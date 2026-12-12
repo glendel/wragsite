@@ -12,7 +12,7 @@ Wragsite is a cloneable framework for AI assistants to build and maintain inform
 
 ## Ownership
 
-- framework/ and eslint.config.js contain reusable implementation and tooling.
+- src/ and eslint.config.js contain reusable implementation and tooling.
 - website/ contains the consuming website's configuration, content, templates, schemas, assets, review metadata, and local guidance.
 - dist/ is public deployable output, including manually maintained hosting files.
 - .build/ is private generated state; never deploy it.

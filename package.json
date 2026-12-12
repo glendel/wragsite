@@ -14,7 +14,7 @@
     "node": "^22.13.0 || >=24"
   },
   "scripts": {
-    "help": "node framework/cli.js --help",
+    "help": "node src/cli.js --help",
     "lint": "eslint .",
     "test": "node --test",
     "check": "npm run lint && npm test"

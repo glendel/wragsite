@@ -35,7 +35,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for Conventional Commits, testing expect
 
 | Location | Owner |
 |---|---|
-| framework/ | Reusable core |
+| src/ | Reusable core |
 | docs/ | Framework architecture, workflows, roadmap |
 | website/ | Individual website project |
 | dist/ | Ready-to-deploy website and manually maintained hosting files |
