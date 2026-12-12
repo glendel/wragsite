@@ -25,3 +25,7 @@ Slice 1 adds a read-only loadProject API, base schemas, structured ProjectLoadEr
 ## Discovery and Inspection
 
 Slice 2 adds openProject, inventoryProject, inspectPage, and inventory/inspect CLI commands. See [Project Inspection](project-inspection.md) for discovery, casing, routes, relationships, provenance, JSON envelopes, and command options. tests/project-resolution.test.js and tests/commands.test.js exercise the contract. These APIs and commands remain read-only and do not constitute full content or output validation.
+
+## Source Validation
+
+Slice 3 adds the read-only validateProject API, source semantic checks, parsed Markdown identity/backlinks, and explicit asset references. See [Source Validation](source-validation.md) for rules, diagnostic codes, and deferred checks. tests/source-validation.test.js exercises this contract. A successful source report does not certify rendered HTML or editorial accuracy.

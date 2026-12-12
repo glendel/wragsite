@@ -6,7 +6,7 @@ Clone the project into an independent website repository, connect an assistant, 
 
 ## Status
 
-This foundation has Slice 1 source loading and Slice 2 discovery/inspection, not a working website builder yet. It includes assistant guidance, base JSON schemas, a shared project pipeline, route/relationship resolution, read-only inventory and inspection commands, synthetic fixtures, and automated tests. See [Project Loading](docs/project-loading.md) and [Project Inspection](docs/project-inspection.md) for implemented behavior. Full website validation, rendering, and publishing remain implementation work.
+This foundation has source loading, discovery/inspection, and a source-validation API, not a working website builder yet. It includes a shared project pipeline, read-only tooling, parsed Markdown checks, explicit asset contracts, synthetic fixtures, and automated tests. See [Project Loading](docs/project-loading.md), [Project Inspection](docs/project-inspection.md), and [Source Validation](docs/source-validation.md). The validate CLI is the next Slice 3 step; rendering and publishing remain later work.
 
 ## Toolchain
 

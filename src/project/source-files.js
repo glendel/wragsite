@@ -54,14 +54,23 @@ export async function readDirectory(root, file) {
   }
 }
 
-export async function readSource(root, file, context = {}) {
+export async function requireSourceFile(root, file, context = {}) {
   const target = await sourcePath(root, file, context, false);
-  let bytes;
   try {
     if (!(await stat(target)).isFile()) fail('E_FILE_READ', file, '', 'Required source is not a regular file.', context);
-    bytes = await readFile(target);
+    return target;
   } catch (error) {
     if (error instanceof ProjectLoadError) throw error;
+    fail('E_FILE_READ', file, '', `Cannot read required source (${error.code}).`, context);
+  }
+}
+
+export async function readSource(root, file, context = {}) {
+  const target = await requireSourceFile(root, file, context);
+  let bytes;
+  try {
+    bytes = await readFile(target);
+  } catch (error) {
     fail('E_FILE_READ', file, '', `Cannot read required source (${error.code}).`, context);
   }
   try {

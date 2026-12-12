@@ -93,6 +93,18 @@
           "type": "object", "additionalProperties": false,
           "properties": { "title": { "$ref": "#/definitions/text" } }
         },
+        "assets": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/definitions/name" },
+          "additionalProperties": { "$ref": "#/definitions/asset" }
+        },
+        "social": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "openGraph": { "$ref": "#/definitions/social" },
+            "twitter": { "$ref": "#/definitions/social" }
+          }
+        },
         "body": {
           "type": "object", "additionalProperties": false, "required": ["paragraphs"],
           "properties": {
@@ -102,13 +114,44 @@
         "sections": {
           "type": "object", "minProperties": 1,
           "propertyNames": { "$ref": "#/definitions/name" },
-          "additionalProperties": { "type": "object" }
+          "additionalProperties": { "$ref": "#/definitions/section" }
         }
       },
       "oneOf": [
         { "properties": { "body": {} }, "required": ["body"] },
         { "properties": { "sections": {} }, "required": ["sections"] }
       ]
+    },
+    "section": {
+      "type": "object", "additionalProperties": false, "minProperties": 1,
+      "properties": {
+        "title": { "$ref": "#/definitions/text" },
+        "paragraphs": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/text" } },
+        "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/text" } },
+        "actions": { "type": "array", "items": { "$ref": "#/definitions/link" } },
+        "image": { "$ref": "#/definitions/name" }
+      }
+    },
+    "asset": {
+      "type": "object", "additionalProperties": false, "required": ["scope", "kind", "src"],
+      "properties": {
+        "scope": { "enum": ["shared", "localized", "existing-public", "external"] },
+        "kind": { "enum": ["image", "file"] },
+        "src": { "$ref": "#/definitions/text" },
+        "alt": { "type": "string" },
+        "decorative": { "type": "boolean" },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "social": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "title": { "$ref": "#/definitions/text" },
+        "description": { "$ref": "#/definitions/text" },
+        "image": { "$ref": "#/definitions/name" },
+        "card": { "enum": ["summary", "summary_large_image"] }
+      }
     }
   }
 }

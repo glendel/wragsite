@@ -8,4 +8,4 @@ language: en
 
 This is synthetic content with a fuller explanation for machines.
 
-[HTML page](https://example.invalid/en/)
+[HTML page](/en/)

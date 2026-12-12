@@ -8,4 +8,4 @@ language: en
 
 Observe the sky. This companion gives additional synthetic context.
 
-[HTML page](https://example.invalid/en/)
+[HTML page](/en/)

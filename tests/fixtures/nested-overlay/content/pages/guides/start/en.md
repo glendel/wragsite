@@ -8,4 +8,4 @@ language: en
 
 Start with this guide and continue through its fuller explanation.
 
-[HTML page](https://example.invalid/en/guides/start/)
+[HTML page](/en/guides/start/)

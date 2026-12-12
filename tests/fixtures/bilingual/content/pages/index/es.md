@@ -8,4 +8,4 @@ language: es
 
 Observa el cielo. Este documento ofrece contexto adicional de ejemplo.
 
-[HTML](https://example.invalid/es/)
+[HTML](/es/)

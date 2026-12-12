@@ -6,6 +6,9 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 ### Added
 
+- Slice 3 source-validation API with calendar/layout checks, parsed Markdown/YAML identity and backlinks, explicit image/file asset scopes, local reference checks, and nonblocking review boundaries.
+- Maintained YAML, Markdown, and HTML parsers plus synthetic template fixtures and source-validation regression tests. Rendering and publication remain unimplemented.
+
 - Node.js ESM foundation with ESLint, dependency lockfile, and a combined check command.
 - Clone-based core/website ownership boundaries and assistant entry points.
 - Architecture and workflows covering multilingual static publishing, Markdown companions, llms.txt, and llms-full.txt. These publishing features are specified, not implemented.
