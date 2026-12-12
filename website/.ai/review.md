@@ -11,7 +11,7 @@ This is private website maintenance evidence, not public page content or authori
 - Assistant review: English/Spanish identity, intended meaning, delivered-versus-planned claims, and HTML/Markdown agreement reviewed.
 - Structural validation: passed for the complete in-memory publication.
 - Human editorial/translation approval: pending, not inferred from successful validation.
-- Deployment target: https://todoenunico.com/wragsite/, configured as a noindex preview with website-owned Apache rules. Remote upload and Apache-runtime behavior have not been verified by these local checks.
+- Deployment target: https://todoenunico.com/wragsite/, configured as a noindex preview with website-owned Apache rules. The human uploaded it; subsequent live HTTP observations are recorded below, separately from local checks. No assistant remote upload or server modification is claimed.
 - Production readiness: pending human review and an explicit indexing/promotion decision. A real origin alone is not approval.
 - Hosted CI for Slice 6: failed at commit 346972230f3644be0095627c53e385a15155547d; further investigation explicitly deferred by the human. Do not describe it as green.
 
@@ -33,7 +33,15 @@ Prepared a separate ignored upload archive at .build/releases/wragsite-subdirect
 
 Final generated HTML sizes are 9,289 bytes (en) and 9,930 bytes (es); llms-full.txt is 18,744 bytes. CSS and image bytes remain unchanged from the initial review. Human approval and remote-host acceptance remain pending.
 
-## Review Maintenance
+## Live Follow-Up and Closeout
+
+On 2026-12-12, live inspection confirmed the mount entry's 302 redirect to English, direct 200 responses for the scoped sitemap, both AI guides, and robots.txt, and expected preview response headers. Both sitemap locale URLs returned 200. The live sitemap matched local bytes, parsed successfully, and contained two pages with six language-alternate declarations. Browser text presentation was reproduced; this is not an XML parsing failure.
+
+The domain-root robots.txt returned 404, and HTTP/www variants returned 200 without canonical redirects. Those are hosting follow-ups. The external checker's discovery method is unknown, so its sitemap-not-found report is not diagnosed conclusively. Do not change remote/domain-root rules, remove noindex, or add a sitemap index merely to satisfy that report. See ../../docs/demo-review.md for the complete closeout and ../../docs/roadmap.md for deferred framework sitemap scaling.
+
+Slice 7 is technically complete. Human editorial/translation approval, production promotion, hosted CI diagnosis, and Slice 8 remain separate. The 254-test local result does not certify hosted CI. General positive feedback is not a substitute for an explicit content/translation acceptance record.
+
+## Maintaining Evidence
 
 Review evidence describes this authored snapshot. Content, template, CSS, asset, or configuration changes require renewed checks. Automatic source-revision review tracking remains planned framework work; this note is not an implementation of that feature.
 
