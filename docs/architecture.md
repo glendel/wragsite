@@ -137,4 +137,4 @@ Measure HTML/CSS/JS/image bytes, require image dimensions and meaningful alt tex
 - Identical declared inputs produce identical public output.
 - Inventory, inspection, impact, and handoffs let another assistant continue work without the original conversation.
 
-The first demonstration website is undecided. Wragsite's own documentation/demo is a strong candidate; OpenMAS remains a possible consumer rather than a prerequisite.
+The first demonstration is Wragsite's own introduction/demo: one logical landing page in en and es. See first-website-milestone.md for implementation slices and acceptance criteria. OpenMAS remains a possible later consumer rather than a prerequisite.

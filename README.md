@@ -2,7 +2,7 @@
 
 An information-first website publishing framework operated by AI assistants.
 
-Clone the project into an independent website repository, connect an assistant, and begin with AGENTS.md. Each clone shares the same framework implementation while owning its website files. Wragsite's documentation/demo is a candidate first consumer; no consumer has been selected or migrated yet.
+Clone the project into an independent website repository, connect an assistant, and begin with AGENTS.md. Each clone shares the same framework implementation while owning its website files. The selected first consumer is Wragsite's introduction/demo: one logical landing page in English and Spanish, not yet implemented. Follow [the first-website milestone](docs/first-website-milestone.md) for the implementation slices and acceptance criteria.
 
 ## Status
 

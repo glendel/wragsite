@@ -9,6 +9,7 @@ Wragsite is a cloneable framework for AI assistants to build and maintain inform
 3. Read website/AGENTS.md before website work.
 4. Read docs/workflows.md and docs/roadmap.md for execution and milestones.
 5. Read CONTRIBUTING.md before code changes or commits and docs/contracts.md for implemented behavior.
+6. For the active first-website milestone, follow docs/first-website-milestone.md and update slice status as evidence becomes available.
 
 ## Ownership
 

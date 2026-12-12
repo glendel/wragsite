@@ -14,6 +14,8 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 - MIT license, contribution guidelines, and documented compatibility expectations.
 - UTF-8/LF editor defaults, Git text attributes, and Linux-compatible development guidance.
 
+- A sliced implementation milestone for the first bilingual Wragsite introduction/demo, including safety, discovery, and reuse acceptance criteria.
+
 ### Changed
 
 - Move the reusable implementation from framework/ to src/ and update the CLI path, tests, and guidance. Direct callers should use node src/cli.js; npm run help is unchanged.

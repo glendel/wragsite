@@ -10,21 +10,27 @@
 - MIT license metadata, contribution standards, and an unreleased changelog.
 - Executable CLI contract tests and cross-platform CI configuration.
 
-## Milestone 1: Inspectable Information Model
+## Active Milestone: First Successful Website
+
+Follow [First Successful Website](first-website-milestone.md) for the ordered slices and acceptance criteria. The selected scenario is Wragsite's introduction/demo, one logical landing page in en and es. Slice 0 is complete; implementation has not started.
+
+This milestone connects the information model and publishing engine to a real consumer rather than postponing all consumer work until the broader framework is complete.
+
+## Capability Track: Inspectable Information Model
 
 Implement focused schemas, project loading, page discovery, route/locale rules, inventory, inspection with provenance, and structured diagnostics. Test minimal pages, nested containers, invalid relationships, and complete locale requirements.
 
-## Milestone 2: Static Publishing
+## Capability Track: Static Publishing
 
 Implement simple HTML rendering, unchanged Markdown copies, assets, sitemap, robots, llms.txt, and llms-full.txt. Add rendered-link validation, staged output, ownership manifests, recovery, and explicit cleanup. Test deterministic bytes and output preservation.
 
-## Milestone 3: Assistant Maintenance
+## Later Milestone: Assistant Maintenance
 
 Implement freshness metadata, impact reports, handoff guidance, and a human review summary. Keep editorial concerns nonblocking and structural errors blocking.
 
-## Milestone 4: First Consumer
+## First Consumer and Reuse Proof
 
-Choose a Wragsite documentation/demo or other website. Demonstrate clone-to-website operation without core customization, then review performance, accessibility, translations, and hosting assumptions.
+Implement the selected Wragsite introduction/demo within the active milestone. Demonstrate clone-to-website operation and an independent synthetic consumer without core customization, then review performance, accessibility, translations, and hosting assumptions. A complete documentation website and OpenMAS migration remain later possibilities.
 
 ## Deferred Decisions
 
