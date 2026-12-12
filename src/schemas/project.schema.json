@@ -18,6 +18,13 @@
         },
         "defaultTemplate": { "$ref": "#/definitions/name" },
         "robots": { "$ref": "#/definitions/text" },
+        "resources": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "stylesheets": { "type": "array", "items": { "$ref": "#/definitions/asset" } },
+            "scripts": { "type": "array", "items": { "$ref": "#/definitions/asset" } }
+          }
+        },
         "homepageXDefaultUrl": { "type": "string", "format": "http-url" },
         "budgets": {
           "type": "object", "additionalProperties": false,
@@ -64,6 +71,7 @@
         "summary": { "$ref": "#/definitions/text" },
         "languageName": { "$ref": "#/definitions/text" },
         "tagline": { "$ref": "#/definitions/text" },
+        "labels": { "$ref": "#/definitions/labels" },
         "navigation": { "type": "array", "items": { "$ref": "#/definitions/link" } },
         "footer": {
           "type": "object", "additionalProperties": false,
@@ -121,6 +129,21 @@
         { "properties": { "body": {} }, "required": ["body"] },
         { "properties": { "sections": {} }, "required": ["sections"] }
       ]
+    },
+    "labels": {
+      "type": "object", "additionalProperties": false,
+      "required": ["skipLink", "navigation", "languages", "markdown", "llms", "llmsFull", "breadcrumbs", "related", "children"],
+      "properties": {
+        "skipLink": { "$ref": "#/definitions/text" },
+        "navigation": { "$ref": "#/definitions/text" },
+        "languages": { "$ref": "#/definitions/text" },
+        "markdown": { "$ref": "#/definitions/text" },
+        "llms": { "$ref": "#/definitions/text" },
+        "llmsFull": { "$ref": "#/definitions/text" },
+        "breadcrumbs": { "$ref": "#/definitions/text" },
+        "related": { "$ref": "#/definitions/text" },
+        "children": { "$ref": "#/definitions/text" }
+      }
     },
     "section": {
       "type": "object", "additionalProperties": false, "minProperties": 1,

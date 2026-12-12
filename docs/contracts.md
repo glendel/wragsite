@@ -30,3 +30,7 @@ Slice 2 adds openProject, inventoryProject, inspectPage, and inventory/inspect C
 ## Source Validation
 
 Slice 3 adds the read-only validateProject API and validate CLI, source semantic checks, parsed Markdown identity/backlinks, and explicit asset references. See [Source Validation](source-validation.md) for rules, diagnostic codes, and deferred checks. tests/source-validation.test.js and validation cases in tests/commands.test.js exercise this contract. A successful source report does not certify rendered HTML or editorial accuracy.
+
+## Template Preparation
+
+Slice 4 introduces context-checked template primitives, framework-branded fragments, render-ready source snapshots, localized labels, and explicit stylesheet/script resources. See [Template Rendering](template-rendering.md) for the boundary and limitations. tests/template-rendering.test.js and tests/preparation.test.js cover these building blocks.

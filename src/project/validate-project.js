@@ -2,7 +2,7 @@ import path from 'node:path';
 import { ProjectLoadError } from './diagnostics.js';
 import { openProject } from './open-project.js';
 import { parseCompanion } from './markdown.js';
-import { readSource, requireSourceFile } from './source-files.js';
+import { readBinary, readSource, requireSourceFile } from './source-files.js';
 
 function validDate(value) {
   const [year, month, day] = value.split('-').map(Number);
@@ -37,10 +37,12 @@ function resolveLink(value, base, image, issue, field) {
   }
 }
 
-async function template(root, file, issue) {
+async function template(root, file, issue, templates) {
+  if (templates.has(file)) return;
   try {
     const source = await readSource(root, file);
     if (!source.text.trim()) issue('E_TEMPLATE', '', 'Template source must not be empty.', { sourceFile: file });
+    else templates.set(file, source.text);
   } catch (error) {
     if (!(error instanceof ProjectLoadError)) throw error;
     issue('E_TEMPLATE', '', 'Required template source is missing or invalid.',
@@ -48,10 +50,10 @@ async function template(root, file, issue) {
   }
 }
 
-async function assetsFor(project, page, code, issue) {
+async function assetsFor(project, definitions, code, issue, captureAssets, prefix = '/assets') {
   const paths = [];
-  for (const [key, asset] of Object.entries(page.content[code].assets ?? {})) {
-    const field = `/assets/${key}`;
+  for (const [key, asset] of Object.entries(definitions ?? {})) {
+    const field = `${prefix}/${key}`;
     if (asset.kind === 'image') {
       if (asset.decorative ? asset.alt !== '' : typeof asset.alt !== 'string' || !asset.alt.trim()) {
         issue('E_ASSET_ALT', `${field}/alt`, 'Meaningful images need alt text; explicit decorative images need empty alt text.');
@@ -64,6 +66,9 @@ async function assetsFor(project, page, code, issue) {
         issue('E_ASSET_PATH', `${field}/src`, 'External assets require an explicit HTTP(S) URL.');
       } else if (link.url.origin === project.config.origin) {
         issue('E_ASSET_PATH', `${field}/src`, 'Same-site assets must use an explicit local scope.');
+      } else {
+        paths.push({ key, definition: asset, kind: asset.kind, scope: asset.scope,
+          ownership: 'external', href: asset.src });
       }
       continue;
     }
@@ -86,38 +91,45 @@ async function assetsFor(project, page, code, issue) {
       output = asset.src;
     }
     try {
-      await requireSourceFile(root, source);
-      paths.push({ path: `/${output}`, kind: asset.kind });
+      const bytes = captureAssets ? await readBinary(root, source) : undefined;
+      if (!captureAssets) await requireSourceFile(root, source);
+      paths.push({ key, definition: asset, path: `/${output}`, kind: asset.kind, scope: asset.scope,
+        ownership: asset.scope === 'existing-public' ? 'preserve' : 'copy',
+        source, sourceRoot: root, output, href: `/${output}`, bytes });
     } catch (error) {
       if (!(error instanceof ProjectLoadError)) throw error;
       issue('E_ASSET', `${field}/src`, 'Referenced local asset is missing or invalid.',
         { sourceFile: source, causeCode: error.diagnostics[0].code });
     }
   }
-  for (const [network, social] of Object.entries(page.content[code].social ?? {})) {
-    if (social.image && page.content[code].assets?.[social.image]?.kind !== 'image') {
-      issue('E_ASSET_REFERENCE', `/social/${network}/image`, 'Social image must reference a declared image asset.');
-    }
-  }
   return paths;
 }
 
-export async function validateProject(websiteRoot, options = {}) {
+export async function prepareProject(websiteRoot, options = {}, { captureAssets = false, captureSystemTemplates = false } = {}) {
   const report = {
     schemaVersion: 1, valid: false, stage: 'source', rendered: false,
     pageCount: 0, localeCount: 0, diagnostics: [], warnings: [], reviewStatus: 'not-assessed',
     deferred: ['rendered-fragment-targets', 'rendered-reachability', 'external-link-availability', 'semantic-editorial-review'],
   };
+  const prepared = { project: null, report, templates: new Map(), pageAssets: new Map(), resources: new Map(), renderReady: false };
   let project;
   try {
     project = await openProject(websiteRoot, options);
   } catch (error) {
     if (!(error instanceof ProjectLoadError)) throw error;
     report.diagnostics.push(...error.diagnostics);
-    return report;
+    return prepared;
   }
+  prepared.project = project;
   report.pageCount = project.pages.length;
   report.localeCount = project.languages.locales.length;
+  if (captureSystemTemplates) {
+    for (const name of ['document', 'head', 'header', 'footer']) {
+      const file = `templates/system/${name}.html`;
+      const issue = (code, field, reason, extra = {}) => report.diagnostics.push({ code, file, field, reason, ...extra });
+      await template(project.root, file, issue, prepared.templates);
+    }
+  }
   const targets = new Map(['/sitemap.xml', '/robots.txt', '/llms.txt', '/llms-full.txt'].map((target) => [target, 'guide']));
   for (const page of project.pages) {
     for (const route of Object.values(page.routes)) {
@@ -128,6 +140,24 @@ export async function validateProject(websiteRoot, options = {}) {
   }
   const companions = [];
   const contentLinks = [];
+  for (const { code } of project.languages.locales) {
+    const resources = [];
+    for (const role of ['stylesheets', 'scripts']) {
+      const issue = (errorCode, field, reason, extra = {}) => report.diagnostics.push({
+        code: errorCode, file: project.sources.config, field, reason, locale: code, ...extra,
+      });
+      const definitions = project.config.resources?.[role] ?? [];
+      for (const [index, asset] of definitions.entries()) {
+        if (asset.kind !== 'file') issue('E_ASSET_REFERENCE', `/resources/${role}/${index}`, 'Stylesheet/script resources must use kind=file.');
+      }
+      const resolved = await assetsFor(project, definitions, code, issue, captureAssets, `/resources/${role}`);
+      for (const asset of resolved) {
+        resources.push({ ...asset, role });
+        if (asset.path) targets.set(asset.path, asset.kind);
+      }
+    }
+    prepared.resources.set(code, resources);
+  }
   for (const { code } of project.languages.locales) {
     for (const [links, prefix] of [[project.navigation[code], '/navigation'], [project.footerLinks[code], '/footer/links']]) {
       for (const [index, link] of links.entries()) contentLinks.push({
@@ -142,9 +172,9 @@ export async function validateProject(websiteRoot, options = {}) {
     const pageIssue = (errorCode, field, reason, extra = {}) => report.diagnostics.push({
       code: errorCode, file: page.sources.config, field, reason, page: page.key, ...extra,
     });
-    await template(project.root, `templates/pages/${page.config.template}.html`, pageIssue);
+    await template(project.root, `templates/pages/${page.config.template}.html`, pageIssue, prepared.templates);
     for (const section of page.config.sectionOrder) {
-      await template(project.root, `templates/sections/${section}.html`, pageIssue);
+      await template(project.root, `templates/sections/${section}.html`, pageIssue, prepared.templates);
     }
     const sectionLayout = page.config.sectionOrder.length > 0;
     for (const { code } of project.languages.locales) {
@@ -176,7 +206,15 @@ export async function validateProject(websiteRoot, options = {}) {
             field: `/sections/${key}/actions/${index}`, issue });
         }
       }
-      for (const asset of await assetsFor(project, page, code, issue)) {
+      const assets = await assetsFor(project, content.assets, code, issue, captureAssets);
+      prepared.pageAssets.set(`${page.key}:${code}`, assets);
+      for (const [network, social] of Object.entries(content.social ?? {})) {
+        if (social.image && content.assets?.[social.image]?.kind !== 'image') {
+          issue('E_ASSET_REFERENCE', `/social/${network}/image`, 'Social image must reference a declared image asset.');
+        }
+      }
+      for (const asset of assets) {
+        if (!asset.path) continue;
         if (targets.has(asset.path) && targets.get(asset.path) !== asset.kind) {
           issue('E_ASSET_REFERENCE', '/assets', 'A public asset path has conflicting declared kinds.');
         } else targets.set(asset.path, asset.kind);
@@ -211,5 +249,10 @@ export async function validateProject(websiteRoot, options = {}) {
     }
   }
   report.valid = report.diagnostics.length === 0;
-  return report;
+  prepared.renderReady = captureAssets && captureSystemTemplates && report.valid;
+  return prepared;
+}
+
+export async function validateProject(websiteRoot, options = {}) {
+  return (await prepareProject(websiteRoot, options)).report;
 }

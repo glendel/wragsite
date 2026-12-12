@@ -65,7 +65,7 @@ export async function requireSourceFile(root, file, context = {}) {
   }
 }
 
-export async function readSource(root, file, context = {}) {
+export async function readBinary(root, file, context = {}) {
   const target = await requireSourceFile(root, file, context);
   let bytes;
   try {
@@ -73,6 +73,11 @@ export async function readSource(root, file, context = {}) {
   } catch (error) {
     fail('E_FILE_READ', file, '', `Cannot read required source (${error.code}).`, context);
   }
+  return bytes;
+}
+
+export async function readSource(root, file, context = {}) {
+  const bytes = await readBinary(root, file, context);
   try {
     return { bytes, text: new TextDecoder('utf-8', { fatal: true }).decode(bytes) };
   } catch {

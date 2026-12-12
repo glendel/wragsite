@@ -1,1 +1,9 @@
-{ "summary": "Un observatorio bilingue de ejemplo." }
+{
+  "summary": "Un observatorio bilingue de ejemplo.",
+  "languageName": "Espa\u00f1ol",
+  "labels": {
+    "skipLink": "Saltar al contenido", "navigation": "Navegaci\u00f3n", "languages": "Idiomas",
+    "markdown": "Versi\u00f3n Markdown", "llms": "Gu\u00eda para IA", "llmsFull": "Contenido completo para IA",
+    "breadcrumbs": "Ruta de navegaci\u00f3n", "related": "P\u00e1ginas relacionadas", "children": "P\u00e1ginas secundarias"
+  }
+}

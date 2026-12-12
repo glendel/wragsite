@@ -1,1 +1,9 @@
-{ "summary": "A synthetic bilingual observatory." }
+{
+  "summary": "A synthetic bilingual observatory.",
+  "languageName": "English",
+  "labels": {
+    "skipLink": "Skip to content", "navigation": "Navigation", "languages": "Languages",
+    "markdown": "Markdown version", "llms": "AI guide", "llmsFull": "Full AI content",
+    "breadcrumbs": "Breadcrumbs", "related": "Related pages", "children": "Child pages"
+  }
+}
