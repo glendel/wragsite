@@ -11,10 +11,11 @@ Invoke the entry point with node src/cli.js. File paths in this example assume t
 | None | 0 | Foundation help and implementation status | Empty |
 | --help alone | 0 | Foundation help and implementation status | Empty |
 | Valid inventory/inspect invocation | 0 | Readable result or JSON envelope | Empty |
+| Successful source validation | 0 | Source report or JSON envelope | Warnings only in human mode |
 | Project or selection failure | 1 | JSON error envelope in --json mode | Human diagnostics otherwise |
 | Invalid argument sequence | 2 | JSON error envelope in --json mode | Human diagnostics otherwise |
 
-Help must identify Wragsite, describe inventory and inspect, and explain that full validation/publishing commands are not implemented. It must not claim that build, validate, or deployment work. Exact help wording is not a compatibility promise; these behavioral facts are.
+Help must identify Wragsite, describe inventory, inspect, and source-stage validate, and explain that rendering/publishing commands are not implemented. It must not claim that build or deployment work. Exact help wording is not a compatibility promise; these behavioral facts are.
 
 tests/cli.test.js checks this contract against real child processes. Future feature work updates this contract and the tests together. The architecture's acceptance gates become executable tests as the corresponding engine behavior is introduced.
 
@@ -28,4 +29,4 @@ Slice 2 adds openProject, inventoryProject, inspectPage, and inventory/inspect C
 
 ## Source Validation
 
-Slice 3 adds the read-only validateProject API, source semantic checks, parsed Markdown identity/backlinks, and explicit asset references. See [Source Validation](source-validation.md) for rules, diagnostic codes, and deferred checks. tests/source-validation.test.js exercises this contract. A successful source report does not certify rendered HTML or editorial accuracy.
+Slice 3 adds the read-only validateProject API and validate CLI, source semantic checks, parsed Markdown identity/backlinks, and explicit asset references. See [Source Validation](source-validation.md) for rules, diagnostic codes, and deferred checks. tests/source-validation.test.js and validation cases in tests/commands.test.js exercise this contract. A successful source report does not certify rendered HTML or editorial accuracy.

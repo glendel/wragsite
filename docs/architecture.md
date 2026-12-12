@@ -109,7 +109,7 @@ AGENTS.md links to framework guidance and local website guidance. Workflows are 
 
 ## 9. Deterministic Tools and Output Protection
 
-Implemented commands: inventory and inspect, with help and tooling scripts. Planned commands: impact, validate, build, and explicit clean. Supply readable and JSON diagnostics with page, locale, file, field, and reason. See project-inspection.md for current command contracts; the remaining publishing behavior below is planned.
+Implemented commands: inventory, inspect, and source-stage validate, with help and tooling scripts. Planned commands: impact, build, and explicit clean. Supply readable and JSON diagnostics with page, locale, file, field, and reason. See project-inspection.md and source-validation.md for current command contracts; the remaining rendering/publishing behavior below is planned.
 
 Validate all required sources and output relationships before promotion. Stage rendering outside dist/. Record generated paths and hashes in a private manifest. Preserve unowned files and manually maintained .htaccess/assets. Explicit adoption is required before claiming existing outputs. Detect modified generated files and concurrent builds.
 

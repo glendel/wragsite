@@ -13,10 +13,11 @@ function help() {
 Usage:
   node src/cli.js inventory [--project <website-directory>] [--origin <url>] [--json]
   node src/cli.js inspect --page <key> --locale <code> [--project <directory>] [--origin <url>] [--json]
+  node src/cli.js validate [--project <website-directory>] [--origin <url>] [--json]
 
 The default project is website/ relative to your working directory.
-Use --help for this message. Both commands are read-only.
-Full validation, rendering, and publishing commands are not implemented yet.`);
+Use --help for this message. All commands are read-only.
+Validate checks sources only. Rendering and publishing commands are not implemented yet.`);
 }
 
 function usage(reason) {
@@ -45,12 +46,12 @@ async function main() {
       seen.add(token.name);
     }
   }
-  if (parsed.positionals.length !== 1 || !['inventory', 'inspect'].includes(parsed.positionals[0])) {
-    usage('Choose inventory or inspect.');
+  if (parsed.positionals.length !== 1 || !['inventory', 'inspect', 'validate'].includes(parsed.positionals[0])) {
+    usage('Choose inventory, inspect, or validate.');
   }
   command = parsed.positionals[0];
   const { values } = parsed;
-  if (command === 'inventory' && (values.page !== undefined || values.locale !== undefined)) {
+  if (command !== 'inspect' && (values.page !== undefined || values.locale !== undefined)) {
     usage('Page and locale selection are only supported by inspect.');
   }
   if (values.help) {
@@ -61,10 +62,23 @@ async function main() {
   if (command === 'inspect' && (!values.page || !values.locale)) usage('Inspect requires --page and --locale.');
   if (values.project === '' || values.origin === '') usage('Project and origin values must not be empty.');
   const root = path.resolve(values.project ?? 'website');
-  const project = await openProject(root, values.origin === undefined ? {} : { origin: values.origin });
-  const data = command === 'inventory' ? inventoryProject(project) : inspectPage(project, values.page, values.locale);
+  const options = values.origin === undefined ? {} : { origin: values.origin };
+  let data;
+  if (command === 'validate') {
+    const { validateProject } = await import('./project/validate-project.js');
+    data = await validateProject(root, options);
+  } else {
+    const project = await openProject(root, options);
+    data = command === 'inventory' ? inventoryProject(project) : inspectPage(project, values.page, values.locale);
+  }
+  const ok = command !== 'validate' || data.valid;
+  if (!ok) process.exitCode = 1;
   if (jsonMode) {
-    console.log(JSON.stringify({ ok: true, command, data }));
+    console.log(JSON.stringify({ ok, command, data, ...(!ok ? { diagnostics: data.diagnostics } : {}) }));
+  } else if (command === 'validate') {
+    if (ok) console.log(`Source validation passed: ${data.pageCount} page(s), ${data.localeCount} locale(s). Rendered outputs not checked.`);
+    for (const item of data.diagnostics) console.error(`${item.code} ${item.file}${item.field}: ${item.reason}`);
+    for (const item of data.warnings) console.error(`${item.code} ${item.file}${item.field}: ${item.reason}`);
   } else if (command === 'inventory') {
     console.log(`${data.site.name}\nOrigin: ${data.site.origin}\nPages: ${data.pages.length}`);
     for (const page of data.pages) {

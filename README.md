@@ -6,7 +6,7 @@ Clone the project into an independent website repository, connect an assistant, 
 
 ## Status
 
-This foundation has source loading, discovery/inspection, and a source-validation API, not a working website builder yet. It includes a shared project pipeline, read-only tooling, parsed Markdown checks, explicit asset contracts, synthetic fixtures, and automated tests. See [Project Loading](docs/project-loading.md), [Project Inspection](docs/project-inspection.md), and [Source Validation](docs/source-validation.md). The validate CLI is the next Slice 3 step; rendering and publishing remain later work.
+This foundation has source loading, discovery/inspection, and a source-validation API/CLI, not a working website builder yet. It includes a shared project pipeline, read-only tooling, parsed Markdown checks, explicit asset contracts, synthetic fixtures, and automated tests. See [Project Loading](docs/project-loading.md), [Project Inspection](docs/project-inspection.md), and [Source Validation](docs/source-validation.md). Rendering and publishing remain later work.
 
 ## Toolchain
 
@@ -20,12 +20,13 @@ npm ci
 npm run help
 npm run --silent inventory -- --project tests/fixtures/minimal --json
 npm run --silent inspect -- --project tests/fixtures/bilingual --page index --locale es --json
+npm run --silent validate -- --project tests/fixtures/bilingual --json
 npm run lint
 npm test
 npm run check
 ```
 
-The foundation includes automated CLI, loader, discovery, and inspection contract tests. Package publication and naming availability remain undecided; the package is private to prevent accidental npm publication. GitHub Actions is configured to run lint and tests on Windows and Linux with Node.js 22.13 and 24. Use silent npm or direct node invocation when parsing JSON output.
+The foundation includes automated CLI, loader, discovery, inspection, and source-validation contract tests. Package publication and naming availability remain undecided; the package is private to prevent accidental npm publication. GitHub Actions is configured to run lint and tests on Windows and Linux with Node.js 22.13 and 24. Use silent npm or direct node invocation when parsing JSON output.
 
 ## License and Contributions
 

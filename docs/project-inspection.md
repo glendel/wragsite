@@ -17,7 +17,7 @@ The fixtures are synthetic sources, not fully publishable websites. The real web
 
 Supported commands are inventory and inspect. Both support --project, --origin, --json, and --help. inspect requires --page and --locale. inventory rejects selection flags. Repeated options, unknown flags, extra positionals, and missing option values fail. Help does not load a website. A command with --help emits plain text; --help and --json cannot be combined.
 
-For automation, use direct node invocation or npm run --silent. Ordinary npm run adds npm's own text outside the CLI's JSON result. The default help remains available with npm run help. No build or validate command is advertised as implemented.
+For automation, use direct node invocation or npm run --silent. Ordinary npm run adds npm's own text outside the CLI's JSON result. The default help remains available with npm run help. Slice 3 adds the source-stage validate command as documented in [Source Validation](source-validation.md); build remains unimplemented.
 
 ## Output and Exit Status
 
@@ -112,4 +112,4 @@ In addition to Slice 1 errors:
 
 Developed from failing resolution/command tests. Local npm run check on Windows / Node.js v24.11.1 passes lint and 78 tests without skips, including the silent npm wrapper, exact filename casing, symlink/junction rejection, deterministic routes, graph failures, regional locales, provenance, source-as-data handling, and unchanged public files.
 
-Hosted Linux/Windows CI has not been claimed as executed for these uncommitted changes. Rendering, full validation, and safe publishing remain later slices. The next milestone step is Slice 3.
+This is historical local evidence at completion of Slice 2. Hosted Linux/Windows CI was not claimed as executed. Slice 3 subsequently adds source validation; rendering and safe publishing remain later slices.

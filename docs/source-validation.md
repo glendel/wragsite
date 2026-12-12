@@ -1,6 +1,20 @@
 # Source Validation: Slice 3
 
-Status: The read-only validateProject API is implemented. The validate CLI is the next step of this slice. Rendering, output validation, and publishing remain later work.
+Status: The read-only validateProject API and validate CLI are implemented. Rendering, output validation, and publishing remain later work.
+
+## Command
+
+```bash
+npm run --silent validate -- --project tests/fixtures/bilingual --json
+node src/cli.js validate --project tests/fixtures/minimal
+node src/cli.js validate --project tests/fixtures/bilingual --origin https://preview.example.invalid --json
+```
+
+The command checks the whole selected project. It accepts --project, --origin, --json, and --help; --page and --locale are rejected because they could hide incomplete website content. The project path follows the existing CLI conventions, defaulting to website/ relative to the caller. Use silent npm for machine-readable output.
+
+JSON success is one stdout envelope with ok=true, command=validate, and the report in data. Source failures exit 1 and emit ok=false, the report in data, and its diagnostics at the envelope level. No progress messages or parser warnings are mixed into JSON stdout/stderr. Usage errors retain exit 2 and the existing E_CLI envelope. Human success reports counts and the source-only limit; human diagnostics/warnings use stderr.
+
+Inventory and inspection remain useful even when deeper source validation fails. Neither command silently claims that Markdown identity, assets, or page templates are fully validated.
 
 ## API and Report
 
@@ -114,4 +128,4 @@ reviewStatus is not-assessed. Private translation-review metadata is not ingeste
 
 Synthetic fixtures include minimal template files and root-relative HTML backlinks. Automated source tests cover valid bilingual content, leap years, malformed/duplicate/aliased YAML, heading identity, parsed links, template and asset failures, source containment, Unicode prose, and unchanged public/source bytes.
 
-Run npm run check for the current test count and lint result. Hosted CI evidence is separate from local test success.
+Local npm run check on Windows / Node.js v24.11.1 passes lint and 138 tests, including the validation command, silent npm JSON output, parser-error diagnostics, staging origin, and output preservation. Hosted CI evidence is separate from local test success.

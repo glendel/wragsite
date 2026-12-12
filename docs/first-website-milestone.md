@@ -1,6 +1,6 @@
 # Milestone: First Successful Website
 
-Status: In progress. Slices 0, 1, and 2 are complete. Slice 3's source-validation API is implemented; CLI integration is next. See source-validation.md for its rules and limitations.
+Status: In progress. Slices 0 through 3 are complete; Slice 4 is next. See source-validation.md for the implemented source checks and their limits.
 
 ## 1. Outcome
 
@@ -74,7 +74,7 @@ Update this table as work proceeds. Complete a slice only when its acceptance ev
 | 0 | Milestone, consumer, locales, and acceptance plan | Foundation | Complete |
 | 1 | Loadable project contract and synthetic fixtures | 0 | Complete |
 | 2 | Discovery, routes, inventory, and inspection | 1 | Complete |
-| 3 | Source validation and Markdown identity | 2 | In progress |
+| 3 | Source validation and Markdown identity | 2 | Complete |
 | 4 | In-memory HTML and asset rendering | 3 | Planned |
 | 5 | Discovery exports and rendered-link validation | 4 | Planned |
 | 6 | Safe staged build, ownership, recovery, and cleanup | 5 | Planned |
@@ -163,12 +163,12 @@ Acceptance: an assistant can follow repository instructions from project discove
 
 ## 14. Command Surface
 
-inventory and inspect are implemented. validate, build, and clean remain planned. Add their scripts/help only when their slices implement them; current help accurately describes the read-only commands.
+inventory, inspect, and source-stage validate are implemented. build and clean remain planned. Add their scripts/help only when their slices implement them; current help accurately describes the read-only commands.
 
 ```bash
 npm run --silent inventory -- --json
 npm run --silent inspect -- --page index --locale es --json
-npm run validate -- --json
+npm run --silent validate -- --json
 npm run build -- --origin https://example.invalid
 npm run clean -- --dry-run
 npm run clean -- --apply
@@ -198,4 +198,4 @@ Full source-revision translation tracking, general impact analysis, shared fact/
 
 For each slice, define its observable contracts, write focused failing tests for core behavior, implement, run relevant checks, and update status/evidence. Keep all tests isolated from the real consumer's output. Share progress and explain decisions that affect the contract. Refine the plan when implementation reveals a concrete problem, recording the reason rather than silently changing agreed requirements.
 
-The next executable step is Slice 3 CLI integration and command acceptance, using the implemented source-validation API. Rendering remains Slice 4.
+The next executable step is Slice 4: in-memory HTML and asset rendering, using the validated publication model. Source validation will gain rendered checks in Slice 5; safe publishing remains Slice 6.

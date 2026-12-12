@@ -17,6 +17,7 @@
     "help": "node src/cli.js --help",
     "inventory": "node src/cli.js inventory",
     "inspect": "node src/cli.js inspect",
+    "validate": "node src/cli.js validate",
     "lint": "eslint .",
     "test": "node --test",
     "check": "npm run lint && npm test"

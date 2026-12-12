@@ -12,7 +12,7 @@
 
 ## Active Milestone: First Successful Website
 
-Follow [First Successful Website](first-website-milestone.md) for the ordered slices and acceptance criteria. The selected first scenario is Wragsite's own introduction/demo, one logical landing page in en and es. Slices 0, 1, and 2 are complete. Slice 3's source-validation API is implemented; its CLI integration is next. See [Source Validation](source-validation.md), [Project Loading](project-loading.md), and [Project Inspection](project-inspection.md) for contracts and evidence.
+Follow [First Successful Website](first-website-milestone.md) for the ordered slices and acceptance criteria. The selected first scenario is Wragsite's own introduction/demo, one logical landing page in en and es. Slices 0 through 3 are complete, including the read-only source-validation API and command. Slice 4 (in-memory HTML and asset rendering) is next. See [Source Validation](source-validation.md), [Project Loading](project-loading.md), and [Project Inspection](project-inspection.md) for contracts and evidence.
 
 This milestone connects the information model and publishing engine to a real consumer rather than postponing all consumer work until the broader framework is complete.
 
