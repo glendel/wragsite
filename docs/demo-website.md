@@ -10,7 +10,7 @@ npm run --silent build -- --dry-run --json
 npm run build
 ```
 
-The artifact contains en/index.html, es/index.html, both unchanged Markdown companions, shared assets, robots.txt, sitemap.xml, llms.txt, and llms-full.txt. Root handling belongs to the host; no root index.html is generated. The local preview command is documented with the preview tooling.
+The artifact contains en/index.html, es/index.html, both unchanged Markdown companions, shared assets, robots.txt, sitemap.xml, llms.txt, and llms-full.txt. Root handling belongs to the host; no root index.html is generated. Run npm run preview after building; see [Local Preview](local-preview.md).
 
 Source files are versioned; generated dist/ is ignored. A fresh clone rebuilds output rather than inheriting unowned generated files. Manually maintained public files are still preserved by the builder, but ignored output is not a substitute for versioning authoritative source assets. Consumers can make deliberate repository-specific hosting-file decisions without changing core behavior.
 

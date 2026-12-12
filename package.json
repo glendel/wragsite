@@ -21,6 +21,7 @@
     "build": "node src/cli.js build",
     "clean": "node src/cli.js clean",
     "recover": "node src/cli.js recover",
+    "preview": "node scripts/preview.js",
     "lint": "eslint .",
     "test": "node --test",
     "check": "npm run lint && npm test"

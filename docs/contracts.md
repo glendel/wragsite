@@ -59,3 +59,7 @@ Slice 6 adds buildProject, cleanProject, and recoverProject with ownership plann
 ## Publishing Commands
 
 Slice 6 exposes build, clean, and recover through the existing CLI and npm scripts. See safe-publishing.md for exact flags, dry-run defaults, JSON envelopes, exit codes, and limits. tests/build-commands.test.js checks real subprocesses, silent npm output, argument rejection, adoption, and refusal to unlock live writers.
+
+## Static Preview
+
+Slice 7 adds the separate npm run preview development tool, with a loopback-only read-only static server, nonindexing headers, guarded paths, and correct text/media types. See [Local Preview](local-preview.md) and tests/preview.test.js. This tool is not a deployment service and does not change build ownership or public bytes.
