@@ -6,10 +6,11 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 ### Added
 
+- Slice 4 in-memory HTML assembly, localized navigation and machine links, canonical/language/social metadata, common JSON-LD, deterministic captured asset plans, and document/collision regression checks. Discovery exports and publication remain unimplemented.
 - Slice 4 template/preparation primitives: context-checked interpolation, branded HTML fragments, safe JSON-LD serialization, captured source snapshots, localized labels, and explicit stylesheet/script declarations.
 
 - Slice 3 source-validation API with calendar/layout checks, parsed Markdown/YAML identity and backlinks, explicit image/file asset scopes, local reference checks, and nonblocking review boundaries.
-- Maintained YAML, Markdown, and HTML parsers plus synthetic template fixtures and source-validation regression tests. Rendering and publication remain unimplemented.
+- Maintained YAML, Markdown, and HTML parsers plus synthetic template fixtures and source-validation regression tests.
 - Read-only validate CLI with source-stage reports, stable exit codes, parser-safe JSON envelopes, and whole-project validation. Rendered outputs and editorial quality remain explicitly uncertified.
 
 - Node.js ESM foundation with ESLint, dependency lockfile, and a combined check command.

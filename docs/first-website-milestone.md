@@ -1,6 +1,6 @@
 # Milestone: First Successful Website
 
-Status: In progress. Slices 0 through 3 are complete; Slice 4 is next. See source-validation.md for the implemented source checks and their limits.
+Status: In progress. Slices 0 through 4 are complete; Slice 5 is next. See source-validation.md and project-rendering.md for implemented APIs and their limits.
 
 ## 1. Outcome
 
@@ -75,7 +75,7 @@ Update this table as work proceeds. Complete a slice only when its acceptance ev
 | 1 | Loadable project contract and synthetic fixtures | 0 | Complete |
 | 2 | Discovery, routes, inventory, and inspection | 1 | Complete |
 | 3 | Source validation and Markdown identity | 2 | Complete |
-| 4 | In-memory HTML and asset rendering | 3 | Planned |
+| 4 | In-memory HTML and asset rendering | 3 | Complete |
 | 5 | Discovery exports and rendered-link validation | 4 | Planned |
 | 6 | Safe staged build, ownership, recovery, and cleanup | 5 | Planned |
 | 7 | Real bilingual demo content and browser review | 6 | Planned |
@@ -120,6 +120,8 @@ Render UTF-8 HTML with lang/dir, H1, description, canonical, reciprocal language
 Plan shared/localized asset destinations and distinguish source-managed assets from explicitly referenced existing public assets. Supply localized alt text and image dimensions where relevant. Keep essential content usable without JavaScript.
 
 Acceptance: render both layouts and both languages into memory/private staging; test text/attribute escaping, URL safety, JSON-LD parseability, missing placeholders, and nested-page asset/companion links. Rendering never silently inserts absent content.
+
+Implemented evidence: renderProject and renderPreparedProject produce in-memory UTF-8/LF HTML and explicit asset plans without writing dist/. Synthetic tests cover both layouts, both locales, nested routes, metadata, captured-input determinism, hostile interpolation, active document-head requirements, and conflicting asset destinations. See [Project Rendering](project-rendering.md). No public demo or publishing command is claimed at this stage.
 
 ## 10. Slice 5: Discovery Exports and Output Validation
 

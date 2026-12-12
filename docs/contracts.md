@@ -34,3 +34,7 @@ Slice 3 adds the read-only validateProject API and validate CLI, source semantic
 ## Template Preparation
 
 Slice 4 introduces context-checked template primitives, framework-branded fragments, render-ready source snapshots, localized labels, and explicit stylesheet/script resources. See [Template Rendering](template-rendering.md) for the boundary and limitations. tests/template-rendering.test.js and tests/preparation.test.js cover these building blocks.
+
+## In-memory Rendering
+
+Slice 4 also adds renderProject and renderPreparedProject, localized system/page/section assembly, common metadata and JSON-LD, and deterministic asset plans. See [Project Rendering](project-rendering.md) for required slots, artifact ownership, diagnostics, and deferred checks. tests/project-rendering.test.js exercises this contract. Rendering does not write public files or certify complete link reachability.

@@ -6,7 +6,7 @@ Clone the project into an independent website repository, connect an assistant, 
 
 ## Status
 
-This foundation has source loading, discovery/inspection, and a source-validation API/CLI, not a working website builder yet. It includes a shared project pipeline, read-only tooling, parsed Markdown checks, explicit asset contracts, synthetic fixtures, and automated tests. See [Project Loading](docs/project-loading.md), [Project Inspection](docs/project-inspection.md), and [Source Validation](docs/source-validation.md). Rendering and publishing remain later work.
+This foundation has source loading, discovery/inspection, a source-validation API/CLI, and in-memory HTML/asset rendering APIs, not a complete publishing builder yet. It includes safe template interpolation, localized document assembly, metadata, and deterministic asset plans. See [Project Loading](docs/project-loading.md), [Project Inspection](docs/project-inspection.md), [Source Validation](docs/source-validation.md), and [Project Rendering](docs/project-rendering.md). Discovery exports, complete rendered-link validation, and publishing remain later work. There is no render/build CLI yet.
 
 ## Toolchain
 

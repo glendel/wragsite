@@ -1,6 +1,6 @@
 # Source Validation: Slice 3
 
-Status: The read-only validateProject API and validate CLI are implemented. Rendering, output validation, and publishing remain later work.
+Status: The read-only validateProject API and validate CLI are implemented. Separate in-memory rendering APIs are now available; see [Project Rendering](project-rendering.md). The validate command remains source-only. Complete output validation and publishing remain later work.
 
 ## Command
 
