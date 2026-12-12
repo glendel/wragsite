@@ -1,6 +1,6 @@
 # Milestone: First Successful Website
 
-Status: In progress. Slices 0 and 1 are complete; Slice 2 is next. See project-loading.md for Slice 1 contracts and evidence.
+Status: In progress. Slices 0, 1, and 2 are complete; Slice 3 is next. See project-loading.md and project-inspection.md for implemented contracts, limits, and local verification evidence.
 
 ## 1. Outcome
 
@@ -73,7 +73,7 @@ Update this table as work proceeds. Complete a slice only when its acceptance ev
 |---|---|---|---|
 | 0 | Milestone, consumer, locales, and acceptance plan | Foundation | Complete |
 | 1 | Loadable project contract and synthetic fixtures | 0 | Complete |
-| 2 | Discovery, routes, inventory, and inspection | 1 | Planned |
+| 2 | Discovery, routes, inventory, and inspection | 1 | Complete |
 | 3 | Source validation and Markdown identity | 2 | Planned |
 | 4 | In-memory HTML and asset rendering | 3 | Planned |
 | 5 | Discovery exports and rendered-link validation | 4 | Planned |
@@ -161,9 +161,9 @@ Record evidence in a milestone acceptance report: commands, runtime, test counts
 
 Acceptance: an assistant can follow repository instructions from project discovery through building both the demo and synthetic consumer. A fresh clone with locked dependencies can reproduce the workflow. Build success does not automatically authorize commit, push, release, or deployment.
 
-## 14. Planned Command Surface
+## 14. Command Surface
 
-These are planned interfaces. Add scripts and help only as each command becomes implemented. The current CLI remains help-only.
+inventory and inspect are implemented. validate, build, and clean remain planned. Add their scripts/help only when their slices implement them; current help accurately describes the read-only commands.
 
 ```bash
 npm run --silent inventory -- --json
@@ -198,4 +198,4 @@ Full source-revision translation tracking, general impact analysis, shared fact/
 
 For each slice, define its observable contracts, write focused failing tests for core behavior, implement, run relevant checks, and update status/evidence. Keep all tests isolated from the real consumer's output. Share progress and explain decisions that affect the contract. Refine the plan when implementation reveals a concrete problem, recording the reason rather than silently changing agreed requirements.
 
-The next executable step is Slice 2: discovery, route resolution, inventory, and inspection on top of the shared loader.
+The next executable step is Slice 3: full source validation and Markdown identity checks, using the resolved Slice 2 publication model.

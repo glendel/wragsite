@@ -1,6 +1,6 @@
 # Project Loading: Slice 1 Contract
 
-Status: Implemented source-loading API. Discovery, routes, inventory/inspection, full content validation, rendering, and publishing remain later slices.
+Status: Implemented source-loading API. Slice 2 now builds discovery, routes, and inventory/inspection on top of this loader; see [Project Inspection](project-inspection.md). Full content validation, rendering, and publishing remain later slices.
 
 ## API
 
@@ -89,10 +89,10 @@ This API has no write operations: it does not create dist/, .build/, manifests, 
 
 Slice 1 was developed from failing loader tests and synthetic minimal, bilingual, and nested-overlay fixtures. Tests mutate isolated temporary copies, not website/ or real public output.
 
-Local evidence at completion of Slice 1 on Node.js v24.11.1 / Windows:
+Historical evidence at completion of Slice 1 on Node.js v24.11.1 / Windows:
 
 - npm run check: lint passes and all 38 tests pass (31 loader tests plus 7 existing CLI tests).
 - Coverage includes malformed configuration/UTF-8, required files, unknown fields, defaults, origin normalization/rejection, locale validation, nested selection, exact Markdown bytes, source preservation, output nonmutation, and symlink escape rejection.
-- The CLI remains help-only. No build or inspection command is advertised as implemented.
+- At Slice 1 completion, the CLI remained help-only. Slice 2 subsequently adds inventory and inspect as documented separately.
 
 Linux and other supported Node versions remain subject to the configured CI matrix; these local results do not claim hosted CI execution. Full pipeline and browser acceptance remain later milestone slices.

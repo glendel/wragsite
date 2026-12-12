@@ -30,10 +30,9 @@ for (const args of [[], ['--help']]) {
 for (const args of [['build'], ['--unknown'], ['--help', 'build'], ['--help', '--help']]) {
   test(`rejects unsupported arguments ${JSON.stringify(args)}`, () => {
     const result = runCli(args);
-    assert.equal(result.status, 1);
+    assert.equal(result.status, 2);
     assert.equal(result.stdout, '');
-    assert.match(result.stderr, /Unsupported arguments:/);
-    assert.ok(result.stderr.includes(args.join(' ')));
+    assert.match(result.stderr, /E_CLI/);
     assert.match(result.stderr, /--help/);
   });
 }

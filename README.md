@@ -6,7 +6,7 @@ Clone the project into an independent website repository, connect an assistant, 
 
 ## Status
 
-This foundation implements Slice 1 source loading, not website publishing yet. It includes base schemas, a shared read-only loader, structured diagnostics, and isolated fixtures. See [Project Loading](docs/project-loading.md) for the implemented API. Discovery, inspection commands, full validation, and rendering remain later work.
+This foundation has Slice 1 source loading and Slice 2 discovery/inspection, not a working website builder yet. It includes assistant guidance, base JSON schemas, a shared project pipeline, route/relationship resolution, read-only inventory and inspection commands, synthetic fixtures, and automated tests. See [Project Loading](docs/project-loading.md) and [Project Inspection](docs/project-inspection.md) for implemented behavior. Full website validation, rendering, and publishing remain implementation work.
 
 ## Toolchain
 
@@ -18,12 +18,14 @@ This foundation implements Slice 1 source loading, not website publishing yet. I
 ```bash
 npm ci
 npm run help
+npm run --silent inventory -- --project tests/fixtures/minimal --json
+npm run --silent inspect -- --project tests/fixtures/bilingual --page index --locale es --json
 npm run lint
 npm test
 npm run check
 ```
 
-The foundation includes automated CLI and project-loader contract tests. Package publication and naming availability remain undecided; the package is private to prevent accidental npm publication. GitHub Actions runs lint and tests on Windows and Linux with Node.js 22.13 and 24.
+The foundation includes automated CLI, loader, discovery, and inspection contract tests. Package publication and naming availability remain undecided; the package is private to prevent accidental npm publication. GitHub Actions is configured to run lint and tests on Windows and Linux with Node.js 22.13 and 24. Use silent npm or direct node invocation when parsing JSON output.
 
 ## License and Contributions
 

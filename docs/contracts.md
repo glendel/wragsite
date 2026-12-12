@@ -10,12 +10,18 @@ Invoke the entry point with node src/cli.js. File paths in this example assume t
 |---|---|---|---|
 | None | 0 | Foundation help and implementation status | Empty |
 | --help alone | 0 | Foundation help and implementation status | Empty |
-| Any other argument sequence | 1 | Empty | Unsupported-arguments diagnostic and --help hint |
+| Valid inventory/inspect invocation | 0 | Readable result or JSON envelope | Empty |
+| Project or selection failure | 1 | JSON error envelope in --json mode | Human diagnostics otherwise |
+| Invalid argument sequence | 2 | JSON error envelope in --json mode | Human diagnostics otherwise |
 
-Help must identify Wragsite and explain that validation/publishing commands are not implemented. It must not claim that build, validate, or deployment work. Exact help wording is not a compatibility promise; these behavioral facts are.
+Help must identify Wragsite, describe inventory and inspect, and explain that full validation/publishing commands are not implemented. It must not claim that build, validate, or deployment work. Exact help wording is not a compatibility promise; these behavioral facts are.
 
 tests/cli.test.js checks this contract against real child processes. Future feature work updates this contract and the tests together. The architecture's acceptance gates become executable tests as the corresponding engine behavior is introduced.
 
 ## Project Loading
 
 Slice 1 adds a read-only loadProject API, base schemas, structured ProjectLoadError diagnostics, and isolated fixtures. See [Project Loading](project-loading.md) for exact inputs, defaults, return values, error codes, and current limitations. tests/project-loader.test.js exercises the source-loading contract.
+
+## Discovery and Inspection
+
+Slice 2 adds openProject, inventoryProject, inspectPage, and inventory/inspect CLI commands. See [Project Inspection](project-inspection.md) for discovery, casing, routes, relationships, provenance, JSON envelopes, and command options. tests/project-resolution.test.js and tests/commands.test.js exercise the contract. These APIs and commands remain read-only and do not constitute full content or output validation.

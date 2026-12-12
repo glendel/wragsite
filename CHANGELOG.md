@@ -13,13 +13,14 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 - Automated CLI contract tests and Windows/Linux CI configuration.
 - MIT license, contribution guidelines, and documented compatibility expectations.
 - UTF-8/LF editor defaults, Git text attributes, and Linux-compatible development guidance.
-
 - A sliced implementation milestone for the first bilingual Wragsite introduction/demo, including safety, discovery, and reuse acceptance criteria.
-
 - Slice 1: a read-only project-loading API with Ajv base schemas, explicit page selection, validated configuration/defaults, source provenance, and structured diagnostics.
 - Synthetic minimal, bilingual, and nested-page fixtures with loader tests for malformed inputs, locale requirements, path containment, source preservation, and unchanged Markdown bytes. Publishing remains unimplemented.
+- Slice 2: deterministic discovery, derived HTML/Markdown routes, parent/related/navigation resolution, and read-only inventory/inspection with source/default/derived provenance.
+- Exact-case source checks across platforms, page-tree symlink rejection, reserved output planning, and command tests including silent npm JSON output.
 
 ### Changed
 
 - Move the reusable implementation from framework/ to src/ and update the CLI path, tests, and guidance. Direct callers should use node src/cli.js; npm run help is unchanged.
 - Document module naming, explicit ESM import extensions, fixture placement, and responsibility-based source organization.
+- CLI usage errors now exit 2; project failures exit 1. JSON mode emits a single success/error envelope. Call npm scripts with --silent to suppress npm banners in machine-readable output.
