@@ -32,6 +32,12 @@ Implement freshness metadata, impact reports, handoff guidance, and a human revi
 
 Implement the selected Wragsite introduction/demo within the active milestone. Demonstrate clone-to-website operation and an independent synthetic consumer without core customization, then review performance, accessibility, translations, and hosting assumptions. A complete documentation website and OpenMAS migration remain later possibilities.
 
-## Deferred Decisions
+## Future Capability: Sitemap Scaling
+
+Support configurable sitemap organization across Wragsite consumers, automatic splitting when protocol limits require it, and sitemap_index.xml whenever multiple sitemaps are emitted. An explicit index-from-start option may be useful; an extra index is not mandatory for every small website. Preserve complete canonical/locale coverage, deterministic output, validated index references, origin/basePath handling, and discovery references to the selected entry point. This is planned, not implemented; current single-file overflow fails rather than silently omitting URLs. No new configuration keys are accepted until the contract is implemented and tested.
+
+An index does not repair HTTP/www redirects, a checker's unknown discovery assumptions, or browser XML presentation. Host-root coordination across independent websites stays under host-owner control. This capability is deferred beyond the first-website milestone, not a Slice 7 or Slice 8 prerequisite.
+
+## Other Deferred Decisions
 
 Package distribution, stable naming, release update mechanics, optional semantic retrieval, domain extensions, advanced templates, and deployment integration. None should be disguised as an implemented capability.

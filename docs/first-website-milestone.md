@@ -2,6 +2,8 @@
 
 Status: In progress. Slices 0 through 7 are complete; Slice 8 is next. See demo-review.md for real-demo build/browser evidence, pending human approval, and deferred hosted CI investigation.
 
+Slice 7 closeout includes generic basePath support, the website-owned Apache preview configuration, and live response/sitemap observations. Host-root sitemap discovery, HTTP/www normalization, human editorial approval, and deferred CI remain explicit follow-ups, not completed work. Sitemap indexes/splitting are a later framework capability; see [Roadmap](roadmap.md). Slice 8 has not started.
+
 ## 1. Outcome
 
 Build Wragsite's introduction/demo as one logical landing page, fully published in English (en) and Spanish (es), using reusable framework code and website-owned content, templates, and assets.

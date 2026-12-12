@@ -32,6 +32,14 @@ Standalone Markdown remains byte-identical to its authored source. When changing
 6. Prepare an upload package containing only public dist contents, including hidden hosting files. Never include website/, .build/, private reviews, credentials, or this repository's AGENTS.md. Preserve unrelated remote files; do not instruct a whole-server wipe.
 7. After an authorized upload, check live HTTP status, entry redirect, resource types, headers, crawl policy, and machine links. Report configuration readiness separately from observed server behavior.
 
+## Deployment Diagnostics
+
+Inspect response status and Location without following redirects first. A rule for the exact mount entry is different from a catch-all rule: sitemap.xml, llms.txt, llms-full.txt, robots.txt, and assets should return directly at their configured paths. Serve localized content at its canonical URL; changing a redirect to an internal rewrite is an intentional URL-policy decision, not an automatic remedy for sitemap discovery.
+
+Check HTTP/HTTPS and configured host aliases separately. A canonical HTML tag does not redirect traffic. Configure redirects at the appropriate server/CDN boundary after confirming TLS termination and proxy behavior; do not trust arbitrary forwarded headers or alter unrelated websites. This is website/host policy, not a domain-specific core branch.
+
+Separate XML parsing/coverage, browser presentation, and discovery. A browser's unstyled sitemap display or a third-party checker saying "not found" does not establish a fetch or parse failure. Request the exact sitemap URL, verify content type and bytes, parse its XML, check listed URLs, and identify the checker's lookup method before changing outputs. Keep correct language alternates. Use a host-root robots declaration or explicit sitemap submission when appropriate, with host-owner approval. Preview noindex policy is intentional until production approval; passing a checker is not authorization to remove it.
+
 ## Host-Root Responsibilities
 
 Only the origin-root robots.txt is authoritative for crawling. A subdirectory build emits a scoped policy artifact and W_SUBDIRECTORY_ROBOTS; the host owner must merge the appropriate path rules and sitemap reference into the existing root policy. Do not overwrite other websites' rules. See [Google's location/range specification](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec).
