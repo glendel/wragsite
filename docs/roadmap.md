@@ -12,7 +12,7 @@
 
 ## Active Milestone: First Successful Website
 
-Follow [First Successful Website](first-website-milestone.md) for the ordered slices and acceptance criteria. The selected scenario is Wragsite's introduction/demo, one logical landing page in en and es. Slice 0 is complete; implementation has not started.
+Follow [First Successful Website](first-website-milestone.md) for the ordered slices and acceptance criteria. The selected scenario is Wragsite's introduction/demo in en and es. Slices 0 and 1 are complete; discovery and inspection are next. See [Project Loading](project-loading.md) for implemented behavior and evidence.
 
 This milestone connects the information model and publishing engine to a real consumer rather than postponing all consumer work until the broader framework is complete.
 

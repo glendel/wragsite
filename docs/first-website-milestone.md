@@ -1,6 +1,6 @@
 # Milestone: First Successful Website
 
-Status: Planned. Slice 0 is complete; implementation slices have not started.
+Status: In progress. Slices 0 and 1 are complete; Slice 2 is next. See project-loading.md for Slice 1 contracts and evidence.
 
 ## 1. Outcome
 
@@ -72,7 +72,7 @@ Update this table as work proceeds. Complete a slice only when its acceptance ev
 | Slice | Outcome | Depends on | Status |
 |---|---|---|---|
 | 0 | Milestone, consumer, locales, and acceptance plan | Foundation | Complete |
-| 1 | Loadable project contract and synthetic fixtures | 0 | Planned |
+| 1 | Loadable project contract and synthetic fixtures | 0 | Complete |
 | 2 | Discovery, routes, inventory, and inspection | 1 | Planned |
 | 3 | Source validation and Markdown identity | 2 | Planned |
 | 4 | In-memory HTML and asset rendering | 3 | Planned |
@@ -198,4 +198,4 @@ Full source-revision translation tracking, general impact analysis, shared fact/
 
 For each slice, define its observable contracts, write focused failing tests for core behavior, implement, run relevant checks, and update status/evidence. Keep all tests isolated from the real consumer's output. Share progress and explain decisions that affect the contract. Refine the plan when implementation reveals a concrete problem, recording the reason rather than silently changing agreed requirements.
 
-The next executable step is Slice 1: project contracts, focused schemas, a shared loader, and synthetic fixtures.
+The next executable step is Slice 2: discovery, route resolution, inventory, and inspection on top of the shared loader.

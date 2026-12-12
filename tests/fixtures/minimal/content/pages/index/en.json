@@ -1,0 +1,6 @@
+{
+  "title": "Sample introduction",
+  "description": "A synthetic introduction for loader tests.",
+  "updatedAt": "2026-12-12",
+  "body": { "paragraphs": ["This is synthetic content."] }
+}

@@ -6,7 +6,7 @@ Clone the project into an independent website repository, connect an assistant, 
 
 ## Status
 
-This is a foundation scaffold, not a working website builder. It includes assistant guidance, architectural contracts, a Node.js ESM package, ESLint configuration, and an honest help command. Rendering, validation, inventories, freshness reports, and discovery generation remain implementation work.
+This foundation implements Slice 1 source loading, not website publishing yet. It includes base schemas, a shared read-only loader, structured diagnostics, and isolated fixtures. See [Project Loading](docs/project-loading.md) for the implemented API. Discovery, inspection commands, full validation, and rendering remain later work.
 
 ## Toolchain
 
@@ -23,7 +23,7 @@ npm test
 npm run check
 ```
 
-The foundation includes automated CLI contract tests. Package publication and naming availability remain undecided; the package is private to prevent accidental npm publication. GitHub Actions runs lint and tests on Windows and Linux with Node.js 22.13 and 24.
+The foundation includes automated CLI and project-loader contract tests. Package publication and naming availability remain undecided; the package is private to prevent accidental npm publication. GitHub Actions runs lint and tests on Windows and Linux with Node.js 22.13 and 24.
 
 ## License and Contributions
 

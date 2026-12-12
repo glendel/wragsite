@@ -16,6 +16,9 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 - A sliced implementation milestone for the first bilingual Wragsite introduction/demo, including safety, discovery, and reuse acceptance criteria.
 
+- Slice 1: a read-only project-loading API with Ajv base schemas, explicit page selection, validated configuration/defaults, source provenance, and structured diagnostics.
+- Synthetic minimal, bilingual, and nested-page fixtures with loader tests for malformed inputs, locale requirements, path containment, source preservation, and unchanged Markdown bytes. Publishing remains unimplemented.
+
 ### Changed
 
 - Move the reusable implementation from framework/ to src/ and update the CLI path, tests, and guidance. Direct callers should use node src/cli.js; npm run help is unchanged.

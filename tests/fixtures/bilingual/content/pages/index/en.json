@@ -1,0 +1,6 @@
+{
+  "title": "Sample observatory",
+  "description": "Explore a synthetic bilingual observatory.",
+  "updatedAt": "2026-12-12",
+  "sections": { "introduction": { "title": "Explore", "paragraphs": ["Observe the sky."] } }
+}
