@@ -50,3 +50,7 @@ Slice 5 also adds preparePublication, preparePublicationFromSnapshot, validatePu
 ## Guarded Build State
 
 Slice 6 introduces fixed output/private-state layout, strict manifest/lock/journal schemas, guarded filesystem access, and exclusive identity-checked locks. See [Guarded Build State](build-state.md). tests/build-state.test.js exercises this foundation independently of the publishing commands.
+
+## Local Publishing APIs
+
+Slice 6 adds buildProject, cleanProject, and recoverProject with ownership planning, exact path/hash adoption, private stages/backups, journaled promotion/rollback, dead-owner recovery, and explicit obsolete cleanup. See [Safe Local Publishing](safe-publishing.md) and tests/build-project.test.js. Local artifact creation never implies hosting deployment or editorial approval.
