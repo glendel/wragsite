@@ -6,6 +6,7 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 ### Added
 
+- Slice 5 in-memory publication inventory and discovery exports: canonical multilingual sitemap, explicit crawling policy, unchanged Markdown companions, complete llms.txt/llms-full.txt coverage, and scoped aggregate links/anchors with advisory size warnings.
 - Slice 4 in-memory HTML assembly, localized navigation and machine links, canonical/language/social metadata, common JSON-LD, deterministic captured asset plans, and document/collision regression checks. Discovery exports and publication remain unimplemented.
 - Slice 4 template/preparation primitives: context-checked interpolation, branded HTML fragments, safe JSON-LD serialization, captured source snapshots, localized labels, and explicit stylesheet/script declarations.
 

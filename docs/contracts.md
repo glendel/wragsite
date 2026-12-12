@@ -38,3 +38,7 @@ Slice 4 introduces context-checked template primitives, framework-branded fragme
 ## In-memory Rendering
 
 Slice 4 also adds renderProject and renderPreparedProject, localized system/page/section assembly, common metadata and JSON-LD, and deterministic asset plans. See [Project Rendering](project-rendering.md) for required slots, artifact ownership, diagnostics, and deferred checks. tests/project-rendering.test.js exercises this contract. Rendering does not write public files or certify complete link reachability.
+
+## Discovery Exports
+
+Slice 5 adds publicationInventory and discoveryExports over captured inputs. See [Discovery Exports](discovery-exports.md) for sitemap, robots, unchanged companions, full-guide transformations, deterministic ordering, and limits. tests/discovery-exports.test.js exercises this contract. Generation alone does not validate every rendered link or authorize publication.

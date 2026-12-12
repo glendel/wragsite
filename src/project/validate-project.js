@@ -111,7 +111,7 @@ export async function prepareProject(websiteRoot, options = {}, { captureAssets 
     pageCount: 0, localeCount: 0, diagnostics: [], warnings: [], reviewStatus: 'not-assessed',
     deferred: ['rendered-fragment-targets', 'rendered-reachability', 'external-link-availability', 'semantic-editorial-review'],
   };
-  const prepared = { project: null, report, templates: new Map(), pageAssets: new Map(), resources: new Map(), renderReady: false };
+  const prepared = { project: null, report, templates: new Map(), pageAssets: new Map(), resources: new Map(), companions: new Map(), renderReady: false };
   let project;
   try {
     project = await openProject(websiteRoot, options);
@@ -225,6 +225,7 @@ export async function prepareProject(websiteRoot, options = {}, { captureAssets 
       const companion = parseCompanion(page.markdown[code], {
         ...content, language: code, canonicalUrl: page.routes[code].canonicalUrl,
       }, markdownIssue);
+      prepared.companions.set(`${page.key}:${code}`, companion);
       companions.push({ companion, route: page.routes[code], issue: markdownIssue });
     }
   }
