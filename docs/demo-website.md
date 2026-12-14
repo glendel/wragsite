@@ -1,5 +1,7 @@
 # Wragsite Demonstration Website
 
+Audience: Explicit framework-development work only. This retained historical/engineering reference is not website-operator authority and may contain outdated stage descriptions or future proposals. Use the [Operator Manual](README.md) for current supported website behavior. Transfer any remaining durable knowledge before removing this source under the maintainer migration plan; do not require it for website administration.
+
 The first real consumer lives entirely under website/: one homepage in en and es, complete shared/localized JSON, rich Markdown companions, website-owned templates, shared CSS, a small generated workflow image, and private review notes. It uses the generic builder without changes to src/.
 
 ## Build and Review

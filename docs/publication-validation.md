@@ -1,5 +1,7 @@
 # Publication Preparation and Validation
 
+Audience: Explicit framework-development work only. This retained historical/engineering reference is not website-operator authority and may contain outdated stage descriptions or future proposals. Use the [Operator Manual](README.md) for current supported website behavior. Transfer any remaining durable knowledge before removing this source under the maintainer migration plan; do not require it for website administration.
+
 Status: Slice 5 is implemented in memory. These preparation/validation APIs write no public files. Slice 6 now adds separate ownership-aware local publishing, recovery, and cleanup; see [Safe Local Publishing](safe-publishing.md).
 
 ## API

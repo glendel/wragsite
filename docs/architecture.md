@@ -1,5 +1,7 @@
 # Wragsite Architecture
 
+Audience: Explicit framework-development work only. This retained historical/engineering reference is not website-operator authority and may contain outdated stage descriptions or future proposals. Use the [Operator Manual](README.md) for current supported website behavior. Transfer any remaining durable knowledge before removing this source under the maintainer migration plan; do not require it for website administration.
+
 Status: Working foundation draft. This incorporates the accepted reusable-framework direction after the OpenMAS V3 draft. Contracts here describe intended behavior, not implemented features.
 
 ## 1. Product and Distribution

@@ -1,5 +1,7 @@
 # Discovery, Inventory, and Inspection: Slice 2
 
+Audience: Explicit framework-development work only. This retained historical/engineering reference is not website-operator authority and may contain outdated stage descriptions or future proposals. Use the [Operator Manual](README.md) for current supported website behavior. Transfer any remaining durable knowledge before removing this source under the maintainer migration plan; do not require it for website administration.
+
 Status: Implemented read-only project resolution. These tools do not render, publish, or prove full website content validity.
 
 ## Commands

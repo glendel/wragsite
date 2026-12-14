@@ -1,5 +1,7 @@
 # Guarded Build State
 
+Audience: Explicit framework-development work only. This retained historical/engineering reference is not website-operator authority and may contain outdated stage descriptions or future proposals. Use the [Operator Manual](README.md) for current supported website behavior. Transfer any remaining durable knowledge before removing this source under the maintainer migration plan; do not require it for website administration.
+
 Status: Slice 6 filesystem/state primitives. These helpers do not constitute a build or deployment command by themselves.
 
 ## Fixed Layout

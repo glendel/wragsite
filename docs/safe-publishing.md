@@ -1,5 +1,7 @@
 # Safe Local Publishing
 
+Audience: Explicit framework-development work only. This retained historical/engineering reference is not website-operator authority and may contain outdated stage descriptions or future proposals. Use the [Operator Manual](README.md) for current supported website behavior. Transfer any remaining durable knowledge before removing this source under the maintainer migration plan; do not require it for website administration.
+
 Status: Slice 6 publishing APIs are implemented. They create a local static artifact, not a deployment to hosting. The real Wragsite demo and browser review remain Slice 7 work.
 
 ## API and Ownership

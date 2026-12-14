@@ -1,5 +1,7 @@
 # First Website Milestone Acceptance
 
+Audience: Explicit framework-development work only. This retained historical/engineering reference is not website-operator authority and may contain outdated stage descriptions or future proposals. Use the [Operator Manual](README.md) for current supported website behavior. Transfer any remaining durable knowledge before removing this source under the maintainer migration plan; do not require it for website administration.
+
 Review date: 2026-12-14. Status: Slice 8 technical verification and local milestone acceptance complete. Human editorial acceptance, hosted CI, and production promotion remain separate outstanding evidence/decisions.
 
 ## Independent Consumer

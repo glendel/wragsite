@@ -4,7 +4,7 @@ Audience: explicit framework-development sessions only. This roadmap is temporar
 
 ## Active Development Milestone
 
-[Basic Website Alpha Readiness](development/alpha-readiness-milestone.md) focuses on operator/contributor documentation separation, self-contained onboarding, one-/two-/five-page creation, routine maintenance, and failure/recovery hardening. Slice 0 (planning) is complete; Slice 1 is next. The final gate removes superseded scaffolding, including this roadmap and the milestone itself, after testing the retained operator-only path. CI remediation, npm publication, release tagging, and new advanced features are outside scope.
+[Basic Website Alpha Readiness](development/alpha-readiness-milestone.md) focuses on operator/contributor documentation separation, self-contained onboarding, one-/two-/five-page creation, routine maintenance, and failure/recovery hardening. Slices 0 and 1 are complete; Slice 2 is next. The permanent operator route and maintainer-only migration map are in place. The final gate removes superseded scaffolding, including this roadmap and the milestone itself, after testing the retained operator-only path. CI remediation, npm publication, release tagging, and new advanced features are outside scope.
 
 ## Completed in the Scaffold
 

@@ -6,6 +6,8 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 ### Added
 
+- Operator-first instructions and current authoring/command/publishing references, with an explicit contributor role switch and transitive documentation-routing regression checks. Historical sources are labelled and inventoried for later removal rather than required by website operators.
+
 - Slice 8 independent English/French consumer acceptance tests across root/nested mounts, complete discovery, unchanged Markdown, deterministic builds, private-source exclusion, source/output preservation, and invalid-change protection. No core or dependency changes are required.
 - Local milestone acceptance report with a fresh locked-dependency checkout, byte-identical demo reproduction, explicit AI-operator guidance, and outstanding human/hosted-CI boundaries.
 

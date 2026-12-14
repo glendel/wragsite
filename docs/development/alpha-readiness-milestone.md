@@ -1,6 +1,6 @@
 # Milestone: Basic Website Alpha Readiness
 
-Status: Planned execution; Slice 0 is complete. Created 2026-12-14.
+Status: Slices 0 and 1 are complete; Slice 2 is next. Created 2026-12-14.
 
 Audience: Framework maintainers working under explicit human authorization. This document is TEMPORARY DEVELOPMENT SCAFFOLDING, not instructions for an assistant administering a website. Website operators must not interpret this backlog as permission to implement framework features. Remove this document and its incoming links when the milestone's decommissioning gate passes; Git history preserves the plan.
 
@@ -58,7 +58,7 @@ For every existing document, record one disposition during migration: rewrite as
 | Slice | Deliverable | Status |
 |---|---|---|
 | 0 | Scope, review roles, workload, and acceptance gates | Complete |
-| 1 | Operator/contributor separation and documentation migration map | Planned |
+| 1 | Operator/contributor separation and documentation migration map | Complete |
 | 2 | Self-contained onboarding, valid examples, brief/handoff recipes | Planned |
 | 3 | Documentation-only one-, two-, and five-page creation proofs | Planned |
 | 4 | Everyday maintenance and complete-locale lifecycle proofs | Planned |
@@ -129,4 +129,4 @@ A missing useful core feature is a proposal first: name the user task, current f
 
 ## 8. Next Step
 
-Execute Slice 1: inventory/classify the current instruction and documentation files, establish the permanent operator route, and define its migration checks. This milestone creation does not itself complete onboarding, remove old documents, change core behavior, approve content, or announce an alpha release.
+Execute Slice 2: provide complete validated source examples and executable onboarding/brief/handoff recipes through the permanent operator route. Slice 1 established that route and the maintainer-only migration map without removing old sources or changing runtime behavior. The routing tests, full local checks, actual rendered validation and unchanged build plan provide Slice 1 evidence; they do not complete the later restricted-context operator trials, approve content, or announce an alpha release.

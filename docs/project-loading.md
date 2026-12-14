@@ -1,5 +1,7 @@
 # Project Loading: Slice 1 Contract
 
+Audience: Explicit framework-development work only. This retained historical/engineering reference is not website-operator authority and may contain outdated stage descriptions or future proposals. Use the [Operator Manual](README.md) for current supported website behavior. Transfer any remaining durable knowledge before removing this source under the maintainer migration plan; do not require it for website administration.
+
 Status: Implemented source-loading API. Later slices build discovery, routes, inspection, validation, and local publishing on this loader. See [Project Inspection](project-inspection.md), [Publication Validation](publication-validation.md), and [Safe Local Publishing](safe-publishing.md). Calling the loader alone remains read-only.
 
 ## API

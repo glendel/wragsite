@@ -1,5 +1,7 @@
 # Source Validation: Slice 3
 
+Audience: Explicit framework-development work only. This retained historical/engineering reference is not website-operator authority and may contain outdated stage descriptions or future proposals. Use the [Operator Manual](README.md) for current supported website behavior. Transfer any remaining durable knowledge before removing this source under the maintainer migration plan; do not require it for website administration.
+
 Status: The read-only validateProject API and default validate CLI mode are implemented. Opt-in validate --rendered checks the in-memory publication; see [Publication Validation](publication-validation.md). This document describes source-only behavior. A separate local build command is documented in [Safe Local Publishing](safe-publishing.md).
 
 ## Command

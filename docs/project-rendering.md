@@ -1,5 +1,7 @@
 # In-memory Rendering: Slice 4
 
+Audience: Explicit framework-development work only. This retained historical/engineering reference is not website-operator authority and may contain outdated stage descriptions or future proposals. Use the [Operator Manual](README.md) for current supported website behavior. Transfer any remaining durable knowledge before removing this source under the maintainer migration plan; do not require it for website administration.
+
 Status: HTML and asset planning APIs are implemented and remain read-only. Slice 5 adds complete in-memory exports/validation through [Publication Preparation](publication-validation.md). Slice 6 adds a separate [Local Publishing](safe-publishing.md) build command. Calling the rendering APIs alone does not modify dist/ or sources.
 
 ## API

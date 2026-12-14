@@ -1,5 +1,7 @@
 # Implemented Foundation Contracts
 
+Audience: Explicit framework-development work only. This retained historical/engineering reference is not website-operator authority and may contain outdated stage descriptions or future proposals. Use the [Operator Manual](README.md) for current supported website behavior. Transfer any remaining durable knowledge before removing this source under the maintainer migration plan; do not require it for website administration.
+
 Status: Executable foundation behavior, including local publishing, the real bilingual demo, and independent-consumer proof. Local milestone acceptance is recorded in [Milestone Acceptance](milestone-acceptance.md); human review, hosted CI, and production promotion remain separate. Hosting deployment is not implemented.
 
 ## CLI

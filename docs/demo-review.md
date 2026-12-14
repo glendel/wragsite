@@ -1,5 +1,7 @@
 # Slice 7 Review Evidence
 
+Audience: Explicit framework-development work only. This retained historical/engineering reference is not website-operator authority and may contain outdated stage descriptions or future proposals. Use the [Operator Manual](README.md) for current supported website behavior. Transfer any remaining durable knowledge before removing this source under the maintainer migration plan; do not require it for website administration.
+
 Status: The first real bilingual demonstration is built and locally reviewed. Human editorial/translation approval and production promotion remain pending. Slice 8's independent-consumer proof and final milestone acceptance are not claimed complete.
 
 ## Artifact and Reproduction

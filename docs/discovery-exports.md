@@ -1,5 +1,7 @@
 # Discovery Exports
 
+Audience: Explicit framework-development work only. This retained historical/engineering reference is not website-operator authority and may contain outdated stage descriptions or future proposals. Use the [Operator Manual](README.md) for current supported website behavior. Transfer any remaining durable knowledge before removing this source under the maintainer migration plan; do not require it for website administration.
+
 Status: In-memory discovery generation is implemented. This API does not publish files or modify dist/.
 
 ## One Publication Inventory

@@ -1,5 +1,7 @@
 # Template and Preparation Primitives
 
+Audience: Explicit framework-development work only. This retained historical/engineering reference is not website-operator authority and may contain outdated stage descriptions or future proposals. Use the [Operator Manual](README.md) for current supported website behavior. Transfer any remaining durable knowledge before removing this source under the maintainer migration plan; do not require it for website administration.
+
 Status: Implemented Slice 4 building blocks. These APIs have no filesystem writes and do not expose a publishing command.
 
 ## Simple HTML Templates

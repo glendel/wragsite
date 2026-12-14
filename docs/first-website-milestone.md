@@ -1,5 +1,7 @@
 # Milestone: First Successful Website
 
+Audience: Explicit framework-development work only. This retained historical/engineering reference is not website-operator authority and may contain outdated stage descriptions or future proposals. Use the [Operator Manual](README.md) for current supported website behavior. Transfer any remaining durable knowledge before removing this source under the maintainer migration plan; do not require it for website administration.
+
 Status: Technical implementation and local acceptance complete for Slices 0 through 8. See [Milestone Acceptance](milestone-acceptance.md) for independent-consumer/fresh-checkout evidence and [Demo Review](demo-review.md) for browser evidence. Human editorial approval, deferred hosted CI, and production promotion remain separate outstanding items.
 
 Slice 7 closeout includes generic basePath support, the website-owned Apache preview configuration, and live response/sitemap observations. Host-root sitemap discovery, HTTP/www normalization, human editorial approval, and deferred CI remain explicit follow-ups, not completed work. Sitemap indexes/splitting are a later framework capability; see [Roadmap](roadmap.md). Slice 8 proves independent reuse and locked-dependency reproduction without core customization.

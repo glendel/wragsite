@@ -1,5 +1,7 @@
 # Synthetic Website Fixtures
 
+Audience: Framework test contributors only. These sources and factories are test data, not a website-operator onboarding recipe. Operators use the [Operator Manual](../../docs/README.md) and their own website guidance.
+
 - minimal/: standalone English source project with an empty page shared.json.
 - bilingual/: standalone English/Spanish landing source project.
 - nested-overlay/: additional nested guide copied over minimal/ in a temporary test directory; guides/ is only a container.
