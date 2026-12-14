@@ -1,5 +1,7 @@
 # AI-Operated Hosting Configuration
 
+Audience: Website operators. Use the [Operator Manual](README.md), [Authoring](authoring.md) and [Publishing and Maintenance](publishing.md) for the surrounding workflow. Hosting choices remain website-owned, not permission to develop the framework.
+
 Hosting is website-owned configuration, not brand-specific builder logic. A human can say "publish at https://example.org/catalog/ using Apache and .htaccess"; the assistant translates this into explicit source changes, validates them, and prepares a static artifact. No Node.js server is required on hosting.
 
 ## URL Contract
@@ -48,6 +50,6 @@ Subdirectory llms.txt and llms-full.txt remain directly discoverable through HTM
 
 Indexing directives do not provide authentication. Keep preview HTML and HTTP headers aligned, including Markdown and guide responses. For production, change both intentionally after human approval. Do not disallow crawling as a substitute for a readable noindex directive.
 
-## Evidence
+## Verification Boundary
 
-tests/base-path.test.js covers safe mounts, nested pages, assets, metadata, discovery, origin overrides, unchanged companions, missing-prefix failures, root compatibility, and preserved hosting files. tests/preview.test.js covers mounted HTTP resources and path isolation. Website-owned checks verify the included consumer's selected hosting policy. Remote server verification remains separate.
+Rendered validation checks the configured URL inventory and declared local resources, not a remote server's configuration. Local preview verifies static access under the mount but does not interpret Apache rules. Website-owned checks may enforce the selected hosting policy. After an authorized upload, verify the actual response statuses, redirects, resource types and indexing headers; do not infer remote success from a local build.

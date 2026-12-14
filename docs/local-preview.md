@@ -1,5 +1,7 @@
 # Local Static Preview
 
+Audience: Website operators reviewing an already built artifact. Start with the [Operator Manual](README.md) and [Publishing and Maintenance](publishing.md); previewing is not framework development or deployment.
+
 After building the website, run:
 
 ```bash
@@ -15,4 +17,4 @@ Responses include no-store, nosniff, and X-Robots-Tag: noindex, nofollow, includ
 
 Selected roots and files use the framework's guarded path boundary. Traversal, hidden paths, symlinks/junctions, nonregular files, and paths outside the public root are not served. A missing/unsafe resource returns a generic 404 without leaking filesystem paths. Other HTTP methods return 405. No source directory or private state is copied into the artifact.
 
-scripts/preview.js is a portable Node.js ESM development tool using built-in modules and the existing path guard; it introduces no dependencies or client JavaScript. Tests exercise HTML/Markdown content types, HEAD behavior, headers, missing root handling, traversal, junctions/symlinks, and method rejection. The test server runs on an ephemeral loopback port and is closed afterward.
+The preview tool adds no client JavaScript to your artifact. Use the website's configured locale paths, confirm image/CSS loading and navigation, and review the machine-readable links. A successful local review does not certify remote hosting, editorial/translation quality, accessibility or performance.
