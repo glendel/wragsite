@@ -49,6 +49,8 @@ Required template slots occur exactly once:
 
 Section context includes section.title, paragraphs, items, actions, and image, with empty defaults only for these documented optional fields. Helpers provide rendered.heading, rendered.paragraphs, rendered.items, rendered.actions, and rendered.image. Unknown/missing source placeholders fail rather than disappearing silently. Essential content is static HTML with real links and needs no client JavaScript.
 
+The engine wraps each section template in a section element whose id is the section key. Templates provide the section's inner markup; do not repeat that id in an inner wrapper. The engine also composes breadcrumbs and related/child links around the selected page template. There are no rendered.breadcrumbs, rendered.children, or rendered.related slots to insert manually. Page templates use rendered.body or rendered.sections; system templates use the slots listed above. A missing helper is an authoring error, not permission to add consumer-specific logic to src/.
+
 Shared labels are required for every rendered locale. Navigation, footer, breadcrumbs, children/related links, language selection, Markdown companions, llms.txt, and llms-full.txt use resolved routes and localized labels, not hard-coded English prose. First section images are eager; subsequent section images are lazy. Images include authored dimensions and alternative text. Resource roles explicitly select stylesheet links or deferred scripts; extensions are not guessed.
 
 ## Metadata and Document Checks
