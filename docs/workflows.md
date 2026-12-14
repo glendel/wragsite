@@ -15,6 +15,16 @@ Before applying a build, inspect npm run build -- --dry-run. Existing unowned ta
 
 The included real demonstration can be built with npm run build and reviewed with npm run preview at /wragsite/en/ and /wragsite/es/. It is a real-domain, noindex review preview, not production approval. Follow [Hosting Configuration](hosting-configuration.md) when the human supplies a public URL and hosting type; the assistant configures website-owned settings without brand-specific core changes. Replace website-owned content, assets, templates, hosting rules, and checks deliberately when creating another consumer. Review evidence belongs in website/.ai/ and framework milestone reports, never in generated public output.
 
+## Replace the Included Consumer
+
+Treat a clone as a framework plus an example website, not an empty scaffold. Read root AGENTS.md, then replace website/AGENTS.md with the new consumer's agreed facts, languages, review policy, and hosting assumptions. Do not leave instructions asserting that the new consumer is the Wragsite demo.
+
+Adapt website/config/, content/, templates/, assets/, hosting/, .ai/, and checks/ deliberately. In particular, website/checks/ contains demo-specific origin, preview-policy, and byte-budget assertions: update those to the new consumer's agreed policy while retaining meaningful coverage. Do not delete reusable tests/ checks or weaken src/ validation merely to make the new website pass. Private review notes must describe the new source snapshot, not inherit another site's approval.
+
+Before building, inspect the selected project and read validate --rendered diagnostics. Use --project <website-directory> for an isolated source tree; otherwise commands select website/ relative to the working directory. Inspect an existing dist/ and its ownership evidence before replacing or adopting files. Start an independent consumer's output in a new project directory when possible. Do not erase an existing artifact or copy the previous website's .build/ state into a different project to bypass ownership safeguards.
+
+There is no init/scaffold or automated framework-upgrade command yet. Simple JSON, Markdown, templates, and source-managed assets are the authoring surface. Use [Project Rendering](project-rendering.md) for available helpers rather than inventing template slots. The synthetic library factory is test evidence, not a public website starter or domain plugin.
+
 ## Maintain Information
 
 Identify authoritative facts and affected pages before editing. Update HTML data, rich Markdown, translations, and explicit modification dates as appropriate. Record source revisions reviewed. Expose stale translations as review needs rather than silently substituting content or blocking a structurally complete staging build.

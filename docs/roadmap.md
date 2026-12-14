@@ -10,9 +10,9 @@
 - MIT license metadata, contribution standards, and an unreleased changelog.
 - Executable CLI contract tests and cross-platform CI configuration.
 
-## Active Milestone: First Successful Website
+## First Website: Local Acceptance Complete
 
-Follow [First Successful Website](first-website-milestone.md) for the ordered slices and acceptance criteria. Slices 0 through 7 are complete, including the real bilingual demo and local browser review. Slice 8 is next: independent-consumer proof and final acceptance evidence. See [Demo Review](demo-review.md) for measured bytes, local tests, pending human approval, and the failed/deferred hosted CI run. Hosting deployment remains external.
+Follow [First Successful Website](first-website-milestone.md) for the ordered slices and acceptance criteria. Slices 0 through 8 have local technical evidence, including the real bilingual demo, browser review, independent en/fr consumer, and fresh-checkout reproduction with locked dependencies. See [Milestone Acceptance](milestone-acceptance.md) and [Demo Review](demo-review.md). Human editorial approval, failed/deferred hosted CI, host-policy follow-ups, and production promotion remain outstanding. Hosting deployment remains external; this is not a release or production-readiness announcement.
 
 This milestone connects the information model and publishing engine to a real consumer rather than postponing all consumer work until the broader framework is complete.
 

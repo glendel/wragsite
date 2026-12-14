@@ -6,6 +6,8 @@ Clone the project into an independent website repository, connect an assistant, 
 
 ## Status
 
+The first-website milestone has local technical acceptance for Slices 0 through 8. The 258-test suite, including an independent en/fr consumer, and lint pass in both the working and fresh locked-dependency checkouts without consumer-specific core edits. See [Milestone Acceptance](docs/milestone-acceptance.md) for reproduction, the AI-operator review, and outstanding human/hosted-CI evidence. This is not a release or production approval.
+
 This foundation loads, inspects, validates, renders, and builds multilingual static websites into local dist/. The bilingual demo is built and locally reviewed; see [Demo Review](docs/demo-review.md). It includes discovery exports, configurable public mount paths, hash-based ownership, private staging/backups, explicit recovery, and obsolete-file cleanup. validate --rendered remains read-only; build writes locally, while clean/recover default to dry-run. The demo is configured for a noindex preview at https://todoenunico.com/wragsite/, with website-owned Apache rules. Remote deployment is not implemented; pending human review means this is not production approval. See [Hosting Configuration](docs/hosting-configuration.md).
 
 Local lint/tests pass; the pushed Slice 6 hosted CI run failed and investigation was explicitly deferred. See the review report for the exact result and remaining work.

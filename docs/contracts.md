@@ -1,6 +1,6 @@
 # Implemented Foundation Contracts
 
-Status: Executable foundation behavior, including local publishing and the real bilingual demo. Hosting deployment is not implemented; independent-consumer proof and final milestone acceptance remain Slice 8 work.
+Status: Executable foundation behavior, including local publishing, the real bilingual demo, and independent-consumer proof. Local milestone acceptance is recorded in [Milestone Acceptance](milestone-acceptance.md); human review, hosted CI, and production promotion remain separate. Hosting deployment is not implemented.
 
 ## CLI
 

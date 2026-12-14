@@ -17,4 +17,4 @@ Follow ../docs/first-website-milestone.md for the content brief, implementation 
 - Checks: checks/publication.test.js is website-owned and enforces this demo's explicit budgets and preview policy. When deliberately replacing the demo or promoting a site, update its checks through the same human-reviewed workflow; these are not universal framework policies.
 - Repository: source content/assets/templates are tracked; generated dist/ is ignored and rebuilt. .build/ remains private. For reproducible sites, prefer source-managed website/assets/ over untracked existing-public dependencies.
 
-The demo was built through the unchanged core APIs. Slice 8's independent-consumer proof and final milestone acceptance remain separate work.
+The demo uses the brand-independent core APIs. Slice 8's independent-consumer proof and fresh-checkout reproduction are recorded in ../docs/milestone-acceptance.md. Local technical acceptance does not imply human editorial approval, green hosted CI, or production promotion. When replacing this consumer, follow ../docs/workflows.md, including the website-owned checks and guidance replacement steps.

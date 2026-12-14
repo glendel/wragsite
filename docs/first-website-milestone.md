@@ -1,8 +1,8 @@
 # Milestone: First Successful Website
 
-Status: In progress. Slices 0 through 7 are complete; Slice 8 is next. See demo-review.md for real-demo build/browser evidence, pending human approval, and deferred hosted CI investigation.
+Status: Technical implementation and local acceptance complete for Slices 0 through 8. See [Milestone Acceptance](milestone-acceptance.md) for independent-consumer/fresh-checkout evidence and [Demo Review](demo-review.md) for browser evidence. Human editorial approval, deferred hosted CI, and production promotion remain separate outstanding items.
 
-Slice 7 closeout includes generic basePath support, the website-owned Apache preview configuration, and live response/sitemap observations. Host-root sitemap discovery, HTTP/www normalization, human editorial approval, and deferred CI remain explicit follow-ups, not completed work. Sitemap indexes/splitting are a later framework capability; see [Roadmap](roadmap.md). Slice 8 has not started.
+Slice 7 closeout includes generic basePath support, the website-owned Apache preview configuration, and live response/sitemap observations. Host-root sitemap discovery, HTTP/www normalization, human editorial approval, and deferred CI remain explicit follow-ups, not completed work. Sitemap indexes/splitting are a later framework capability; see [Roadmap](roadmap.md). Slice 8 proves independent reuse and locked-dependency reproduction without core customization.
 
 ## 1. Outcome
 
@@ -81,7 +81,7 @@ Update this table as work proceeds. Complete a slice only when its acceptance ev
 | 5 | Discovery exports and rendered-link validation | 4 | Complete |
 | 6 | Safe staged build, ownership, recovery, and cleanup | 5 | Complete |
 | 7 | Real bilingual demo content and browser review | 6 | Complete |
-| 8 | Consumer independence and final acceptance evidence | 7 | Planned |
+| 8 | Consumer independence and final acceptance evidence | 7 | Complete (local) |
 
 ## 6. Slice 1: Project Contract and Fixtures
 
@@ -173,6 +173,8 @@ Acceptance: an assistant can follow repository instructions from project discove
 
 ## 14. Command Surface
 
+Slice 8 evidence: tests/consumer-independence.test.js builds an independently authored en/fr library through CLI/API paths at root and nested mounts; validates complete discovery/unchanged companions; verifies deterministic bytes and failure preservation; and protects the real consumer/core from test writes. Both the working checkout and a fresh local clone passed 258 tests plus lint. The clone rebuilt all ten demo files identically. See [Milestone Acceptance](milestone-acceptance.md) for runtime, reproduction boundaries, and pending nonlocal/human evidence.
+
 inventory, inspect, source-stage validate, opt-in validate --rendered, build, clean, and recover are implemented. A separate npm run preview tool serves the built static artifact on loopback. Build applies locally by default; clean/recover default to dry-run. Impact analysis remains planned. Current help distinguishes read-only inspection from local file-writing commands.
 
 ```bash
@@ -211,4 +213,4 @@ Full source-revision translation tracking, general impact analysis, shared fact/
 
 For each slice, define its observable contracts, write focused failing tests for core behavior, implement, run relevant checks, and update status/evidence. Keep all tests isolated from the real consumer's output. Share progress and explain decisions that affect the contract. Refine the plan when implementation reveals a concrete problem, recording the reason rather than silently changing agreed requirements.
 
-The next executable step is Slice 8: prove an independent consumer without core customization and complete the milestone acceptance report. The real bilingual demo is built and locally reviewed; human editorial approval, deferred CI diagnosis, and production deployment remain explicitly separate.
+The local technical milestone is complete. Agree on subsequent review work or a new milestone before expanding scope. Human editorial approval, deferred CI diagnosis, host-policy follow-ups, and production promotion remain explicitly separate; they are not silently waived by successful local checks.

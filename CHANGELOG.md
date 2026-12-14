@@ -6,6 +6,9 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 ### Added
 
+- Slice 8 independent English/French consumer acceptance tests across root/nested mounts, complete discovery, unchanged Markdown, deterministic builds, private-source exclusion, source/output preservation, and invalid-change protection. No core or dependency changes are required.
+- Local milestone acceptance report with a fresh locked-dependency checkout, byte-identical demo reproduction, explicit AI-operator guidance, and outstanding human/hosted-CI boundaries.
+
 - Generic basePath support across routes, assets, metadata, sitemap, Markdown discovery, and both AI guides, with strict link validation and a warning about host-root robots policy. Physical dist layout and existing hosting-file ownership are unchanged.
 - Mounted local previews and an AI-operated hosting workflow, plus website-owned Apache preview configuration for the requested todoenunico.com/wragsite target. Remote deployment is still external.
 
