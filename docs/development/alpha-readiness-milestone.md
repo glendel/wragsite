@@ -1,6 +1,6 @@
 # Milestone: Basic Website Alpha Readiness
 
-Status: Slices 0 and 1 are complete; Slice 2 is next. Created 2026-12-14.
+Status: Slices 0 through 2 are complete; Slice 3 is next. Created 2026-12-14.
 
 Audience: Framework maintainers working under explicit human authorization. This document is TEMPORARY DEVELOPMENT SCAFFOLDING, not instructions for an assistant administering a website. Website operators must not interpret this backlog as permission to implement framework features. Remove this document and its incoming links when the milestone's decommissioning gate passes; Git history preserves the plan.
 
@@ -59,7 +59,7 @@ For every existing document, record one disposition during migration: rewrite as
 |---|---|---|
 | 0 | Scope, review roles, workload, and acceptance gates | Complete |
 | 1 | Operator/contributor separation and documentation migration map | Complete |
-| 2 | Self-contained onboarding, valid examples, brief/handoff recipes | Planned |
+| 2 | Self-contained onboarding, valid examples, brief/handoff recipes | Complete |
 | 3 | Documentation-only one-, two-, and five-page creation proofs | Planned |
 | 4 | Everyday maintenance and complete-locale lifecycle proofs | Planned |
 | 5 | Failure, recovery, and public-artifact hardening | Planned |
@@ -129,4 +129,4 @@ A missing useful core feature is a proposal first: name the user task, current f
 
 ## 8. Next Step
 
-Execute Slice 2: provide complete validated source examples and executable onboarding/brief/handoff recipes through the permanent operator route. Slice 1 established that route and the maintainer-only migration map without removing old sources or changing runtime behavior. The routing tests, full local checks, actual rendered validation and unchanged build plan provide Slice 1 evidence; they do not complete the later restricted-context operator trials, approve content, or announce an alpha release.
+Execute Slice 3: run the one-, two-, and five-page creation trials using only the permanent manual and public example, including a non-English default and root/nested mounts. Slice 2 supplies fourteen exact copyable source files, an executable six-command walkthrough, a tested intentional failure recipe, and private brief/handoff examples. The local suite passes 266 tests plus lint, the example rendered-validates, and the real demo output is unchanged. This is mechanical documentation/source evidence, not a claim of a separate blind operator review, browser certification, completed multi-page trials, or an alpha release.

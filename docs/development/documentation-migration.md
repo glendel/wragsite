@@ -19,6 +19,8 @@ Paths are repository-relative. "Extract then delete" means a current operator de
 | CONTRIBUTING.md | Isolated explicit contributor entry | Keep contribution standards; remove temporary index pointer before decommissioning |
 | CHANGELOG.md | Product change history, not operator authority | Keep notable actual changes; trim development-stage diary wording before final distribution |
 | docs/README.md | Permanent operator manual index | Current required reading and supported limits |
+| docs/getting-started.md | Permanent operator onboarding | Complete copyable source links, exact CLI walkthrough, intentional error example, extension/replacement boundaries |
+| docs/brief-and-handoff.md | Permanent private-note recipes | Plain optional Markdown; no invented approvals or automatic freshness engine |
 | docs/authoring.md | Permanent operator contract | Source authority, schema pointer, locales/routes, content/companions, templates, assets/discovery |
 | docs/commands.md | Permanent operator command reference | Exact options, side effects, JSON/exit/diagnostic boundaries |
 | docs/publishing.md | Permanent operator maintenance reference | Ownership, dry-runs, adoption, cleanup, locks/recovery, review/handoff |
@@ -45,6 +47,8 @@ Paths are repository-relative. "Extract then delete" means a current operator de
 | docs/development/alpha-readiness-milestone.md | Active temporary plan; delete at final gate | Close gates in history, not a permanent operating prerequisite |
 | docs/development/documentation-migration.md | This temporary migration map; delete at final gate | Verify retained manual alone, then remove self and incoming links |
 | tests/fixtures/README.md | Contributor/test reference, isolated | Retain executable fixture context; not a public scaffold/authoring recipe |
+| examples/basic/website/AGENTS.md | Copyable consumer source guidance | Interpreted for the selected consumer after copying; example input, not development instructions |
+| examples/basic/website/content/pages/index/en.md | Copyable public companion source | Retain as supported operator example data, not temporary development scaffolding |
 | tests/fixtures/bilingual/content/pages/index/en.md | Synthetic publication input | Retain as test data, not assistant instructions |
 | tests/fixtures/bilingual/content/pages/index/es.md | Synthetic publication input | Retain as test data, not assistant instructions |
 | tests/fixtures/minimal/content/pages/index/en.md | Synthetic publication input | Retain as test data, not assistant instructions |
@@ -72,6 +76,14 @@ New user manual pages contain current contracts, not the historical verification
 On 2026-12-14 the operator/contributor routes were separated and current runtime contracts transferred to the permanent manual. The retained historical references were labelled, not deleted. The local full suite passed lint and 262 tests; rendered validation passed for the actual demo and its build dry-run reported all generated files unchanged. UTF-8/LF/JSON checks covered 134 text files; all 115 local file links and every Markdown document's inventory disposition were checked. No runtime code, dependency, public website content/template/asset/configuration or actual dist file changed.
 
 Routing checks are bounded Markdown-link/role regressions, not a semantic proof of all natural-language instructions or a prompt-injection sandbox. They do not require this temporary map and can remain after decommissioning. Full copyable onboarding examples and independent restricted-context operator trials are not claimed complete here; those are the next gates.
+
+## Slice 2 Result
+
+The permanent onboarding now links fourteen complete public source files under examples/basic/website/ instead of a private fixture generator. Tests copy those exact bytes into isolated directories and execute the six CLI lines extracted from the Markdown walkthrough. They verify complete seven-file output, unchanged source/companion/CSS bytes, full-guide context, repeated-build determinism, private brief/handoff exclusion, and preservation of the actual demo. The documented invalid helper produces E_TEMPLATE_VALUE in the named template and does not replace the prior good artifact. The copied website-owned preview check works without core imports.
+
+The local full suite passes lint and 266 tests. The exact example passes read-only rendered validation with one page/locale and no warnings; the original demo dry-run still reports every generated file unchanged. Hygiene checks cover 151 UTF-8/LF text files, JSON syntax, 142 local links, and complete Markdown classification. No runtime/dependency/public demo source or output changes were required. Routing distinguishes published example DATA from required operator instruction authority and still rejects development/private-fixture reading prerequisites.
+
+Brief/handoff recipes record uncertainty, facts/sources, actual command evidence and explicit permissions, not inherited approval or automatic freshness tracking. Complete restricted-context operator creation and responsive/browser review remain future gates; this scripted verification does not claim an independent blind assistant trial. The source example and operator recipes are permanent supported authoring material, not scaffolding to remove with this migration map.
 
 ## Final Removal Checklist
 
