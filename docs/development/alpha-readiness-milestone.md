@@ -1,6 +1,6 @@
 # Milestone: Basic Website Alpha Readiness
 
-Status: Slices 0 through 2 are complete; Slice 3 is next. Created 2026-12-14.
+Status: Slices 0 through 3 are complete; Slice 4 is next. Created 2026-12-14.
 
 Audience: Framework maintainers working under explicit human authorization. This document is TEMPORARY DEVELOPMENT SCAFFOLDING, not instructions for an assistant administering a website. Website operators must not interpret this backlog as permission to implement framework features. Remove this document and its incoming links when the milestone's decommissioning gate passes; Git history preserves the plan.
 
@@ -60,7 +60,7 @@ For every existing document, record one disposition during migration: rewrite as
 | 0 | Scope, review roles, workload, and acceptance gates | Complete |
 | 1 | Operator/contributor separation and documentation migration map | Complete |
 | 2 | Self-contained onboarding, valid examples, brief/handoff recipes | Complete |
-| 3 | Documentation-only one-, two-, and five-page creation proofs | Planned |
+| 3 | Documentation-only one-, two-, and five-page creation proofs | Complete |
 | 4 | Everyday maintenance and complete-locale lifecycle proofs | Planned |
 | 5 | Failure, recovery, and public-artifact hardening | Planned |
 | 6 | Clean-clone operator review and scaffolding removal | Planned |
@@ -129,4 +129,4 @@ A missing useful core feature is a proposal first: name the user task, current f
 
 ## 8. Next Step
 
-Execute Slice 3: run the one-, two-, and five-page creation trials using only the permanent manual and public example, including a non-English default and root/nested mounts. Slice 2 supplies fourteen exact copyable source files, an executable six-command walkthrough, a tested intentional failure recipe, and private brief/handoff examples. The local suite passes 266 tests plus lint, the example rendered-validates, and the real demo output is unchanged. This is mechanical documentation/source evidence, not a claim of a separate blind operator review, browser certification, completed multi-page trials, or an alpha release.
+Execute Slice 4: prove routine maintenance and the complete-locale lifecycle using the permanent manual, with deliberate Markdown updates and explicit obsolete-output cleanup. Slice 3's [operator trials](operator-trials.md) completed independent one-, two-, and five-page authoring without development context or core changes. Captured inputs reproduce all public artifacts; local lint and 272 tests pass. Desktop/mobile and keyboard checks are representative, not certification. The actual demo remains byte-identical. Editorial/translation approval, maintenance/failure exercises, scaffolding removal and the alpha-candidate gate remain outstanding.

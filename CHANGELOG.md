@@ -6,6 +6,8 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 ### Added
 
+- Documentation-only creation proofs for one-, two-, and five-page websites, with independently authored regression sources, complete multilingual discovery, source preservation, and representative responsive/keyboard review. No core customization or new dependency is required.
+
 - Complete copyable one-page operator example, an exact-source CLI walkthrough with failure-preservation tests, and private brief/handoff recipes. No scaffold command, runtime dependency, or core customization is required.
 
 - Operator-first instructions and current authoring/command/publishing references, with an explicit contributor role switch and transitive documentation-routing regression checks. Historical sources are labelled and inventoried for later removal rather than required by website operators.

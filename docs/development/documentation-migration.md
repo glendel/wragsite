@@ -47,6 +47,25 @@ Paths are repository-relative. "Extract then delete" means a current operator de
 | docs/development/alpha-readiness-milestone.md | Active temporary plan; delete at final gate | Close gates in history, not a permanent operating prerequisite |
 | docs/development/documentation-migration.md | This temporary migration map; delete at final gate | Verify retained manual alone, then remove self and incoming links |
 | tests/fixtures/README.md | Contributor/test reference, isolated | Retain executable fixture context; not a public scaffold/authoring recipe |
+| docs/development/operator-trials.md | Temporary creation evidence; delete at final gate | No operator-manual dependency; executable captured fixtures remain |
+| tests/fixtures/operator-one/AGENTS.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
+| tests/fixtures/operator-one/content/pages/index/en.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
+| tests/fixtures/operator-two/AGENTS.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
+| tests/fixtures/operator-two/content/pages/about/en.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
+| tests/fixtures/operator-two/content/pages/about/es.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
+| tests/fixtures/operator-two/content/pages/index/en.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
+| tests/fixtures/operator-two/content/pages/index/es.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
+| tests/fixtures/operator-five/AGENTS.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
+| tests/fixtures/operator-five/content/pages/about/en.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
+| tests/fixtures/operator-five/content/pages/about/fr.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
+| tests/fixtures/operator-five/content/pages/contact/en.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
+| tests/fixtures/operator-five/content/pages/contact/fr.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
+| tests/fixtures/operator-five/content/pages/guides/getting-started/en.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
+| tests/fixtures/operator-five/content/pages/guides/getting-started/fr.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
+| tests/fixtures/operator-five/content/pages/index/en.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
+| tests/fixtures/operator-five/content/pages/index/fr.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
+| tests/fixtures/operator-five/content/pages/services/en.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
+| tests/fixtures/operator-five/content/pages/services/fr.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
 | examples/basic/website/AGENTS.md | Copyable consumer source guidance | Interpreted for the selected consumer after copying; example input, not development instructions |
 | examples/basic/website/content/pages/index/en.md | Copyable public companion source | Retain as supported operator example data, not temporary development scaffolding |
 | tests/fixtures/bilingual/content/pages/index/en.md | Synthetic publication input | Retain as test data, not assistant instructions |
@@ -84,6 +103,12 @@ The permanent onboarding now links fourteen complete public source files under e
 The local full suite passes lint and 266 tests. The exact example passes read-only rendered validation with one page/locale and no warnings; the original demo dry-run still reports every generated file unchanged. Hygiene checks cover 151 UTF-8/LF text files, JSON syntax, 142 local links, and complete Markdown classification. No runtime/dependency/public demo source or output changes were required. Routing distinguishes published example DATA from required operator instruction authority and still rejects development/private-fixture reading prerequisites.
 
 Brief/handoff recipes record uncertainty, facts/sources, actual command evidence and explicit permissions, not inherited approval or automatic freshness tracking. Complete restricted-context operator creation and responsive/browser review remain future gates; this scripted verification does not claim an independent blind assistant trial. The source example and operator recipes are permanent supported authoring material, not scaffolding to remove with this migration map.
+
+## Slice 3 Result
+
+Three fresh non-forked assistants completed independent one-, two-, and five-page source authoring using only permanent manual/example/schema context and synthetic briefs. All reported no forbidden reading or manual blocker; context restrictions were instructions, not an OS sandbox. Complete locales, non-English defaults, root/nested mounts, basic/section templates, shared/localized assets and both AI guides were exercised. All 83 captured source files match the originals; their generated artifacts reproduce the operator builds. Private session notes remain outside the repository. No core, dependency, example or actual consumer source/output changes were needed.
+
+Local lint and 272 tests pass; representative desktop/mobile, narrow-screen and keyboard review found no source correction necessary. Semantic Markdown labels needed the authoring assistant's own correction despite structural checks passing. Human editorial/translation approval is still pending, nested host-root robots coordination is still required, and maintenance/failure/post-removal trials remain future gates. The temporary operator-trials.md contains bounded evidence, not permanent instructions, and must be removed with this map.
 
 ## Final Removal Checklist
 
