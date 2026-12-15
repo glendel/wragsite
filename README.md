@@ -2,6 +2,8 @@
 
 An AI-operated framework for information-first multilingual static websites. Clone the repository for an independent website, connect an assistant, and begin with [AGENTS.md](AGENTS.md) and the [Operator Manual](docs/README.md).
 
+For a complete, isolated source example and executable walkthrough, use [Build Your First Page](docs/getting-started.md). Record the human's facts, review status and scope with [Brief and Handoff](docs/brief-and-handoff.md), without inheriting the included demonstration's approvals.
+
 The human directs and reviews the website; the assistant maintains structured JSON, rich Markdown, templates, and assets. Wragsite inspects, validates, and builds static HTML, Markdown, assets, sitemap.xml, robots.txt, llms.txt and llms-full.txt. It needs no Node.js application server at request time.
 
 ## Start

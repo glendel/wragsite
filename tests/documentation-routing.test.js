@@ -8,7 +8,8 @@ import remarkParse from 'remark-parse';
 const root = new URL('../', import.meta.url);
 const parser = unified().use(remarkParse);
 const permanent = new Set(['AGENTS.md', 'README.md', 'docs/README.md', 'docs/authoring.md',
-  'docs/commands.md', 'docs/publishing.md', 'docs/hosting-configuration.md', 'docs/local-preview.md']);
+  'docs/commands.md', 'docs/publishing.md', 'docs/hosting-configuration.md', 'docs/local-preview.md',
+  'docs/getting-started.md', 'docs/brief-and-handoff.md']);
 const entries = ['AGENTS.md', 'README.md', 'website/AGENTS.md'];
 function nodes(tree) {
   return [tree, ...(tree.children ?? []).flatMap(nodes)];
@@ -41,6 +42,11 @@ async function graph(overrides = new Map()) {
         await readFile(new URL(target, root));
         continue;
       }
+      if (target.startsWith('examples/basic/website/')) {
+        // Example files are copyable publication data, not required instruction authority.
+        await readFile(new URL(target, root));
+        continue;
+      }
       if (/\.md$/i.test(target)) pending.push(target);
       else await readFile(new URL(target, root));
     }
@@ -50,11 +56,11 @@ async function graph(overrides = new Map()) {
 
 test('default assistant and website reading paths use only current operator documentation', async () => {
   const visited = await graph();
-  for (const file of ['docs/README.md', 'docs/authoring.md', 'docs/commands.md', 'docs/publishing.md']) assert.ok(visited.has(file), file);
+  for (const file of ['docs/README.md', 'docs/authoring.md', 'docs/commands.md', 'docs/publishing.md', 'docs/getting-started.md', 'docs/brief-and-handoff.md']) assert.ok(visited.has(file), file);
 });
 
 test('routing checks reject an indirect link back into retained development scaffolding', async () => {
-  for (const href of ['roadmap.md', 'roadmap.MD']) {
+  for (const href of ['roadmap.md', 'roadmap.MD', '../tests/fixtures/README.md', 'development/README.md']) {
     await assert.rejects(graph(new Map([['docs/commands.md', `# Commands\n\n[Old instructions](${href})\n`]])), /Non-operator document/);
   }
 });

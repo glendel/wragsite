@@ -6,6 +6,8 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 ### Added
 
+- Complete copyable one-page operator example, an exact-source CLI walkthrough with failure-preservation tests, and private brief/handoff recipes. No scaffold command, runtime dependency, or core customization is required.
+
 - Operator-first instructions and current authoring/command/publishing references, with an explicit contributor role switch and transitive documentation-routing regression checks. Historical sources are labelled and inventoried for later removal rather than required by website operators.
 
 - Slice 8 independent English/French consumer acceptance tests across root/nested mounts, complete discovery, unchanged Markdown, deterministic builds, private-source exclusion, source/output preservation, and invalid-change protection. No core or dependency changes are required.
