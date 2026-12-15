@@ -1,0 +1,11 @@
+{
+  "summary": "Un catálogo bilingüe ficticio de notas de aprendizaje comunitario.",
+  "languageName": "Español",
+  "labels": {
+    "skipLink": "Saltar al contenido", "navigation": "Navegación", "languages": "Idiomas",
+    "markdown": "Versión Markdown", "llms": "Índice de contenido para IA", "llmsFull": "Exportación completa del contenido",
+    "breadcrumbs": "Ruta de navegación", "related": "Páginas relacionadas", "children": "Páginas secundarias"
+  },
+  "navigation": [{"label":"Inicio","page":"index"},{"label":"Acerca de","page":"about"}],
+  "footer": {"copyright":"Contenido sintético de un ejercicio. Aprobación editorial y de traducción pendiente.","links":[{"label":"Acerca de Harbor Ledger","page":"about"},{"label":"Catálogo","page":"index"}]}
+}

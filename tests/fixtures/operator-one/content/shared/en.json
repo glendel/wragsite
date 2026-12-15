@@ -1,0 +1,20 @@
+{
+  "summary": "Brook Notes organizes reading notes for self-directed learning in a synthetic preview.",
+  "languageName": "English",
+  "labels": {
+    "skipLink": "Skip to content",
+    "navigation": "Navigation",
+    "languages": "Languages",
+    "markdown": "Markdown version",
+    "llms": "AI content index",
+    "llmsFull": "Full content export",
+    "breadcrumbs": "Breadcrumbs",
+    "related": "Related pages",
+    "children": "Child pages"
+  },
+  "navigation": [{ "label": "Reading notes", "page": "index" }],
+  "footer": {
+    "copyright": "Brook Notes is a synthetic preview, not a real organization. Editorial review pending.",
+    "links": []
+  }
+}

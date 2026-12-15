@@ -1,0 +1,7 @@
+{
+  "title":"Harbor Ledger",
+  "description":"A fictional bilingual catalog of community learning notes.",
+  "updatedAt":"2026-12-15",
+  "body":{"paragraphs":["Harbor Ledger is a fictional bilingual catalog of community learning notes.","These synthetic notes do not represent a real institution."]},
+  "assets":{"welcome":{"scope":"localized","kind":"file","src":"welcome.txt"}}
+}

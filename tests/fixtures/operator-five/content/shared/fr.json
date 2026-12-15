@@ -1,0 +1,51 @@
+{
+  "summary": "Un atelier fictif de notes ouvertes qui publie des guides pratiques d'apprentissage.",
+  "languageName": "Français",
+  "labels": {
+    "skipLink": "Aller au contenu",
+    "navigation": "Navigation",
+    "languages": "Langues",
+    "markdown": "Version Markdown",
+    "llms": "Index de contenu IA",
+    "llmsFull": "Export intégral du contenu",
+    "breadcrumbs": "Fil d'Ariane",
+    "related": "Pages associées",
+    "children": "Pages enfants"
+  },
+  "navigation": [
+    {
+      "label": "Accueil",
+      "page": "index"
+    },
+    {
+      "label": "À propos",
+      "page": "about"
+    },
+    {
+      "label": "Services",
+      "page": "services"
+    },
+    {
+      "label": "Bien démarrer",
+      "page": "guides/getting-started"
+    },
+    {
+      "label": "Contact",
+      "page": "contact"
+    }
+  ],
+  "footer": {
+    "copyright": "Exercice fictif. Validation éditoriale et traduction en attente.",
+    "links": [
+      {
+        "label": "Contact",
+        "page": "contact"
+      },
+      {
+        "label": "Bien démarrer",
+        "page": "guides/getting-started"
+      }
+    ]
+  },
+  "tagline": "Télécharger les notes de lecture"
+}

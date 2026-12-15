@@ -1,0 +1,7 @@
+{
+  "title":"Harbor Ledger",
+  "description":"Un catálogo bilingüe ficticio de notas de aprendizaje comunitario.",
+  "updatedAt":"2026-12-15",
+  "body":{"paragraphs":["Harbor Ledger es un catálogo bilingüe ficticio de notas de aprendizaje comunitario.","Estas notas sintéticas no representan a una institución real."]},
+  "assets":{"welcome":{"scope":"localized","kind":"file","src":"welcome.txt"}}
+}

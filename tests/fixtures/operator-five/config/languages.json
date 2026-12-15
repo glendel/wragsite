@@ -1,0 +1,13 @@
+{
+  "defaultLocale": "fr",
+  "locales": [
+    {
+      "code": "fr",
+      "direction": "ltr"
+    },
+    {
+      "code": "en",
+      "direction": "ltr"
+    }
+  ]
+}

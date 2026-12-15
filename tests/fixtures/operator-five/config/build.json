@@ -1,0 +1,20 @@
+{
+  "origin": "https://lumen.example.invalid",
+  "basePath": "/reference/workshop/",
+  "site": {
+    "name": "Lumen Workshop"
+  },
+  "defaultTemplate": "basic",
+  "robots": "noindex,follow",
+  "crawl": "allow",
+  "resources": {
+    "stylesheets": [
+      {
+        "scope": "shared",
+        "kind": "file",
+        "src": "site.css"
+      }
+    ],
+    "scripts": []
+  }
+}

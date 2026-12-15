@@ -1,0 +1,11 @@
+{
+  "summary": "A fictional bilingual catalog of community learning notes.",
+  "languageName": "English",
+  "labels": {
+    "skipLink": "Skip to content", "navigation": "Navigation", "languages": "Languages",
+    "markdown": "Markdown version", "llms": "AI content index", "llmsFull": "Full content export",
+    "breadcrumbs": "Breadcrumbs", "related": "Related pages", "children": "Child pages"
+  },
+  "navigation": [{"label":"Home","page":"index"},{"label":"About","page":"about"}],
+  "footer": {"copyright":"Synthetic exercise content. Editorial and translation approval pending.","links":[{"label":"About Harbor Ledger","page":"about"},{"label":"Catalog","page":"index"}]}
+}

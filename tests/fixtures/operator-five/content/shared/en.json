@@ -1,0 +1,51 @@
+{
+  "summary": "A fictional open-notes workshop publishing practical learning guides.",
+  "languageName": "English",
+  "labels": {
+    "skipLink": "Skip to content",
+    "navigation": "Navigation",
+    "languages": "Languages",
+    "markdown": "Markdown version",
+    "llms": "AI content index",
+    "llmsFull": "Full content export",
+    "breadcrumbs": "Breadcrumbs",
+    "related": "Related pages",
+    "children": "Child pages"
+  },
+  "navigation": [
+    {
+      "label": "Home",
+      "page": "index"
+    },
+    {
+      "label": "About",
+      "page": "about"
+    },
+    {
+      "label": "Services",
+      "page": "services"
+    },
+    {
+      "label": "Getting started",
+      "page": "guides/getting-started"
+    },
+    {
+      "label": "Contact",
+      "page": "contact"
+    }
+  ],
+  "footer": {
+    "copyright": "Fictional exercise. Editorial and translation approval pending.",
+    "links": [
+      {
+        "label": "Contact",
+        "page": "contact"
+      },
+      {
+        "label": "Getting started",
+        "page": "guides/getting-started"
+      }
+    ]
+  },
+  "tagline": "Download reading notes"
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Lumen Workshop",
+  "description": "Des guides pratiques d'apprentissage dans un atelier fictif de notes ouvertes.",
+  "updatedAt": "2026-12-15",
+  "sections": {
+    "intro": {
+      "title": "Notes ouvertes",
+      "paragraphs": [
+        "Lumen Workshop est un atelier fictif de notes ouvertes qui publie des guides pratiques d'apprentissage.",
+        "L'illustration représente des documents conceptuels, pas un atelier réel."
+      ],
+      "image": "illustration"
+    },
+    "start": {
+      "title": "Commencer par une question",
+      "paragraphs": [
+        "Choisissez une question d'apprentissage et organisez un petit plan autour de celle-ci."
+      ],
+      "actions": [
+        {
+          "label": "Lire le guide pour bien démarrer",
+          "page": "guides/getting-started"
+        }
+      ]
+    }
+  },
+  "assets": {
+    "illustration": {
+      "scope": "shared",
+      "kind": "image",
+      "src": "publishing-flow.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Documents conceptuels disposés pour évoquer un flux de publication ; il ne s'agit pas d'un atelier réel."
+    }
+  }
+}

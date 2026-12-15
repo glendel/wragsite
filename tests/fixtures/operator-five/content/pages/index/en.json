@@ -1,0 +1,37 @@
+{
+  "title": "Lumen Workshop",
+  "description": "Practical learning guides from a fictional open-notes workshop.",
+  "updatedAt": "2026-12-15",
+  "sections": {
+    "intro": {
+      "title": "Open notes",
+      "paragraphs": [
+        "Lumen Workshop is a fictional open-notes workshop publishing practical learning guides.",
+        "The illustration depicts conceptual documents, not a real workshop."
+      ],
+      "image": "illustration"
+    },
+    "start": {
+      "title": "Begin with a question",
+      "paragraphs": [
+        "Choose one learning question and organize a short outline around it."
+      ],
+      "actions": [
+        {
+          "label": "Read the getting-started guide",
+          "page": "guides/getting-started"
+        }
+      ]
+    }
+  },
+  "assets": {
+    "illustration": {
+      "scope": "shared",
+      "kind": "image",
+      "src": "publishing-flow.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Conceptual documents arranged to suggest a publishing flow; not a real workshop."
+    }
+  }
+}

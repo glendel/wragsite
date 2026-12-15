@@ -1,0 +1,18 @@
+{
+  "title": "Bien démarrer",
+  "description": "Un point de départ pratique pour les notes d'apprentissage.",
+  "updatedAt": "2026-12-15",
+  "body": {
+    "paragraphs": [
+      "Choisissez une question d'apprentissage et organisez un petit plan autour de celle-ci.",
+      "Lisez un passage, notez son idée principale et formulez une question à reprendre. Téléchargez les notes comme point de départ."
+    ]
+  },
+  "assets": {
+    "notes": {
+      "scope": "localized",
+      "kind": "file",
+      "src": "notes.txt"
+    }
+  }
+}

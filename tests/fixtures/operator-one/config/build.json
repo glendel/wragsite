@@ -1,0 +1,12 @@
+{
+  "origin": "https://brook.example.invalid",
+  "basePath": "/",
+  "site": { "name": "Brook Notes" },
+  "defaultTemplate": "basic",
+  "robots": "noindex,follow",
+  "crawl": "allow",
+  "resources": {
+    "stylesheets": [{ "scope": "shared", "kind": "file", "src": "site.css" }],
+    "scripts": []
+  }
+}
