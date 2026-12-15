@@ -1,0 +1,20 @@
+{
+  "summary": "A fictional information page for a local preview.",
+  "languageName": "English",
+  "labels": {
+    "skipLink": "Skip to content",
+    "navigation": "Navigation",
+    "languages": "Languages",
+    "markdown": "Markdown version",
+    "llms": "AI content index",
+    "llmsFull": "Full content export",
+    "breadcrumbs": "Breadcrumbs",
+    "related": "Related pages",
+    "children": "Child pages"
+  },
+  "navigation": [{ "label": "Home", "page": "index" }],
+  "footer": {
+    "copyright": "Fictional content. Not an approved production publication.",
+    "links": []
+  }
+}

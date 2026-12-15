@@ -1,0 +1,12 @@
+{
+  "origin": "https://example.invalid",
+  "basePath": "/",
+  "site": { "name": "Sample Information Site" },
+  "defaultTemplate": "basic",
+  "robots": "noindex,follow",
+  "crawl": "allow",
+  "resources": {
+    "stylesheets": [{ "scope": "shared", "kind": "file", "src": "site.css" }],
+    "scripts": []
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Sample Information Site",
+  "description": "A fictional information page for a local preview.",
+  "updatedAt": "2026-01-01",
+  "body": {
+    "paragraphs": [
+      "This is fictional information for a local preview.",
+      "No real organization, address, or availability is represented."
+    ]
+  }
+}
