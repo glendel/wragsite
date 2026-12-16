@@ -34,6 +34,23 @@ Change source JSON, rich Markdown, complete translations, and explicit publicati
 
 Adding a page requires its marker and every declared locale pair, supported templates/assets, relationships, and reachable localized navigation. Renaming/removing pages requires updating page references, authored prose/Markdown links, and all language variants. Containers are not pages. Old public URL continuity needs a separately reviewed hosting redirect decision; build does not install redirects. Changing origin/basePath requires deliberate authored-link/canonical review; unchanged Markdown copies are not secretly rebased.
 
+### Change Checklist
+
+Before editing, inspect the current inventory and affected pages/locales, record the intended final map and URL/default-language decisions, and identify unrelated files to preserve. Agree separately on local build, obsolete cleanup and hosting redirects; one permission does not imply another.
+
+| Change | Source Review | Output Review |
+|---|---|---|
+| Shared fact or navigation | Every shared locale JSON; repeat the fact in page JSON/companions only where needed, with appropriate dates | Check affected pages in every locale; shared data does not automatically rewrite authored page prose |
+| Add page | Marker, every locale JSON/Markdown pair, template/assets and reachable page-key links | New HTML/Markdown for every locale, sitemap and both AI guides |
+| Rename route | Move its source directory; update parent/related keys, navigation/footer/actions, template literals and authored links/canonicals in all locales | New routes and discovery references; old generated paths remain until reviewed cleanup; decide old-URL continuity separately |
+| Remove page | Remove its source and all active structural/prose references; review assets still needed by other pages | Surviving routes/discovery have no stale links; inspect obsolete paths before cleanup |
+| Add locale | Agree code/direction/default, author global copy/labels, every page pair and required localized assets; do not claim completion while any are missing | Whole-site validation, complete reciprocal alternates/x-default, translated navigation and companion/discovery coverage |
+| Change origin/basePath | Config plus explicit Markdown canonical/backlinks, prose links, template literals, assets/resource references and hosting source | Derived metadata/discovery use the new target; physical dist layout does not gain a basePath wrapper |
+
+Search source for the old page key and its public URLs, not only JSON navigation. Include separately authored companions and manually maintained templates/CSS/JS/hosting files where present. Validation cannot infer the intent of prose or know that a link to a different HTTP(S) origin was formerly internal; external availability is not checked. An empty search is useful evidence, not an automatic semantic impact analysis.
+
+After editing, run whole-site source/rendered validation and inspect the exact build dry-run using the same project/origin selection. Apply only the reviewed local build. Inspect obsolete output and a separate clean dry-run; apply cleanup only under its own authorization. A current valid publication does not prove old generated files have disappeared. Review the actual artifact, translations and HTML/Markdown agreement, then record decisions, commands, remaining obsolete paths and pending approvals in the [handoff](brief-and-handoff.md). Repeating a build with unchanged sources should report unchanged paths.
+
 ## Obsolete Cleanup
 
 Build retains no-longer-generated owned paths as obsolete. They can remain publicly reachable until explicit cleanup; report them instead of assuming removal.

@@ -44,7 +44,7 @@ x-default normally targets the page in the declared default locale. Optional hom
 
 Localized JSON requires title, description, and an explicit real calendar updatedAt date (YYYY-MM-DD). Change dates for meaningful publication changes, not automatically at build time. Use body.paragraphs with an empty sectionOrder, or sections with an explicit nonempty sectionOrder, never both. basic defaults to body layout; landing requires sections. Custom safe template names use the same body/section distinction. Generic sections support title, paragraphs, items, actions, and an image asset key. Each ordered section must exist in every locale; extra unordered sections warn.
 
-Rendering requires all ten translated labels in shared content: skipLink, navigation, languages, markdown, llms, llmsFull, breadcrumbs, related, children. languageName controls language-selector display; summary is required. Default English copy is not silently substituted for another locale's labels.
+Rendering requires all nine translated labels in shared content: skipLink, navigation, languages, markdown, llms, llmsFull, breadcrumbs, related, children. languageName controls language-selector display; summary is required. Default English copy is not silently substituted for another locale's labels.
 
 Each Markdown companion begins with YAML frontmatter containing title, description, and language exactly matching its JSON identity. Optional canonical must match the derived HTML URL; no other metadata keys are accepted. Require exactly one matching H1, meaningful body prose, and an actual link back to its canonical HTML page. Companions may provide richer factual context than HTML; review consistency rather than assuming byte equality proves semantic agreement.
 
