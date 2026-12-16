@@ -6,6 +6,8 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 ### Added
 
+- End-to-end failure preservation, dead-owner CLI recovery with invalid source, tampered-evidence refusal and private-source exclusion tests, plus an operator failure-triage reference with explicit approval boundaries.
+
 - Multilingual maintenance lifecycle regression coverage for shared edits, page addition/rename/removal, safe obsolete cleanup, complete locale addition and URL migration, plus practical operator maintenance and handoff consistency guidance.
 
 - Documentation-only creation proofs for one-, two-, and five-page websites, with independently authored regression sources, complete multilingual discovery, source preservation, and representative responsive/keyboard review. No core customization or new dependency is required.

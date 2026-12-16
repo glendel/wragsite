@@ -1,6 +1,6 @@
 # Milestone: Basic Website Alpha Readiness
 
-Status: Slices 0 through 4 are complete; Slice 5 is next. Created 2026-12-14.
+Status: Slices 0 through 5 are complete; Slice 6 is next. Created 2026-12-14.
 
 Audience: Framework maintainers working under explicit human authorization. This document is TEMPORARY DEVELOPMENT SCAFFOLDING, not instructions for an assistant administering a website. Website operators must not interpret this backlog as permission to implement framework features. Remove this document and its incoming links when the milestone's decommissioning gate passes; Git history preserves the plan.
 
@@ -62,7 +62,7 @@ For every existing document, record one disposition during migration: rewrite as
 | 2 | Self-contained onboarding, valid examples, brief/handoff recipes | Complete |
 | 3 | Documentation-only one-, two-, and five-page creation proofs | Complete |
 | 4 | Everyday maintenance and complete-locale lifecycle proofs | Complete |
-| 5 | Failure, recovery, and public-artifact hardening | Planned |
+| 5 | Failure, recovery, and public-artifact hardening | Complete |
 | 6 | Clean-clone operator review and scaffolding removal | Planned |
 
 ### Slice 1: Separate Documentation Roles
@@ -129,4 +129,4 @@ A missing useful core feature is a proposal first: name the user task, current f
 
 ## 8. Next Step
 
-Execute Slice 5: verify the broader failure/recovery/public-artifact matrix using existing coverage plus focused tests for gaps. The [operator trials](operator-trials.md) now cover creation and routine maintenance, complete locale addition, URL migration, explicit obsolete cleanup and edited-output refusal without core changes. A stale consumer AGENTS.md was corrected transparently; the assisted read-only handoff recheck passed after permanent guidance was improved. Local lint and 279 tests pass; actual demo source/output remain byte-identical. Human editorial/translation approval, broader failure exercises, scaffolding removal and alpha-candidate assessment remain outstanding. CI/npm/release/deployment work is still outside this milestone.
+Execute Slice 6: fresh locked-dependency checkout, verify durable knowledge transfer, remove superseded scaffolding/incoming references, then repeat the retained operator-only path and checks before assessing an alpha candidate. Creation/maintenance [operator trials](operator-trials.md) and the [failure/recovery matrix](failure-matrix.md) have bounded local evidence. The current suite passes ESLint and 295 tests; failure/recovery exercises preserve output/state and approvals without core changes. Actual demo source/output remain byte-identical. Human editorial/translation approval, post-removal verification and alpha-candidate assessment remain outstanding; CI/npm/release/deployment work is still outside this milestone.

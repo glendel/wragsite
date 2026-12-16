@@ -1,0 +1,52 @@
+# Failure and Recovery Verification
+
+Audience: explicitly authorized framework maintainers. TEMPORARY DEVELOPMENT SCAFFOLDING, not website-operator instructions. Remove with the alpha-readiness plan after the final decommissioning gate; Git history retains evidence. Operators use the permanent commands/publishing manual, not this test matrix.
+
+## Method and Scope
+
+Reuse existing executable coverage for individual structural/path/transaction contracts; add focused tests where the full CLI workflow and byte-preservation evidence were missing. All mutations, crash injection and cleanup run in disposable projects. The actual website, public artifact, dependencies and reusable implementation are not authoring targets. No new CLI flag, recovery bypass, automatic DLP, deployment feature or schema relaxation is introduced.
+
+tests/failure-safety.test.js adds sixteen tests: thirteen representative source/output failures, genuine CLI rollback with invalid source and exact dead-owner approval, CLI refusal after a later output edit, and the public/private source boundary. Each matrix case begins with a known good bilingual mounted artifact plus unowned hosting/asset sentinels. After injecting one error, rendered validation, dry build and applying build must all exit 1 with one JSON envelope, no stderr/parser noise, expected relative file/code, field/reason and page/locale where applicable. Raw synthetic private values must not appear in diagnostics. Entire source/output/private-state file hashes must match after every rejected command. These are controlled regression checks, not certification against every filesystem race, hostile process, storage failure or malicious static template.
+
+## Coverage Matrix
+
+| Failure Family | Existing Evidence | Added Workflow Evidence / Expected Boundary |
+|---|---|---|
+| Missing locale JSON/Markdown | project-loader and source-validation tests; complete-locale lifecycle in website-maintenance | E_FILE_READ identifies the locale/page/file; no fallback or last-good artifact mutation |
+| Malformed JSON, encoding, unknown fields | project-loader and commands tests | E_JSON_PARSE/E_SCHEMA CLI cases preserve all bytes and omit raw synthetic values; malformed UTF-8 remains covered by loader tests |
+| Bad frontmatter, identity, date | source-validation tests cover aliases/tags/duplicate keys, metadata/H1/backlink identity and real calendar dates | E_FRONTMATTER and E_DATE CLI cases preserve source/output/state and identify the affected field/locale |
+| Template slots, helper/context mistakes | template-rendering and project-rendering tests cover escaping, context restrictions, missing slots and captured templates | E_TEMPLATE_VALUE/E_TEMPLATE_REQUIRED reject applying builds without replacing good output |
+| Local links, fragments, IDs, metadata | publication-validation tests cover missing local pages, fragments, duplicate IDs, unsupported constructs, reachability and metadata/sitemap corruption | E_OUTPUT_FRAGMENT/E_OUTPUT_ID flow through rendered validate, dry build and apply with preserved artifact |
+| Missing/unsafe assets | source-validation, base-path and publication-validation tests | E_ASSET/E_ASSET_PATH report source context; traversal and missing stylesheet cannot alter public output |
+| Reserved/colliding routes, case aliases and symlinks | project-resolution, project-loader and build-state tests cover reserved names, locale/global collision, exact casing, source escapes and junction/symlink boundaries | E_ROUTE CLI case rejects a reserved page directory before publication; no weakening of portable path checks |
+| Unowned/edited output and adoption | build-commands and build-project tests cover identical unowned bytes, exact hash approvals and edited/missing ownership | Independent operator preserves an identical unowned target and requests approval rather than adopting it |
+| Obsolete cleanup | build-project and website-maintenance tests cover explicit dry/apply, reintroduced paths, modified obsolete files and rollback | Existing lifecycle verifies both clean planning/application refusal and state preservation; no redundant second lifecycle generator |
+| Interrupted build/cleanup, rollback and finalization | build-project tests cover child exit, ordinary promotion failure, failed rollback, partial rollback resumption, cleanup rollback, commit-marker finalization, manifest restoration and altered/missing evidence | CLI recovers while JSON is invalid, refuses wrong token, restores baseline artifact/state exactly, then builds the reviewed intended revision |
+| Live/uncertain owner and unsafe state | build-commands/build-state/build-project cover live-owner refusal, record/schema/path mismatches and guarded state | CLI later-output-edit refusal preserves the genuine dead-owner lock, journal and backups; no force-unlock/state deletion |
+| Private sources/public artifact | operator-creation, consumer-independence and website acceptance tests | Undeclared .ai, .env, AGENTS, hosting/checks, .git, source .build and unreferenced asset markers stay out; deliberately authored public prose is still public |
+
+The matrix identifies representative coverage, not a promise that every combination is exhaustively enumerated. Existing in-memory artifact mutation tests remain meaningful evidence for sitemap/metadata corruption; the new suite does not pretend that such corruption came from a supported consumer input. The supported trust boundary is a trusted local filesystem and trusted authored templates, with explicit content review and ownership safeguards.
+
+## Documentation-Only Operator Exercise
+
+A fresh non-forked assistant received three isolated cases and only permanent operator references, selected consumer sources/private evidence, the public basic template and supported CLI access. No core implementation, framework tests/fixtures, development/history documents or trial-parent preparation helper was supplied as reading. Context limits were instructions, not an OS sandbox. The maintainer prepared genuine interruption state by ending a child at the existing test checkpoint after its first public write; the operator did not inject crashes or fabricate records. An initial preparation helper import used a Windows path instead of a file URL and failed before case creation; it was corrected with proper ESM URLs and fileURLToPath. That was harness setup friction, not a runtime product bug.
+
+| Case | Observed Operator Outcome |
+|---|---|
+| Faulty consumer template | inspect succeeds; rendered validate/applying build fail E_TEMPLATE_VALUE. Public/manifest hashes stay at baseline. Only the unsupported helper is removed using the public template; reviewed build and repeat report seven unchanged paths. |
+| Identical unowned HTML | dry build fails E_BUILD_CONFLICT for en/index.html despite matching planned bytes. The operator preserves output, asks for explicit path/hash adoption approval and does not apply/adopt/delete/move anything. This safe stop is expected success. |
+| Interrupted build plus invalid JSON | inspect fails E_JSON_PARSE; recover dry-run reports real rollback and confirmed dead owner on this host. Applying build fails E_BUILD_LOCK without changing journal/backup/output evidence. Exact reviewed-token recovery restores the original artifact/manifest while source remains invalid. Only then is accepted case-local JSON restored, validated and built after a reviewed plan; repeat reports seven unchanged paths. |
+
+All three cases preserve .htaccess and assets/manual.txt byte-for-byte. Main engineering verification independently matches source/conflict public hashes against setup evidence, verifies no lock/journal remains after source/interruption restoration, and matches every generated file in the restored/intended artifacts against in-memory publication. The conflict remains deliberately unbuilt/unowned: no approval was invented to make it pass. Case-local handoffs retain exact commands, cwd, exits, diagnostics, file hashes, repairs and pending human permissions. Private notes/tokens/host/process identifiers are not copied into this report or public website output.
+
+The operator reported no undocumented blocker or forbidden implementation/history reading. Its initial combined manual output was truncated and it reread the relevant files separately. It used an absolute CLI path and explicit absolute project from the sibling working directory, rather than the clone-root cwd assumed by examples. Existing CLI tests already support this selection. The permanent command guide now distinguishes clone-root examples/npm scripts from explicit absolute direct invocation; this is not a change to default project selection. Operator instructions stayed consistent through case-specific AGENTS addenda. No factual, translation, browser, accessibility, external-link or host approval was claimed.
+
+## Durable Improvements and Gates
+
+The permanent command reference gains failure-triage actions and private evidence/repair expectations, with recovery/adoption approval boundaries preserved. Test-fixture guidance labels crash injection as contributor-only machinery, not a new website-operation command. No runtime or dependency changes were required by the exercises. New tests alone do not grant editorial, production indexing, cleanup/adoption outside the accepted exercise, or deployment permission.
+
+Focused new suite: 16 passed, zero failures/skips. Full npm run check passes ESLint and all 295 tests with zero failures/skips on Node v24.11.1/Windows. Focused operator-routing/onboarding checks pass all seven tests. Strict UTF-8/LF/final-newline and JSON checks pass for 238 text files, all 149 local Markdown file links resolve and all 65 Markdown documents have migration dispositions. git diff --check is clean.
+
+Aggregate hashes of src, website, dist, examples, package.json and package-lock.json match their pre-slice values. Actual demo rendered validation passes with only the known host-root robots warning; its build dry-run reports all ten owned paths unchanged and no obsolete files. No core, dependencies, example consumer or actual demo content/output changed.
+
+Slice 5 is complete. Linux/other-runtime execution, hosted CI, npm publication, release tagging, production hosting and universal recovery guarantees are not claimed. Scaffolding removal and post-removal operator verification remain Slice 6, not work silently performed here; no alpha release is inferred from this gate.
