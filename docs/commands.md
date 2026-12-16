@@ -1,6 +1,6 @@
 # Operator Commands
 
-Audience: Website operators. Run commands from the clone root. The default project is website/ relative to the working directory; --project selects another source directory, not an arbitrary output destination. Check package.json for available npm scripts. There is no init, automatic translation, deploy, impact, or force-unlock command.
+Audience: Website operators. Examples and npm scripts assume the clone root as the working directory. The default project is website/ relative to the caller's working directory; --project selects another source directory, not an arbitrary output destination. From another directory, use the absolute path to src/cli.js and an explicit absolute --project so neither the CLI nor the consumer is guessed. Run npm scripts from the clone root. Check package.json for available scripts. There is no init, automatic translation, deploy, impact, or force-unlock command.
 
 ```bash
 npm ci
@@ -34,6 +34,21 @@ The separate preview tool serves an already built artifact on loopback only; it 
 Direct node invocation (node src/cli.js ...) or silent npm gives one JSON stdout envelope: ok, command, data for successful operations/reports, and diagnostics on failure. A failing validation may include its report in data. Human-mode warnings/diagnostics go to stderr; JSON mode retains warnings in data without mixing parser/progress text into the stream. Exit 0 means command success, 1 means project/content/output/state failure, 2 means invalid command usage.
 
 Diagnostics identify code, relative file, field, reason, and page/locale where applicable. Source files may stop loading at the first invalid file while reporting its schema errors; this is not a guarantee to enumerate every problem at once. Inventory/inspect may still work when deeper validation fails. Source-only success does not certify rendered links; use validate --rendered. No command certifies facts or translations, remote URL availability, arbitrary CSS/JS links, accessibility, or production readiness.
+
+### Failure Triage
+
+| Diagnostic | Next Bounded Action |
+|---|---|
+| E_FILE_READ, E_ENCODING, E_JSON_PARSE, E_SCHEMA | Inspect the named source and field, exact casing and required locale. Repair the authored input without altering output ownership or dropping a locale to hide missing content. Parser diagnostics intentionally omit raw source values. |
+| E_DATE, E_FRONTMATTER, E_MARKDOWN_IDENTITY | Correct the calendar date or companion metadata against the accepted page identity. Preserve rich prose and deliberate canonical/backlinks; do not replace a translation with fallback text. |
+| E_TEMPLATE_REQUIRED, E_TEMPLATE_VALUE | Compare the named consumer template with supported slots/namespaces and the public example. Repair that source template, not the engine. |
+| E_ASSET, E_ASSET_PATH, E_OUTPUT_LINK, E_OUTPUT_FRAGMENT, E_OUTPUT_ID | Inspect declared resource paths and actual planned page/fragment identifiers. Fix the source reference or duplicate ID, then rerun rendered validation. Hosting rewrites do not repair an invalid publication plan. |
+| E_BUILD_CONFLICT | Preserve the existing unowned target. Collect its path/hash and purpose, then ask for the applicable ownership/adoption decision; identical bytes are not permission to adopt. |
+| E_OUTPUT_CHANGED | Preserve the modified/missing owned-file evidence and agree how to reconcile it. A validated source is not permission to overwrite or clean someone else's output edit. |
+| E_BUILD_LOCK, E_BUILD_PENDING, E_BUILD_RECOVERY | Stop applying builds/cleanup; inspect recover --dry-run and follow [recovery safeguards](publishing.md#interrupted-builds-and-recovery). A live or uncertain owner is never unlocked. Recovery can be inspected while website source is invalid. |
+| E_BUILD_STATE, E_PATH_ESCAPE, E_SYMLINK, E_FILENAME_CASE, E_ROUTE, E_OUTPUT_COLLISION | Preserve evidence. For source-path mistakes, correct the named consumer path/reference using the portable naming rules. For private-state or ownership inconsistencies, stop for authorized maintainer investigation; do not edit records or disable containment checks. |
+
+Keep the original command, project/origin selection, exit code, diagnostics and relevant source/output/state hashes in private notes before repairing a failure. Record the actual repair and rerun source/rendered validation and a fresh build dry-run. Recovery or adoption application requires its own applicable approval; a diagnostic or suggested command does not supply it. Do not repeatedly apply an operation until it happens to pass, erase state, or publish a partially updated artifact after interruption. See [Publishing and Maintenance](publishing.md) for the ownership/recovery procedure.
 
 Fix the indicated website-owned source and rerun checks. Missing locale files require complete authored translations, not fallback or removal of the locale to hide a problem. Missing template helpers require supported placeholders, not a core patch. Unsupported requirements should be explained/proposed to the human. For output conflicts, locks, journals or obsolete files, follow [Publishing and Maintenance](publishing.md), preserving evidence instead of resetting state.
 
