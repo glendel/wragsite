@@ -76,6 +76,10 @@ Preserve the lock, journal, manifest and transaction evidence. Prepared operatio
 
 Never remove a live/uncertain/foreign-host lock or fabricate a token. There is no force-unlock command. Corrupt records, changed backups/output, mismatched ownership or unsupported filesystem behavior require explicit maintainer investigation, not deletion of evidence. Do not edit core code as part of routine recovery. If needed, request a separately authorized framework-development task.
 
+## Framework Updates
+
+Routine website work uses the existing framework; there is no automatic upgrade command. A human-authorized framework update is a separate task: review compatibility, preserve consumer sources/manual files and private ownership evidence, and verify the intended core/tooling changes and locked dependencies before applying them. Do not blindly pull upstream over a customized consumer or copy another site's build state. Revalidate and inspect the actual build/obsolete plan after an approved update; framework version changes do not grant new publishing or editorial approval.
+
 ## Review and Deliver
 
 Use [Local Preview](local-preview.md) to check languages, navigation, keyboard behavior, readable desktop/mobile layout, images, and machine links. Validation checks planned metadata/links/fragments and discovery coverage, not intrinsic media decoding, CSS/JS resource graphs, remote availability, factual correctness, translations or a performance score.

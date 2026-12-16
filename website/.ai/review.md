@@ -21,7 +21,7 @@ Checked both locales at 320x740, 390x844, 768x1024, 1280x720, 1440x900, 1920x108
 
 Verified English-to-Spanish language navigation, the keyboard skip link focusing main, section navigation, and a browser visit to llms.txt confirming both locale companion URLs and the full export link. Browser console had no observed warning/error entries during final review. This is focused review, not a full accessibility certification or a measured search/ranking result.
 
-Desktop and mobile screenshot evidence is retained in the local review artifacts and summarized in docs/demo-review.md. Viewport overrides were reset after testing. The preview server is loopback-only and applies noindex headers to all responses, including Markdown and guides.
+Desktop and mobile screenshot evidence is retained in the local review artifacts; the observations relevant to this website are preserved here. Viewport overrides were reset after testing. The preview server is loopback-only and applies noindex headers to all responses, including Markdown and guides.
 
 ## Subdirectory Preview Follow-Up
 
@@ -37,9 +37,9 @@ Final generated HTML sizes are 9,289 bytes (en) and 9,930 bytes (es); llms-full.
 
 On 2026-12-12, live inspection confirmed the mount entry's 302 redirect to English, direct 200 responses for the scoped sitemap, both AI guides, and robots.txt, and expected preview response headers. Both sitemap locale URLs returned 200. The live sitemap matched local bytes, parsed successfully, and contained two pages with six language-alternate declarations. Browser text presentation was reproduced; this is not an XML parsing failure.
 
-The domain-root robots.txt returned 404, and HTTP/www variants returned 200 without canonical redirects. Those are hosting follow-ups. The external checker's discovery method is unknown, so its sitemap-not-found report is not diagnosed conclusively. Do not change remote/domain-root rules, remove noindex, or add a sitemap index merely to satisfy that report. See ../../docs/demo-review.md for the complete closeout and ../../docs/roadmap.md for deferred framework sitemap scaling.
+The domain-root robots.txt returned 404, and HTTP/www variants returned 200 without canonical redirects. Those are hosting follow-ups. The external checker's discovery method is unknown, so its sitemap-not-found report is not diagnosed conclusively. Do not change remote/domain-root rules, remove noindex, or add a sitemap index merely to satisfy that report. Current hosting responsibilities are in [Hosting Configuration](../../docs/hosting-configuration.md); sitemap splitting/index generation is not implemented.
 
-Slice 7 is technically complete. Human editorial/translation approval, production promotion, hosted CI diagnosis, and Slice 8 remain separate. The 254-test local result does not certify hosted CI. General positive feedback is not a substitute for an explicit content/translation acceptance record.
+The local review above describes its historical authored snapshot, not current framework-development instructions. Human editorial/translation approval, production promotion and hosted CI diagnosis remain separate. The 254-test historical local result does not certify hosted CI. General positive feedback is not a substitute for an explicit content/translation acceptance record.
 
 ## Maintaining Evidence
 

@@ -4,7 +4,7 @@
 
 Audience: Explicitly authorized framework contributors, not assistants administering a website. A website task does not authorize core development. Website operators begin at the [Operator Manual](docs/README.md); this file is an opt-in role switch only when the human asks to change Wragsite itself.
 
-Keep reusable implementation in src/ and individual website files in website/. Do not introduce brand-specific behavior into the core. Read the current operator contracts before changing their implementation. Maintainers may use the [temporary development index](docs/development/README.md) for retained engineering references and the active plan; it is not operator authority and is scheduled for removal after durable knowledge is migrated.
+Keep reusable implementation in src/ and individual website files in website/. Do not introduce brand-specific behavior into the core. Read the current operator contracts before changing their implementation; executable schemas and tests define and verify the supported behavior. Git history retains past planning and engineering evidence, not the operator manual.
 
 Use Node.js 22.13+ within Node 22, or Node.js 24+. Install the locked dependencies with npm ci and run npm run check. Tests use node:test and node:assert/strict. No external test framework is required initially.
 
@@ -27,7 +27,7 @@ Keep the CLI entry point at src/cli.js for now. Add bin/ or a package bin mappin
 
 ## Contracts and Test-First Development
 
-The current operator manual, executable schemas and tests describe supported behavior. Retained historical contracts/architecture notes are maintainer reference only; future proposals are not implemented requirements. When adding core behavior, define its observable contract, write a focused failing test, implement the smallest useful change, and refactor with the tests passing. For a bug, add a regression test when practical. Explain exceptions where test-first work adds no useful evidence, such as a prose-only correction.
+The current operator manual, executable schemas and tests describe supported behavior. Historical proposals are not implemented requirements. When adding core behavior, define its observable contract, write a focused failing test, implement the smallest useful change, and refactor with the tests passing. For a bug, add a regression test when practical. Explain exceptions where test-first work adds no useful evidence, such as a prose-only correction.
 
 Prefer behavior, diagnostics, exit statuses, and filesystem outcomes over private implementation details or whole-output snapshots. Integration fixtures should be small, synthetic, and independent of a real website. Use isolated temporary directories for filesystem tests; never modify a consumer's dist/ during tests.
 

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
 import { unified } from 'unified';
@@ -75,4 +75,39 @@ test('consumer-owned guidance can grow without changing framework routing tests'
     ['website/guidance.md', '# Local facts\n\n[Operator manual](../docs/README.md)\n'],
   ]));
   assert.ok(visited.has('website/guidance.md'));
+});
+
+async function markdownFiles(directory) {
+  const files = [];
+  for (const entry of await readdir(new URL(`${directory}/`, root), { withFileTypes: true })) {
+    const file = `${directory}/${entry.name}`;
+    if (entry.isDirectory()) files.push(...await markdownFiles(file));
+    else if (entry.isFile() && /\.md$/i.test(entry.name)) files.push(file);
+  }
+  return files;
+}
+
+test('every shipped manual page is reachable operator documentation rather than orphaned development scaffolding', async () => {
+  const visited = await graph();
+  for (const file of await markdownFiles('docs')) {
+    assert.ok(operatorPath(file) && visited.has(file), `Non-operator or orphaned document: ${file}`);
+  }
+});
+
+test('retained instructions, contributor guidance and consumer Markdown have no broken local file links', async () => {
+  const files = ['AGENTS.md', 'README.md', 'CONTRIBUTING.md', 'CHANGELOG.md',
+    ...await markdownFiles('docs'), ...await markdownFiles('website'),
+    ...await markdownFiles('examples/basic/website'), ...await markdownFiles('tests/fixtures')];
+  for (const file of files) {
+    const tree = parser.parse(await readFile(new URL(file, root), 'utf8'));
+    for (const node of nodes(tree).filter((item) => ['link', 'image', 'definition'].includes(item.type))) {
+      const href = node.url;
+      if (!href || /^(?:[a-z][a-z0-9+.-]*:|#|\/)/i.test(href)) continue;
+      const relative = decodeURIComponent(href.split('#')[0]);
+      if (!relative) continue;
+      const target = path.posix.normalize(path.posix.join(path.posix.dirname(file), relative));
+      assert.ok(!target.startsWith('../') && !path.posix.isAbsolute(target), `Escaping file link: ${file} -> ${href}`);
+      await assert.doesNotReject(stat(new URL(target, root)), `Broken file link: ${file} -> ${href}`);
+    }
+  }
 });
