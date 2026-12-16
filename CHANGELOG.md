@@ -6,6 +6,8 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 ### Added
 
+- Multilingual maintenance lifecycle regression coverage for shared edits, page addition/rename/removal, safe obsolete cleanup, complete locale addition and URL migration, plus practical operator maintenance and handoff consistency guidance.
+
 - Documentation-only creation proofs for one-, two-, and five-page websites, with independently authored regression sources, complete multilingual discovery, source preservation, and representative responsive/keyboard review. No core customization or new dependency is required.
 
 - Complete copyable one-page operator example, an exact-source CLI walkthrough with failure-preservation tests, and private brief/handoff recipes. No scaffold command, runtime dependency, or core customization is required.

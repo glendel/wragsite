@@ -8,7 +8,7 @@ Website operators use the [Operator Manual](../README.md) and website-owned guid
 
 - [Alpha readiness milestone](alpha-readiness-milestone.md): execution scope and gates.
 - [Documentation migration map](documentation-migration.md): authority inventory, permanent destinations, retained sources, and removal conditions.
-- [Operator creation trials](operator-trials.md): temporary evidence for documentation-only authoring and responsive review; remove with the other scaffolding.
+- [Operator creation and maintenance trials](operator-trials.md): temporary evidence for documentation-only workflows, handoff review and bounded verification; remove with the other scaffolding.
 
 The permanent reading route is root AGENTS/README, docs/README, authoring, commands, publishing, local preview, hosting configuration, and website-owned guidance/hosting policy. The migration map identifies the older documents that still preserve implementation history or details for later review; do not treat their outdated stage descriptions as current product limits.
 

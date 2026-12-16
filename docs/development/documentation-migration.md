@@ -47,7 +47,7 @@ Paths are repository-relative. "Extract then delete" means a current operator de
 | docs/development/alpha-readiness-milestone.md | Active temporary plan; delete at final gate | Close gates in history, not a permanent operating prerequisite |
 | docs/development/documentation-migration.md | This temporary migration map; delete at final gate | Verify retained manual alone, then remove self and incoming links |
 | tests/fixtures/README.md | Contributor/test reference, isolated | Retain executable fixture context; not a public scaffold/authoring recipe |
-| docs/development/operator-trials.md | Temporary creation evidence; delete at final gate | No operator-manual dependency; executable captured fixtures remain |
+| docs/development/operator-trials.md | Temporary creation/maintenance evidence; delete at final gate | No operator-manual dependency; executable fixtures and lifecycle tests remain |
 | tests/fixtures/operator-one/AGENTS.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
 | tests/fixtures/operator-one/content/pages/index/en.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
 | tests/fixtures/operator-two/AGENTS.md | Captured synthetic operator input | Retain as test data; consumer instructions/content are not framework operating authority |
@@ -109,6 +109,12 @@ Brief/handoff recipes record uncertainty, facts/sources, actual command evidence
 Three fresh non-forked assistants completed independent one-, two-, and five-page source authoring using only permanent manual/example/schema context and synthetic briefs. All reported no forbidden reading or manual blocker; context restrictions were instructions, not an OS sandbox. Complete locales, non-English defaults, root/nested mounts, basic/section templates, shared/localized assets and both AI guides were exercised. All 83 captured source files match the originals; their generated artifacts reproduce the operator builds. Private session notes remain outside the repository. No core, dependency, example or actual consumer source/output changes were needed.
 
 Local lint and 272 tests pass; representative desktop/mobile, narrow-screen and keyboard review found no source correction necessary. Semantic Markdown labels needed the authoring assistant's own correction despite structural checks passing. Human editorial/translation approval is still pending, nested host-root robots coordination is still required, and maintenance/failure/post-removal trials remain future gates. The temporary operator-trials.md contains bounded evidence, not permanent instructions, and must be removed with this map.
+
+## Slice 4 Result
+
+Scripted lifecycle coverage and a separate fresh operator exercise verified shared facts/navigation, complete page addition, route/reference rename, removal, explicit obsolete cleanup, edited obsolete-file refusal, complete French addition with Spanish default, and deliberate origin/basePath/companion migration. A second operator found stale copied consumer AGENTS guidance despite correct private notes/configuration. The maintainer corrected the isolated consumer entry and durable publishing/handoff instructions, then repeated the affected read-only handoff review successfully. The initial defect and disclosed read-scope caveats remain in temporary operator-trials.md; success is not misrepresented as a flawless blind trial or OS-enforced isolation.
+
+Local lint and 279 tests pass; the final artifact has no stale About/Resources outputs, manual sentinels are preserved, clean/recovery plans are empty and unchanged rebuilds are verified. No core, dependency, public example or actual demo changes were needed. The permanent manual now has a maintenance matrix, explicit current-AGENTS synchronization, former-internal-link search limits, and the correct count of nine translated labels. Failure/recovery and post-removal gates remain; remove these temporary records at final decommissioning, not the durable instructions/tests.
 
 ## Final Removal Checklist
 
