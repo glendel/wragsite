@@ -77,4 +77,6 @@ Status: Work not yet verified. No approval is inferred.
 - Required guidance: repository AGENTS.md, current operator manual, selected website guidance, and accepted local brief. Do not use development backlogs as website requirements.
 ```
 
+Before handing off, reconcile the selected website's AGENTS.md with accepted current facts, pages, locales/default, URL and permission/review boundaries. Do not leave stale current instructions merely because newer values appear in private notes; label historical evidence separately. Unresolved instruction conflicts must be reported to the human, not silently resolved by a successful build.
+
 The next assistant should verify current files and inspect state again; a handoff is evidence, not a reservation or protection from concurrent edits. Changed facts/translations/content may require renewed review. There is no automatic revision-aware review invalidation, semantic impact report, or RAG service behind these notes. Ask when scope is unclear, and follow [Publishing and Maintenance](publishing.md) before writing, adopting, cleaning or recovering output.

@@ -38,6 +38,8 @@ Adding a page requires its marker and every declared locale pair, supported temp
 
 Before editing, inspect the current inventory and affected pages/locales, record the intended final map and URL/default-language decisions, and identify unrelated files to preserve. Agree separately on local build, obsolete cleanup and hosting redirects; one permission does not imply another.
 
+Keep the selected website's AGENTS.md synchronized when accepted facts, page map, languages/default, publishing URL or review/permission boundaries change. A correct private handoff must not leave the operator entry file describing an obsolete website. Keep historical evidence clearly marked as history, not competing current instructions. If authority is unclear, ask the human rather than choosing a contradictory note or inferring new permission.
+
 | Change | Source Review | Output Review |
 |---|---|---|
 | Shared fact or navigation | Every shared locale JSON; repeat the fact in page JSON/companions only where needed, with appropriate dates | Check affected pages in every locale; shared data does not automatically rewrite authored page prose |
