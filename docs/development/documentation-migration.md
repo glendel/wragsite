@@ -125,6 +125,14 @@ Local ESLint and all 295 tests pass; seven focused documentation/onboarding chec
 
 ## Final Removal Checklist
 
+### Transfer and Pre-Removal Checkpoint
+
+On 2026-12-16, reviewed the disposition rows against the implemented contracts, permanent manual, public example, independent creation/maintenance/failure exercises and executable tests. Durable operator behavior has a current destination. Added the remaining explicit framework-update safety policy to publishing guidance; contributor API details remain in code/schema/tests, not required operator reading. Consumer review facts/prompts remain website-owned. Stale contributor/private-review pointers and development-diary changelog wording are being removed with the retired sources, not archived in the default clone.
+
+A fresh independent local clone at 33be406 had no dist, private build state or installed dependencies. npm ci --offline --no-audit --no-fund installed 140 locked packages from cache; Node v24.11.1 and npm 11.6.2 on Windows passed ESLint and all 295 tests without failures/skips. No network, hosted CI, Linux result, release or production approval is inferred. A new regression deliberately fails while orphaned development Markdown remains under docs, proving the distribution check detects the condition before removal.
+
+Knowledge-transfer and pre-removal checklist items are closed. Retire the 22 listed historical/development documents and this directory after committing this checkpoint. Then verify the remaining manual, local links, protected public sources/output, clean locked-dependency clone and fresh restricted-context operator task again. Those post-removal gates are still pending at this checkpoint; do not retain this map as replacement operating authority or claim final acceptance before they pass. The committed deletion and verification history, with local evidence outside the framework checkout, will preserve closeout without another distributed milestone report.
+
 Review all extract/delete rows against the creation, maintenance and failure exercises. Move any genuinely needed runtime detail to the operator manual before removing old sources. Strip historical report/backlog pointers from every retained instruction, including contributor files and consumer data where stale references would mislead. Preserve actual private consumer facts/reviews, tests/fixtures, licensing, schema and legitimate contribution standards.
 
 Remove old scaffolding and this directory, not merely its default navigation. Remove references to removed paths from links and plain-text instructions. Repeat onboarding with the remaining manual and re-run bounded link/authority checks. No release, CI success, deployment, or editorial approval is inferred from completion of this checklist.

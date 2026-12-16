@@ -1,6 +1,6 @@
 # Milestone: Basic Website Alpha Readiness
 
-Status: Slices 0 through 5 are complete; Slice 6 is next. Created 2026-12-14.
+Status: Slices 0 through 5 are complete; Slice 6 is in progress. Knowledge-transfer and clean-baseline gates passed; removal and post-removal verification are pending. Created 2026-12-14.
 
 Audience: Framework maintainers working under explicit human authorization. This document is TEMPORARY DEVELOPMENT SCAFFOLDING, not instructions for an assistant administering a website. Website operators must not interpret this backlog as permission to implement framework features. Remove this document and its incoming links when the milestone's decommissioning gate passes; Git history preserves the plan.
 
@@ -63,7 +63,7 @@ For every existing document, record one disposition during migration: rewrite as
 | 3 | Documentation-only one-, two-, and five-page creation proofs | Complete |
 | 4 | Everyday maintenance and complete-locale lifecycle proofs | Complete |
 | 5 | Failure, recovery, and public-artifact hardening | Complete |
-| 6 | Clean-clone operator review and scaffolding removal | Planned |
+| 6 | Clean-clone operator review and scaffolding removal | In progress |
 
 ### Slice 1: Separate Documentation Roles
 
