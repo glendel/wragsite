@@ -32,7 +32,9 @@ Missing required locale data fails rather than silently falling back. Standalone
 
 The framework has no embedded assistant, database, backend form handling, deployment integration, public scaffolding command, automatic translation/impact/freshness engine, plugin system or sitemap splitting/index generation. Structural validation does not certify facts, translation quality, media decoding, CSS/JS resource graphs, remote links, accessibility or search rankings. Keep human review and hosting verification explicit. Local success is not universal platform certification or a claim of green hosted CI.
 
-Run npm run check for lint and tests. Website-specific checks express that consumer's policy and must be adapted intentionally when replacing the example, without weakening reusable validation. There is no published alpha/release announcement implied by the development package version; npm publication is disabled.
+Run npm run check for lint and tests. Website-specific checks express that consumer's policy and must be adapted intentionally when replacing the example, without weakening reusable validation.
+
+Current status: a locally verified alpha candidate for basic informational websites. Human editorial/translation review and target-host verification remain explicit requirements. No tagged or published release is implied by the development package version; npm publication is disabled.
 
 ## License and Contribution
 
