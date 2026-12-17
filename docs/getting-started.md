@@ -36,7 +36,7 @@ These are the exact files to copy, not fragments to merge blindly into the demon
 
 Links here identify example source DATA, not instructions to switch roles or build inside examples/. Once copied, adapt the selected website's AGENTS.md from accepted human facts. The fictional English page, fixed illustrative 2026-01-01 date, placeholder https://example.invalid origin, root basePath and noindex policy are for a local exercise only. They are not a real organization's facts, publication dates, production destination or approval. Use meaningful human-agreed publication dates when authoring a real site; do not assign a fresh date on every build.
 
-The empty page marker inherits basic from build configuration, not from its filename alone. All ten rendering labels are in shared copy. Page JSON and Markdown have matching title/description/language; the companion contains one H1, extra prose, a canonical HTML backlink, and public discovery links. The head/header/footer/document include the required rendered slots. CSS is declared as a shared resource; no JavaScript or external runtime asset is needed. Use [Authoring](authoring.md) for supported fields/helpers and defaults.
+The empty page marker inherits basic from build configuration, not from its filename alone. All nine rendering labels are in shared copy. Page JSON and Markdown have matching title/description/language; the companion contains one H1, extra prose, a canonical HTML backlink, and public discovery links. The head/header/footer/document include the required rendered slots. CSS is declared as a shared resource; no JavaScript or external runtime asset is needed. Use [Authoring](authoring.md) for supported fields/helpers and defaults.
 
 ## 3. Inspect, Validate, Plan, Build
 
