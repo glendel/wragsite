@@ -34,7 +34,7 @@ The framework has no embedded assistant, database, backend form handling, deploy
 
 Run npm run check for lint and tests. Website-specific checks express that consumer's policy and must be adapted intentionally when replacing the example, without weakening reusable validation.
 
-Current status: a locally verified alpha candidate for basic informational websites. Human editorial/translation review and target-host verification remain explicit requirements. No tagged or published release is implied by the development package version; npm publication is disabled.
+Current status: v0.1.0-alpha.1 metadata and release notes are prepared for basic informational websites; tagging, pushing and publication remain separate unperformed steps. Human editorial/translation review and target-host verification remain explicit requirements. A package version does not establish a published release; npm publication remains disabled.
 
 ## License and Contribution
 

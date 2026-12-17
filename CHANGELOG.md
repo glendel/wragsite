@@ -4,6 +4,10 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 ## [Unreleased]
 
+## [0.1.0-alpha.1] - Unreleased
+
+Prepared on 2026-12-17 with human-approved Alpha scope and documented limitations. Tagging, pushing and publication remain separate steps; this is not a published release date. See [release notes](RELEASE_NOTES.md).
+
 ### Added
 
 - Backward-compatible structured section items with translated title/description, declared images and optional actions; locale-aware page fragment links in navigation, footers and actions.
