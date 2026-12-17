@@ -42,6 +42,14 @@ Check HTTP/HTTPS and configured host aliases separately. A canonical HTML tag do
 
 Separate XML parsing/coverage, browser presentation, and discovery. A browser's unstyled sitemap display or a third-party checker saying "not found" does not establish a fetch or parse failure. Request the exact sitemap URL, verify content type and bytes, parse its XML, check listed URLs, and identify the checker's lookup method before changing outputs. Keep correct language alternates. Use a host-root robots declaration or explicit sitemap submission when appropriate, with host-owner approval. Preview noindex policy is intentional until production approval; passing a checker is not authorization to remove it.
 
+## Asset Caching and Versioned Sources
+
+A successful HTTP status does not prove that every client receives the current asset bytes. Inspect actual browser-selected stylesheet/script responses as well as native HTTP requests; compare decoded body hashes and response cache/encoding/variant headers with the reviewed local artifact. A cached or transformed response may differ. Confirm the cause before editing source, replacing a human-managed server file or claiming deployment failure. Record byte differences separately from decoded-image/visual equivalence.
+
+The builder does not automatically fingerprint assets. Existing file contracts support operator-managed versioned source filenames, such as `site-20261217.css` or `site-<content-hash>.css`. When changing a versioned file's bytes, choose a new name, update the corresponding build resource or page asset descriptor, and run source/rendered checks and the exact build dry-run. CSS relative URLs resolve from the emitted stylesheet directory; review those references too. Website-owned checks may enforce a selected hash convention, but it is not a generic engine requirement.
+
+Upload new assets before the HTML that references them, and retain previous assets until a reviewed cleanup/retention decision. Build reports old owned files as obsolete; it does not delete them automatically or authorize remote deletion. Cached older HTML can still reference older assets. Coordinate staging revalidation/no-store settings or narrowly scoped cache invalidation with the actual host owner; do not purge unrelated sites or infer server support from a local preview. Verify ordinary browser responses again after the authorized upload. Versioned names do not replace content/translation review or prove CDN behavior.
+
 ## Host-Root Responsibilities
 
 Only the origin-root robots.txt is authoritative for crawling. A subdirectory build emits a scoped policy artifact and W_SUBDIRECTORY_ROBOTS; the host owner must merge the appropriate path rules and sitemap reference into the existing root policy. Do not overwrite other websites' rules. See [Google's location/range specification](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec).
