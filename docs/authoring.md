@@ -77,6 +77,32 @@ Available namespaces are site.config (untranslated site facts), site.content (gl
 
 ## Assets and Discovery
 
+### Social Preview Selection
+
+A hero image is not automatically a social image. Explicitly declare a representative page image and select its key in each locale; otherwise validation reports nonblocking W_SOCIAL_IMAGE_MISSING. Do not invent an unrelated fallback or reuse a logo merely to silence the warning. A minimal addition to existing locale data is:
+
+```json
+{
+  "assets": {
+    "share": { "scope": "shared", "kind": "image", "src": "images/share.jpg", "alt": "Representative page scene", "width": 1200, "height": 630 }
+  },
+  "social": {
+    "openGraph": { "image": "share" },
+    "twitter": { "image": "share", "card": "summary_large_image" }
+  }
+}
+```
+
+These are fields to merge deliberately with the page's existing assets/content, not a complete page or permission to replace them. Localize alt text and any social title/description overrides. The same image bytes can be shared when appropriate. Twitter image/card defaults follow the selected Open Graph image if not overridden. Generated metadata includes absolute image URLs, dimensions, alt, a filename-derived MIME hint and secure_url for HTTPS; JSON-LD carries primaryImageOfPage and the authored updatedAt as dateModified. No build-time freshness date is fabricated. Unknown extensions omit the MIME hint; actual encoded bytes and remote HTTP types still need verification.
+
+For broad preview compatibility prefer a dedicated JPEG/PNG while retaining WebP/AVIF browser photography as appropriate. Other social formats remain valid but produce W_SOCIAL_IMAGE_FORMAT for explicit platform review, not a claim that every platform rejects them. A 1200x630 image is a practical starting point, not a universal rule; preserve the subject instead of cropping people to fit. [WhatsApp requirements](https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews) specify an absolute image URL, less than 600 KB, width at least 300 pixels and aspect ratio no greater than 4:1. Verify target requirements, encoded dimensions, host access and social caches; warnings do not certify preview display.
+
+### Search and AI Discovery
+
+Social previews, crawling and indexing are separate. [Google image guidance](https://developers.google.com/search/docs/appearance/google-images) describes og:image and primaryImageOfPage as preferred-image signals, not guarantees. Keep representative HTML images, truthful titles/descriptions, canonical/language metadata, sitemap and rich companions aligned. llms.txt/llms-full.txt are discovery conventions, not indexing or citation guarantees. [OpenAI crawler guidance](https://developers.openai.com/api/docs/bots) distinguishes OAI-SearchBot search access from GPTBot training preferences; no invented OpenAI-specific meta tag or implicit training consent is required here.
+
+Do not remove preview noindex or change host-root robots/firewall settings just to obtain a link preview. For approved production, deliberately review origin/basePath, canonical/authored links, HTML robots, HTTP X-Robots-Tag, the authoritative host-root robots and relevant crawler access. A subdirectory robots file is not origin-wide policy. Follow [Hosting Configuration](hosting-configuration.md) and preserve unrelated sites. Platform-generated previews, rankings and AI citations cannot be guaranteed by the builder.
+
 Declare page assets by key with scope, kind, and src. shared reads assets/shared/{src} and emits assets/{src}; localized reads assets/{locale}/{src} and emits {lowercase-locale}/assets/{src}. Public URLs receive basePath. Existing-public references must explicitly identify existing global/current-locale dist assets and remain unowned. External assets require explicit third-party HTTP(S) URLs and are not downloaded. Use portable relative ASCII filenames without hidden/traversal/device-name segments.
 
 Images need positive width/height and localized nonempty alt, or explicit decorative=true with alt="". Section/social images reference declared image keys. Intrinsic dimensions/media decoding and CSS/JS resource graphs are not automatically certified. Build resources.stylesheets/scripts use arrays of kind=file descriptors; scripts are not added unless declared. Prefer source-managed assets so a clone can reproduce output.

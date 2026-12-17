@@ -1,4 +1,5 @@
 import { publicUrl } from '../project/public-urls.js';
+import { imageMediaType } from '../project/image-types.js';
 import { escapeHtml, htmlFragment, jsonLdFragment } from './template.js';
 
 const escape = escapeHtml;
@@ -19,7 +20,7 @@ export function metadataFragment(project, page, locale, view, assets) {
     },
     {
       '@type': 'WebPage', '@id': `${route.canonicalUrl}#webpage`, url: route.canonicalUrl,
-      name: content.title, description: content.description, inLanguage: locale,
+      name: content.title, description: content.description, inLanguage: locale, dateModified: content.updatedAt,
       isPartOf: { '@id': `${publicUrl(project.config)}#website` },
       breadcrumb: { '@id': `${route.canonicalUrl}#breadcrumb` },
     },
@@ -52,6 +53,10 @@ export function metadataFragment(project, page, locale, view, assets) {
       meta('property', 'og:image:alt', ogImage.definition.alt),
       meta('property', 'og:image:width', ogImage.definition.width),
       meta('property', 'og:image:height', ogImage.definition.height));
+    const imageUrl = absolute(ogImage);
+    const mediaType = imageMediaType(imageUrl);
+    if (mediaType) tags.push(meta('property', 'og:image:type', mediaType));
+    if (imageUrl.startsWith('https:')) tags.push(meta('property', 'og:image:secure_url', imageUrl));
     graph[1].primaryImageOfPage = { '@type': 'ImageObject', url: absolute(ogImage),
       width: ogImage.definition.width, height: ogImage.definition.height };
   }

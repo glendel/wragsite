@@ -25,6 +25,31 @@ async function edit(root, file, change) {
 
 const jsonFile = 'content/pages/index/en.json';
 const markdownFile = 'content/pages/index/en.md';
+
+test('warns per locale when no explicit Open Graph image is selected without guessing one', async (t) => {
+  const { root } = await fixture(t, 'bilingual');
+  const report = await validateProject(root);
+  assert.equal(report.valid, true);
+  const warnings = report.warnings.filter(item => item.code === 'W_SOCIAL_IMAGE_MISSING');
+  assert.deepEqual(warnings.map(item => item.locale).sort(), ['en', 'es']);
+  assert.ok(warnings.every(item => item.page === 'index' && item.field === '/social/openGraph/image'));
+});
+
+test('warns about platform-dependent social formats while keeping ordinary WebP assets valid', async (t) => {
+  const { root } = await fixture(t);
+  await edit(root, jsonFile, data => {
+    data.assets = { preview: { scope: 'external', kind: 'image', src: 'https://media.example.invalid/preview.webp', alt: 'Preview', width: 1200, height: 630 } };
+    data.social = { openGraph: { image: 'preview' } };
+  });
+  const report = await validateProject(root);
+  assert.equal(report.valid, true);
+  assert.ok(report.warnings.some(item => item.code === 'W_SOCIAL_IMAGE_FORMAT'));
+  assert.ok(!report.warnings.some(item => item.code === 'W_SOCIAL_IMAGE_MISSING'));
+  await edit(root, jsonFile, data => { data.assets.preview.src = 'https://media.example.invalid/preview.JPG?version=2'; });
+  const compatible = await validateProject(root);
+  assert.equal(compatible.valid, true);
+  assert.ok(!compatible.warnings.some(item => item.code.startsWith('W_SOCIAL_IMAGE')));
+});
 async function editMarkdown(root, change) {
   const target = path.join(root, markdownFile);
   await writeFile(target, change(await readFile(target, 'utf8')));

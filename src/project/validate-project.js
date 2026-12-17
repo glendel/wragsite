@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { publicPath } from './public-urls.js';
+import { imageMediaType } from './image-types.js';
 import { ProjectLoadError } from './diagnostics.js';
 import { openProject } from './open-project.js';
 import { parseCompanion } from './markdown.js';
@@ -221,10 +222,21 @@ export async function prepareProject(websiteRoot, options = {}, { captureAssets 
       }
       const assets = await assetsFor(project, content.assets, code, issue, captureAssets);
       prepared.pageAssets.set(`${page.key}:${code}`, assets);
+      if (!content.social?.openGraph?.image) report.warnings.push({
+        code: 'W_SOCIAL_IMAGE_MISSING', file: page.sources.content[code], field: '/social/openGraph/image',
+        reason: 'No explicit Open Graph image selected. Declare a representative image and choose its asset key for link previews; no image is selected automatically.',
+        page: page.key, locale: code,
+      });
       for (const [network, social] of Object.entries(content.social ?? {})) {
         if (social.image && content.assets?.[social.image]?.kind !== 'image') {
           issue('E_ASSET_REFERENCE', `/social/${network}/image`, 'Social image must reference a declared image asset.');
         }
+        const selected = assets.find(asset => asset.key === social.image && asset.kind === 'image');
+        if (selected && !['image/jpeg', 'image/png', 'image/gif'].includes(imageMediaType(selected.href))) report.warnings.push({
+          code: 'W_SOCIAL_IMAGE_FORMAT', file: page.sources.content[code], field: `/social/${network}/image`,
+          reason: 'Social image format needs target-platform review. A dedicated JPEG/PNG (or suitable GIF) is a conservative choice; WebP may still be appropriate for browser images. Verify actual MIME, dimensions and size on hosting.',
+          page: page.key, locale: code,
+        });
       }
       for (const asset of assets) {
         if (!asset.path) continue;

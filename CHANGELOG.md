@@ -4,6 +4,11 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 ## [Unreleased]
 
+### Added
+
+- Nonblocking per-page/locale warnings for missing Open Graph image selection and social-image formats requiring platform review; no automatic image selection or indexing-policy change.
+- Social image MIME hints and HTTPS secure URLs, authored WebPage modification dates, and operator guidance separating platform previews from search/AI crawling and production approval.
+
 ## [0.1.0-alpha.1] - Unreleased
 
 Prepared on 2026-12-17 with human-approved Alpha scope and documented limitations. Tagging, pushing and publication remain separate steps; this is not a published release date. See [release notes](RELEASE_NOTES.md).

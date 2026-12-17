@@ -38,6 +38,32 @@ const rejection = (code) => (error) => {
   return true;
 };
 
+test('social image metadata carries type, HTTPS URL, dimensions, alt and authored modification date', async (t) => {
+  const { root } = await fixture(t);
+  await edit(root, 'content/pages/index/en.json', data => {
+    data.assets = { preview: { scope: 'external', kind: 'image', src: 'https://media.example.invalid/preview.JPG?v=2', alt: 'Representative scene', width: 1200, height: 630 } };
+    data.social = { openGraph: { image: 'preview' } };
+  });
+  const result = await renderProject(root);
+  const dom = nodes(result.files[0].bytes.toString('utf8'));
+  const value = (key, attribute = 'property') => attr(dom.find(node => node.tagName === 'meta' && attr(node, attribute) === key), 'content');
+  assert.equal(value('og:image:type'), 'image/jpeg');
+  assert.equal(value('og:image:secure_url'), 'https://media.example.invalid/preview.JPG?v=2');
+  assert.equal(value('og:image:width'), '1200');
+  assert.equal(value('og:image:height'), '630');
+  assert.equal(value('og:image:alt'), 'Representative scene');
+  assert.equal(value('twitter:image', 'name'), value('og:image'));
+  assert.equal(value('twitter:card', 'name'), 'summary_large_image');
+  const graph = JSON.parse(text(dom.find(node => node.tagName === 'script' && attr(node, 'type') === 'application/ld+json')))['@graph'];
+  const page = graph.find(item => item['@type'] === 'WebPage');
+  const authored = JSON.parse(await readFile(path.join(root, 'content/pages/index/en.json'), 'utf8'));
+  assert.equal(page.dateModified, authored.updatedAt);
+  assert.equal(page.primaryImageOfPage.url, value('og:image'));
+  await edit(root, 'content/pages/index/en.json', data => { data.assets.preview.src = 'http://media.example.invalid/no-extension'; });
+  const plain = nodes((await renderProject(root)).files[0].bytes.toString('utf8'));
+  assert.ok(!plain.some(node => node.tagName === 'meta' && ['og:image:type', 'og:image:secure_url'].includes(attr(node, 'property'))));
+});
+
 test('renders both layouts and locales into deterministic HTML bytes without publishing', async (t) => {
   for (const name of ['minimal', 'bilingual']) {
     const { root, directory } = await fixture(t, name);
