@@ -43,7 +43,7 @@ function resolveLinks(links, locale, file, field, pages) {
     if (!link.page) return { ...link };
     const target = pages.get(link.page);
     if (!target) fail('E_RELATIONSHIP', file, `${field}/${index}/page`, 'Navigation refers to an unknown page.', { locale });
-    return { ...link, href: target.routes[locale].path };
+    return { ...link, href: target.routes[locale].path + (link.fragment ? `#${link.fragment}` : '') };
   });
 }
 

@@ -36,7 +36,7 @@ With origin https://example.org and basePath /manual/:
 
 origin is only an HTTP(S) origin, without credentials/path/query/fragment. basePath defaults to /; otherwise use leading/trailing slashes and safe lowercase alphanumeric/kebab-case segments. It prefixes public URLs, not physical output paths. An origin override does not change basePath. See [Hosting Configuration](hosting-configuration.md).
 
-Page relationships and JSON navigation/actions use page keys to derive localized URLs. A link record has label and exactly one of page or explicit HTTP(S) href. Use page references for internal navigation; do not invent relative href syntax unsupported by the schema. Parent defaults to the nearest ancestor page, otherwise index; homepage has no parent. Unknown/self references and parent cycles fail. Every page must be reachable through HTML links from its locale homepage.
+Page relationships and JSON navigation/actions use page keys to derive localized URLs. A link record has label and exactly one of page or explicit HTTP(S) href. A page link may include fragment, a lowercase ASCII kebab-case ID without #; for example {"label":"Services","page":"index","fragment":"portfolio"}. The derived URL includes basePath and the current locale, such as /manual/en/#portfolio. fragment is not allowed with href. Actual anchor existence is checked by rendered validation, not source validation. Use page references for internal navigation; do not invent relative href syntax unsupported by the schema. Parent defaults to the nearest ancestor page, otherwise index; homepage has no parent. Unknown/self relationship references and parent cycles fail; navigation/actions may link to the current page. Every page must be reachable through HTML links from its locale homepage.
 
 x-default normally targets the page in the declared default locale. Optional homepageXDefaultUrl selects an explicitly hosting-owned homepage destination; it does not generate an extra root page or exempt ordinary links from local-target validation.
 
@@ -45,6 +45,14 @@ x-default normally targets the page in the declared default locale. Optional hom
 Localized JSON requires title, description, and an explicit real calendar updatedAt date (YYYY-MM-DD). Change dates for meaningful publication changes, not automatically at build time. Use body.paragraphs with an empty sectionOrder, or sections with an explicit nonempty sectionOrder, never both. basic defaults to body layout; landing requires sections. Custom safe template names use the same body/section distinction. Generic sections support title, paragraphs, items, actions, and an image asset key. Each ordered section must exist in every locale; extra unordered sections warn.
 
 Rendering requires all nine translated labels in shared content: skipLink, navigation, languages, markdown, llms, llmsFull, breadcrumbs, related, children. languageName controls language-selector display; summary is required. Default English copy is not silently substituted for another locale's labels.
+
+Section items may mix existing plain strings with structured objects. A structured item requires title and description, and may include image (a declared page image asset key) and action (one ordinary link record). Omit action for an informational item or an unavailable future destination; there is no fake disabled URL or automatic call to action. All copy/alt is authored in each locale's JSON. For example:
+
+```json
+{"title":"Catering","description":"Institutional meal services.","image":"catering","action":{"label":"Contact","page":"index","fragment":"contact"}}
+```
+
+rendered.items emits a semantic ul/li list. Plain strings remain text-only li elements. Structured items contain an optional declared image, h3 title, description paragraph and optional action link, in that order. All text/attributes are escaped; image alt/dimensions and action targets receive the usual validation. Style this markup in website-owned CSS; no loops, raw HTML fields or per-item templates are required. Keep meaningful section headings above item headings. A mixed string/structured list is supported, not a recommendation to mix unrelated information.
 
 Each Markdown companion begins with YAML frontmatter containing title, description, and language exactly matching its JSON identity. Optional canonical must match the derived HTML URL; no other metadata keys are accepted. Require exactly one matching H1, meaningful body prose, and an actual link back to its canonical HTML page. Companions may provide richer factual context than HTML; review consistency rather than assuming byte equality proves semantic agreement.
 

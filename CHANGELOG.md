@@ -6,6 +6,7 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 ### Added
 
+- Backward-compatible structured section items with translated title/description, declared images and optional actions; locale-aware page fragment links in navigation, footers and actions.
 - AI-operator-first authoring, command, maintenance, hosting and preview documentation; complete copyable source example and private brief/handoff recipes.
 - Node.js ESM framework with locked dependencies, ESLint, automated contract/workflow tests, MIT licensing, UTF-8/LF defaults and portable filename/import conventions.
 - Schema-validated website configuration, complete locale content, folder-derived nested pages, page relationships, inventory and inspection with source/default/derived provenance.

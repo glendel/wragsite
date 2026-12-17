@@ -206,6 +206,18 @@ export async function prepareProject(websiteRoot, options = {}, { captureAssets 
           if (action.href) contentLinks.push({ link: action, base: page.routes[code].canonicalUrl,
             field: `/sections/${key}/actions/${index}`, issue });
         }
+        for (const [index, item] of (section.items ?? []).entries()) {
+          if (typeof item === 'string') continue;
+          const field = `/sections/${key}/items/${index}`;
+          if (item.image && content.assets?.[item.image]?.kind !== 'image') {
+            issue('E_ASSET_REFERENCE', `${field}/image`, 'Item image must reference a declared image asset.');
+          }
+          if (item.action?.page && !project.pages.some((entry) => entry.key === item.action.page)) {
+            issue('E_LINK_TARGET', `${field}/action/page`, 'Action refers to an unknown page.');
+          }
+          if (item.action?.href) contentLinks.push({ link: item.action, base: page.routes[code].canonicalUrl,
+            field: `${field}/action`, issue });
+        }
       }
       const assets = await assetsFor(project, content.assets, code, issue, captureAssets);
       prepared.pageAssets.set(`${page.key}:${code}`, assets);

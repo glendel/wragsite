@@ -121,20 +121,29 @@ export function renderPreparedProject(prepared) {
       const paragraphs = (values) => raw(values.map((value) => `<p>${escape(value)}</p>`).join(''));
       rendered.body = paragraphs(page.content[code].body?.paragraphs ?? []);
       let firstImage = true;
+      const actionHtml = (action) => link(action.href ?? (project.pages.find((entry) => entry.key === action.page).routes[code].path
+        + (action.fragment ? `#${action.fragment}` : '')), action.label);
+      const imageHtml = (key) => {
+        const asset = pageAssets.find((entry) => entry.key === key);
+        if (!asset) return '';
+        const html = `<img src="${escape(asset.href)}" alt="${escape(asset.definition.alt)}" width="${asset.definition.width}" height="${asset.definition.height}" loading="${firstImage ? 'eager' : 'lazy'}" decoding="async">`;
+        firstImage = false;
+        return html;
+      };
       const sections = page.config.sectionOrder.map((key) => {
         const section = { title: '', paragraphs: [], items: [], actions: [], image: '', ...page.content[code].sections[key] };
         const source = `templates/sections/${key}.html`;
         for (const field of ['paragraphs', 'items', 'actions', 'image']) {
           if (section[field].length) slot(templates.get(source), `rendered.${field}`, source);
         }
-        const asset = pageAssets.find((entry) => entry.key === section.image);
-        const image = asset ? `<img src="${escape(asset.href)}" alt="${escape(asset.definition.alt)}" width="${asset.definition.width}" height="${asset.definition.height}" loading="${firstImage ? 'eager' : 'lazy'}" decoding="async">` : '';
-        if (asset) firstImage = false;
+        const image = imageHtml(section.image);
         const sectionContext = { ...context, section, rendered: {
           heading: raw(section.title ? `<h2>${escape(section.title)}</h2>` : ''),
           paragraphs: paragraphs(section.paragraphs),
-          items: raw(section.items.length ? `<ul>${section.items.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>` : ''),
-          actions: raw(section.actions.map((action) => link(action.href ?? project.pages.find((entry) => entry.key === action.page).routes[code].path, action.label)).join('')),
+          items: raw(section.items.length ? `<ul>${section.items.map((item) => typeof item === 'string'
+            ? `<li>${escape(item)}</li>`
+            : `<li>${imageHtml(item.image)}<h3>${escape(item.title)}</h3><p>${escape(item.description)}</p>${item.action ? actionHtml(item.action) : ''}</li>`).join('')}</ul>` : ''),
+          actions: raw(section.actions.map(actionHtml).join('')),
           image: raw(image),
         } };
         return `<section id="${key}">${template(source, sectionContext)}</section>`;
