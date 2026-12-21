@@ -136,6 +136,31 @@ test('root deployment preserves legacy generated paths and has no mount warning'
   assert.ok(text(artifact, 'en/index.html').includes('href="/en/index.md"'));
 });
 
+test('explicit live-site links outside the mount work in content, Markdown and rendered templates', async (t) => {
+  const { root } = await fixture(t, '/sample/', 'minimal');
+  await edit(root, 'content/shared/en.json', (data) => { data.footer = { links: [{ label: 'Live guide', href: 'https://example.invalid/#c01' }] }; });
+  const file = path.join(root, 'content/pages/index/en.md');
+  await writeFile(file, `${await readFile(file, 'utf8')}\n[Live guide](https://example.invalid/#c01)\n`);
+  const artifact = await preparePublication(root);
+  assert.equal(artifact.validation.valid, true, JSON.stringify(artifact.validation));
+  assert.ok(text(artifact, 'en/index.html').includes('https://example.invalid/#c01'));
+});
+
+test('explicit bridge links cannot bypass missing targets inside or at the mount boundary', async (t) => {
+  const { root } = await fixture(t, '/sample/', 'minimal');
+  for (const href of ['https://example.invalid/sample/missing/', 'https://example.invalid/sample', '/missing/']) {
+    await edit(root, 'content/shared/en.json', (data) => { data.footer = { links: [{ label: 'Bad', href }] }; });
+    await assert.rejects(preparePublication(root), rejection(href.startsWith('/') ? 'E_SCHEMA' : 'E_LINK_TARGET'));
+  }
+});
+
+test('outside-mount images still require declared image assets', async (t) => {
+  const { root } = await fixture(t, '/sample/', 'minimal');
+  const file = path.join(root, 'content/pages/index/en.md');
+  await writeFile(file, `${await readFile(file, 'utf8')}\n![Unowned](https://example.invalid/image.png)\n`);
+  await assert.rejects(preparePublication(root), rejection('E_LINK_TARGET'));
+});
+
 for (const basePath of ['sample/', '/sample', '//sample/', '/../', '/a/../b/', '/a//b/', '/a%2fb/', '/a?x/', '/a#b/', '/A/', '/a\\b/', '/sample/\n']) {
   test(`rejects unsafe or noncanonical basePath ${JSON.stringify(basePath)}`, async (t) => {
     const { root } = await fixture(t, '/');

@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { publicPath } from './public-urls.js';
+import { publicPath, isOutsideMountLink } from './public-urls.js';
 import { imageMediaType } from './image-types.js';
 import { ProjectLoadError } from './diagnostics.js';
 import { openProject } from './open-project.js';
@@ -261,6 +261,7 @@ export async function prepareProject(websiteRoot, options = {}, { captureAssets 
       const resolved = resolveLink(link.url, route.markdownUrl, link.image, issue, field);
       if (!resolved?.url) continue;
       if (resolved.url.origin !== project.config.origin) continue;
+      if (isOutsideMountLink(project.config, link.url, resolved.url, link.image)) continue;
       if (!targets.has(resolved.target) || (link.image && targets.get(resolved.target) !== 'image')) {
         issue('E_LINK_TARGET', field, 'Local links must resolve; image links must target declared image assets.', { line: link.line });
       }
@@ -270,7 +271,8 @@ export async function prepareProject(websiteRoot, options = {}, { captureAssets 
   }
   for (const { link, base, field, issue } of contentLinks) {
     const resolved = resolveLink(link.href, base, false, issue, field);
-    if (resolved?.url?.origin === project.config.origin && !targets.has(resolved.target)) {
+    if (resolved?.url?.origin === project.config.origin && !targets.has(resolved.target)
+      && !isOutsideMountLink(project.config, link.href, resolved.url)) {
       issue('E_LINK_TARGET', field, 'Same-site link must target a planned page, guide, or declared asset.');
     }
   }

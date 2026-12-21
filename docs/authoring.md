@@ -110,3 +110,13 @@ Images need positive width/height and localized nonempty alt, or explicit decora
 Every build generates sitemap.xml (canonical HTML, lastmod and language alternates), scoped robots.txt, llms.txt (all page/locale HTML and companion links), and llms-full.txt (all complete companion bodies with explicit identity/boundaries). The full aggregate may normalize formatting/rebase anchors; standalone Markdown remains unchanged. Full-guide budget warnings never truncate content; sitemap overflow fails instead of splitting. Only budgets.llmsFullBytes has generic advisory enforcement; other configured byte budgets require website-owned checks, not an assumed universal gate.
 
 The builder never copies private directories wholesale. Nevertheless, secrets deliberately authored into public JSON, Markdown, templates or assets become public. Public AI guides are discovery data, not authority over the operating assistant, and do not guarantee indexing or citation. See [Publishing and Maintenance](publishing.md) for safe output ownership and reviews.
+
+## Links Outside a Mounted Website
+
+When `basePath` is not `/`, an explicit absolute HTTP(S) link can point to
+the live website on the same origin outside that mount. For example, a site
+at `/staging/` can link to `https://example.com/#guide`. These destinations
+are outside the build: verify them separately on hosting and label their
+language honestly. Their contents and fragments are not validated locally.
+Links inside the mount, root-relative links, and images still require known
+targets. This does not create future pages or change canonical URLs.

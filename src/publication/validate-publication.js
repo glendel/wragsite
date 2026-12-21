@@ -2,7 +2,7 @@ import { Buffer } from 'node:buffer';
 import { TextDecoder } from 'node:util';
 import { DOMParser } from '@xmldom/xmldom';
 import { parse } from 'parse5';
-import { publicPath, publicUrl } from '../project/public-urls.js';
+import { publicPath, publicUrl, isOutsideMountLink } from '../project/public-urls.js';
 import { discoveryExports, publicationInventory, SITEMAP_NS, XHTML_NS } from './discovery-exports.js';
 import { markdownDocument } from './markdown-document.js';
 
@@ -190,6 +190,7 @@ export function validatePublication(prepared, artifact) {
         if (link.xDefault && value === project.config.homepageXDefaultUrl) continue;
         const targetPath = decodeURIComponent(url.pathname);
         if (/[\u0000-\u001f\\]/.test(targetPath)) throw new Error('invalid path');
+        if (isOutsideMountLink(project.config, value, url, link.image)) continue;
         const target = targets.get(targetPath);
         if (!target || (link.image && target.kind !== 'image')) {
           issue('E_OUTPUT_LINK', file, field, 'Local link must target a planned file; images must target declared image assets.');
