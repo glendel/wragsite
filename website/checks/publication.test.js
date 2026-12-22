@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
 import test from 'node:test';
@@ -55,14 +57,20 @@ test('the website stays within its explicitly declared review byte budgets', () 
   assert.equal(artifact.assets.filter((item) => item.ownership === 'external').length, 0);
 });
 
-test('the preview is explicitly nonproduction, has no client scripts, and keeps private review data out', async () => {
+test('the preview is explicitly nonproduction, has no client scripts, and keeps private review data out', async (t) => {
   assert.equal(config.origin, 'https://todoenunico.com');
   assert.equal(config.basePath, '/wragsite/');
   assert.ok(config.robots.split(',').includes('noindex'));
   assert.equal(config.crawl, 'allow');
-  const privateRecord = await readFile(new URL('../.ai/review.md', import.meta.url), 'utf8');
-  assert.ok(privateRecord.includes('WRAGSITE_PRIVATE_REVIEW_RECORD'));
-  for (const file of artifact.files) {
+  const directory = await mkdtemp(path.join(tmpdir(), 'wragsite-private-review-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const project = path.join(directory, 'website');
+  await cp(root, project, { recursive: true, filter: source => !path.relative(root, source).split(path.sep).includes('.ai') });
+  await mkdir(path.join(project, '.ai'));
+  await writeFile(path.join(project, '.ai/review.md'), '# Synthetic private review\n\nWRAGSITE_PRIVATE_REVIEW_RECORD\n');
+  const reviewed = await preparePublication(project);
+  assert.deepEqual(reviewed.files, artifact.files);
+  for (const file of reviewed.files) {
     assert.ok(!file.bytes.toString('utf8').includes('WRAGSITE_PRIVATE_REVIEW_RECORD'), file.path);
     if (file.kind !== 'html') continue;
     const tree = nodes(parse(file.bytes.toString('utf8')));

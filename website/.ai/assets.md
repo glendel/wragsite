@@ -1,9 +1,0 @@
-# Asset Provenance
-
-The final project-owned visual is assets/shared/publishing-flow.webp, 1536x1024, 21,726 bytes. It was generated with the built-in image-generation tool and encoded to WebP at quality 78 using a bundled image-processing runtime; that runtime is not a project dependency. The original generated PNG remains outside the repository. Both languages use the same conceptual image with separate authored alternative text.
-
-This illustration represents the source/validation/publication workflow. It is not a product screenshot, an official logo, a benchmark, or a representation of a separate implemented UI.
-
-## Generation Prompt
-
-Use case: stylized-concept. Asset type: restrained technical website hero background for Wragsite, a static multilingual publishing framework. Create a wide landscape editorial studio illustration of a clear document publishing workflow using physical paper and thin charcoal connectors on a very pale cool gray-white desk (#f4f7f5). Three orderly groups across the lower half: a small stack of structured source documents with tiny brace-like marks; a central flat checking/assembly tray with a subtle dark green tab; and a fan of three finished white document sheets with green, muted blue, and terracotta corner tabs. It should communicate source information becoming multilingual published documents. Top-down or almost top-down crisp orthographic composition, tactile matte paper, fine shadows, quiet technical precision. Large completely empty pale background across the upper 50 percent for HTML title overlay; keep all document objects in lower 45 percent with generous margins, no object cropped. No text, no letters, no brand marks, no gradients, no glowing effects, no orbs, no rounded card UI, no dark background, no fake screenshot. Wide 3:2 or 16:9 composition. This is a conceptual illustration, not a logo or a claim of an existing product interface.
