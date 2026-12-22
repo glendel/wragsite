@@ -52,7 +52,85 @@ Section items may mix existing plain strings with structured objects. A structur
 {"title":"Catering","description":"Institutional meal services.","image":"catering","action":{"label":"Contact","page":"index","fragment":"contact"}}
 ```
 
-rendered.items emits a semantic ul/li list. Plain strings remain text-only li elements. Structured items contain an optional declared image, h3 title, description paragraph and optional action link, in that order. All text/attributes are escaped; image alt/dimensions and action targets receive the usual validation. Style this markup in website-owned CSS; no loops, raw HTML fields or per-item templates are required. Keep meaningful section headings above item headings. A mixed string/structured list is supported, not a recommendation to mix unrelated information.
+By default, rendered.items emits a semantic ul/li list. Plain strings remain text-only li elements. Existing structured items retain their image, h3 title, description paragraph and optional action order. All text/attributes are escaped; image alt/dimensions and action targets receive the usual validation. Keep meaningful section headings above item headings. A mixed string/structured list is supported, not a recommendation to mix unrelated information.
+
+### Structured Inline Content
+
+Body/section paragraphs, structured item descriptions, item metadata and examples
+accept either an existing nonempty string or a nonempty array of typed nodes:
+
+```json
+[
+  {"type":"text","text":"Explore "},
+  {"type":"strong","children":[{"type":"text","text":"practical knowledge"}]},
+  {"type":"break"},
+  {"type":"link","link":{"label":"Read the introduction","page":"index","fragment":"introduction"}}
+]
+```
+
+Only text, strong, em, break and link nodes are supported. strong/em contain
+typed children; links contain one ordinary link record, not child nodes, so
+nested links are impossible. Text nodes may contain whitespace for word spacing.
+HTML-looking strings remain escaped text. Raw HTML, arbitrary tags/attributes,
+executable URLs and Markdown interpretation in JSON are not supported. The
+normal localized page, fragment and mounted-target checks apply at every depth.
+Titles, SEO descriptions and Markdown identity metadata remain plain strings.
+Companions remain separately authored; these nodes do not generate Markdown.
+
+### Optional Card and Link Copy
+
+Structured items additionally support eyebrow and helper strings, metadata
+(inline content), examples (an array of inline content), headingLink (a normal
+link record), and actions (an array of normal link records). headingLink supplies
+the destination while title remains the visible h3 text; its required label is
+not substituted for title. Existing action remains supported and precedes actions
+when both are present. Omitted fields emit nothing; no fake destinations are
+created. Default order is image, eyebrow, heading, description, helper, metadata,
+examples, actions. Optional copy uses item-eyebrow/item-helper/item-metadata
+classes and examples use ul.item-examples. Do not wrap a whole card in an anchor
+when it contains other links.
+
+Link records also accept optional eyebrow, description and helper strings.
+Navigation/footer links and ordinary action/inline links render these as escaped
+span elements (link-eyebrow, link-description, link-helper) inside the link.
+Keep labels concise and localize all supporting copy. These fields do not add
+new routes or a nested menu model.
+
+### Website-Owned Item Templates
+
+Structured items may declare an optional lowercase kebab-case id. Default lists
+emit it on the li; custom partials can use id="{{ item.id }}" on their own root.
+IDs are authored stable fragment targets, not derived from translated titles.
+Duplicate IDs or collisions with section IDs fail rendered publication checks.
+Omitting id preserves existing output. Do not use an ID as a substitute for a
+real destination or reuse one on more than one rendered element.
+
+When the default list shape cannot preserve an approved design, an ordered
+section may select itemTemplate, a safe kebab-case name resolving only to
+templates/items/{name}.html. The section must then use structured items only.
+rendered.items becomes the concatenation of item partials, without an automatic
+ul/li wrapper; the section template owns the surrounding layout/list. For example:
+
+```html
+<article class="resource">
+  {{ rendered.eyebrow }}
+  {{ rendered.heading }}
+  {{ rendered.description }}
+  {{ rendered.examples }}
+  {{ rendered.actions }}
+</article>
+```
+
+The item context has item, section, the usual page/site/language/derived values,
+and only these rendered fragments: image, eyebrow, heading, description, helper,
+metadata, examples, actions. Every nonempty fragment must appear exactly once;
+unused optional slots may be included and render empty. Heading and description
+are always required. Item scalar fields may be interpolated normally, with the
+same escaping/context rules. There are no loops, dynamic includes, arbitrary
+template paths or raw source fields. Templates are trusted website code, not
+content-supplied HTML. They are validated/read/captured during preparation;
+rendering uses the captured source even if the file later changes. Invalid or
+missing sources fail rather than falling back to generic markup.
 
 Each Markdown companion begins with YAML frontmatter containing title, description, and language exactly matching its JSON identity. Optional canonical must match the derived HTML URL; no other metadata keys are accepted. Require exactly one matching H1, meaningful body prose, and an actual link back to its canonical HTML page. Companions may provide richer factual context than HTML; review consistency rather than assuming byte equality proves semantic agreement.
 
@@ -69,11 +147,55 @@ Use simple dotted placeholders in normal text or supported quoted attributes. Te
 | system/header.html | rendered.navigation, rendered.languages |
 | system/footer.html | rendered.footerLinks, rendered.machineLinks, rendered.copyright |
 | pages/{template}.html | rendered.body or rendered.sections for the selected layout |
-| sections/{section-key}.html | rendered.paragraphs/items/actions/image when the corresponding field is populated |
+| sections/{section-key}.html | rendered.items/actions/image when populated; paragraphs use either the aggregate or the complete indexed slots described below |
+| items/{itemTemplate}.html (optional) | rendered.heading/description and every other populated item fragment described above |
 
-Section helpers also supply rendered.heading. The engine supplies each section wrapper and its key-derived id, breadcrumbs, and related/child links around the page. Do not duplicate section IDs or invent rendered.breadcrumbs/children/related slots. The parsed shell requires semantic HTML, one correct H1 inside main, localized skip link, header/footer, essential metadata, and the generated Markdown alternate/JSON-LD.
+Section helpers also supply rendered.heading. The engine supplies each section wrapper and its key-derived id, breadcrumbs, and related/child links around the page. Do not duplicate section IDs or invent rendered.breadcrumbs/children/related slots. The parsed shell requires semantic HTML, one correct H1 inside main, localized skip link, one global header/footer, essential metadata, and the generated Markdown alternate/JSON-LD. Contextual header/footer elements inside article, aside, main, nav, section, blockquote or figure do not count as global landmarks; quotation attribution may use a contextual footer. Do not add duplicate global landmarks or assign global banner/contentinfo roles to contextual elements.
 
 Available namespaces are site.config (untranslated site facts), site.content (global translated copy), language, page.key/config/content, derived, and rendered. Use derived.homePath, markdownPath, llmsPath, llmsFullPath, sitemapPath, basePath, siteUrl, canonicalUrl and resolved relationship URLs instead of assembling public URLs from physical output paths. Localized meta.title and social.openGraph/twitter overrides follow the schema. Generated metadata includes description, canonical, reciprocal hreflang/x-default, robots, social defaults, WebSite/WebPage/BreadcrumbList JSON-LD, and the exact Markdown companion URL; no invented business-specific claims or ratings.
+
+### Single-Action Card Links
+
+An item partial with exactly one action (and no nonempty actions array) may
+compose that action using itemAction.href and itemAction.label rather than
+rendered.actions. The href is resolved for the current locale/mount, including
+page fragments. Include each nonempty action eyebrow/description/helper field
+exactly once too, using itemAction.eyebrow/description/helper. These are escaped
+scalars, not raw fragments. For example:
+
+```html
+<a class="entry" href="{{ itemAction.href }}">
+  {{ rendered.image }}{{ rendered.heading }}{{ rendered.description }}
+  <span>{{ itemAction.label }}{{ itemAction.helper }}</span>
+</a>
+```
+
+This example requires an authored helper value and image; omit optional slots
+only when the corresponding data is absent. Ordinary populated item fragments
+remain required. Do not mix itemAction with rendered.actions or multiple
+actions. The result must contain exactly one anchor for the resolved target.
+Whole-card links cannot contain linked headings, inline links or other nested
+anchors; the normal context guards remain active. This is a simple composition
+option, not dynamic includes, expressions or permission to inject raw HTML.
+
+### Individual Section Paragraphs
+
+For authored layouts such as a quotation beside prose, a section template may
+use rendered.paragraphsByIndex.0 (a complete p element) or
+rendered.inlineParagraphsByIndex.0 (its safe inline content) instead of the
+aggregate rendered.paragraphs. Every authored paragraph index must occur exactly
+once in either form. Mixing aggregate and indexed slots, dropping a paragraph,
+or rendering an index twice fails. Indexed fragments retain the same escaping,
+link validation and raw-fragment context guards. For example:
+
+```html
+<blockquote>{{ rendered.paragraphsByIndex.0 }}<footer>Attribution</footer></blockquote>
+<div>{{ rendered.paragraphsByIndex.1 }}</div>
+```
+
+These helpers apply to section paragraphs, not body layout. They do not permit
+raw source HTML or bypass content coverage. A template may wrap an inline
+fragment in a semantic heading when its authored content calls for one.
 
 ## Assets and Discovery
 

@@ -6,8 +6,18 @@ Notable changes to Wragsite are documented here. This file follows [Keep a Chang
 
 ### Added
 
+- Safe single-action item composition for native whole-card links, with resolved locale URLs, complete copy coverage and nested-link guards.
+- Optional validated item IDs for static fragment navigation, retaining rendered duplicate-ID and target checks.
+- Safe indexed section-paragraph fragments for custom semantic layouts, with exact once-only coverage checks and unchanged aggregate rendering.
+- Backward-compatible typed inline prose, optional card/link supporting copy, examples and multiple actions, with locale-aware target validation and escaped output.
+- Captured website-owned item templates with required content slots, allowing custom card markup without raw content HTML or a template language expansion.
+
 - Nonblocking per-page/locale warnings for missing Open Graph image selection and social-image formats requiring platform review; no automatic image selection or indexing-policy change.
 - Social image MIME hints and HTTPS secure URLs, authored WebPage modification dates, and operator guidance separating platform previews from search/AI crawling and production approval.
+
+### Fixed
+
+- Document-shell validation distinguishes contextual headers/footers (including quotation attribution) from the required single global header and footer.
 
 ## [0.1.0-alpha.1] - Unreleased
 
