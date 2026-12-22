@@ -63,7 +63,13 @@ function contextAt(tree, source, token) {
   visitHtml(tree, (node) => {
     const location = node.sourceCodeLocation;
     if (node.nodeName === '#text' && location && location.startOffset <= token.start && location.endOffset >= token.end) {
-      if (!rawText.has(node.parentNode?.tagName)) result = { type: 'text', parent: node.parentNode?.tagName };
+      let ancestor = node.parentNode;
+      let inAnchor = false;
+      while (ancestor) {
+        if (ancestor.tagName === 'a') inAnchor = true;
+        ancestor = ancestor.parentNode;
+      }
+      if (!rawText.has(node.parentNode?.tagName)) result = { type: 'text', parent: node.parentNode?.tagName, inAnchor };
     }
     for (const [name, attr] of Object.entries(location?.attrs ?? {})) {
       if (attr.startOffset > token.start || attr.endOffset < token.end) continue;
@@ -102,6 +108,11 @@ export function renderTemplate(source, context, file = '<template>') {
         fail('E_TEMPLATE_CONTEXT', file, '', 'Raw fragments require a normal HTML content position.');
       }
       if (!fragments.has(value)) fail('E_TEMPLATE_RAW', file, '', 'Rendered placeholders require a framework-created fragment.');
+      if (position.inAnchor) {
+        visitHtml(parse(value.value), (node) => {
+          if (node.tagName === 'a') fail('E_TEMPLATE_CONTEXT', file, '', 'A linked fragment cannot be nested inside another anchor.');
+        });
+      }
       replacement = value.value;
     } else {
       if (!['string', 'number', 'boolean'].includes(typeof value) || (typeof value === 'number' && !Number.isFinite(value))) {

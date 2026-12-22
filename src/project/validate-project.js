@@ -52,6 +52,17 @@ async function template(root, file, issue, templates) {
   }
 }
 
+// Schemas admit links only as closed records; walk them so new inline/card fields
+// receive the same target checks as ordinary actions and navigation.
+function visitLinks(value, field, visit) {
+  if (!value || typeof value !== 'object') return;
+  if (!Array.isArray(value) && typeof value.label === 'string' && (value.page || value.href)) {
+    visit(value, field);
+    return;
+  }
+  for (const [key, child] of Object.entries(value)) visitLinks(child, `${field}/${key}`, visit);
+}
+
 async function assetsFor(project, definitions, code, issue, captureAssets, prefix = '/assets') {
   const paths = [];
   for (const [key, asset] of Object.entries(definitions ?? {})) {
@@ -184,6 +195,12 @@ export async function prepareProject(websiteRoot, options = {}, { captureAssets 
       const issue = (errorCode, field, reason, extra = {}) => report.diagnostics.push({
         code: errorCode, file: page.sources.content[code], field, reason, page: page.key, locale: code, ...extra,
       });
+      visitLinks(content, '', (link, field) => {
+        if (link.page && !project.pages.some((entry) => entry.key === link.page)) {
+          issue('E_LINK_TARGET', `${field}/page`, 'Link refers to an unknown page.');
+        }
+        if (link.href) contentLinks.push({ link, base: page.routes[code].canonicalUrl, field, issue });
+      });
       if (!validDate(content.updatedAt)) issue('E_DATE', '/updatedAt', 'updatedAt must be a real calendar date with a positive year.');
       if ((page.config.template === 'basic' && sectionLayout) || (page.config.template === 'landing' && !sectionLayout)
         || (sectionLayout ? !content.sections : !content.body)) {
@@ -193,6 +210,12 @@ export async function prepareProject(websiteRoot, options = {}, { captureAssets 
         if (!Object.hasOwn(content.sections ?? {}, key)) issue('E_SECTION', `/sections/${key}`, 'Ordered section content is required in every locale.');
       }
       for (const [key, section] of Object.entries(content.sections ?? {})) {
+        if (section.itemTemplate) {
+          await template(project.root, `templates/items/${section.itemTemplate}.html`, issue, prepared.templates);
+          if ((section.items ?? []).some((item) => typeof item === 'string')) {
+            issue('E_ITEM_TEMPLATE', `/sections/${key}/items`, 'Custom item templates require structured items.');
+          }
+        }
         if (!page.config.sectionOrder.includes(key)) report.warnings.push({
           code: 'W_UNUSED_SECTION', file: page.sources.content[code], field: `/sections/${key}`,
           reason: 'Section content is not included in sectionOrder.', page: page.key, locale: code,
@@ -200,24 +223,12 @@ export async function prepareProject(websiteRoot, options = {}, { captureAssets 
         if (section.image && content.assets?.[section.image]?.kind !== 'image') {
           issue('E_ASSET_REFERENCE', `/sections/${key}/image`, 'Section image must reference a declared image asset.');
         }
-        for (const [index, action] of (section.actions ?? []).entries()) {
-          if (action.page && !project.pages.some((item) => item.key === action.page)) {
-            issue('E_LINK_TARGET', `/sections/${key}/actions/${index}/page`, 'Action refers to an unknown page.');
-          }
-          if (action.href) contentLinks.push({ link: action, base: page.routes[code].canonicalUrl,
-            field: `/sections/${key}/actions/${index}`, issue });
-        }
         for (const [index, item] of (section.items ?? []).entries()) {
           if (typeof item === 'string') continue;
           const field = `/sections/${key}/items/${index}`;
           if (item.image && content.assets?.[item.image]?.kind !== 'image') {
             issue('E_ASSET_REFERENCE', `${field}/image`, 'Item image must reference a declared image asset.');
           }
-          if (item.action?.page && !project.pages.some((entry) => entry.key === item.action.page)) {
-            issue('E_LINK_TARGET', `${field}/action/page`, 'Action refers to an unknown page.');
-          }
-          if (item.action?.href) contentLinks.push({ link: item.action, base: page.routes[code].canonicalUrl,
-            field: `${field}/action`, issue });
         }
       }
       const assets = await assetsFor(project, content.assets, code, issue, captureAssets);

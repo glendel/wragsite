@@ -7,6 +7,7 @@ import { prepareProject } from '../project/validate-project.js';
 import { compareKeys } from '../project/discover-pages.js';
 import { escapeHtml, htmlFragment, renderTemplate, visitHtml } from './template.js';
 import { metadataFragment } from './metadata.js';
+import { inlineHtml } from './inline.js';
 
 const escape = escapeHtml;
 const raw = htmlFragment;
@@ -24,11 +25,39 @@ function slot(source, name, file, code = 'E_TEMPLATE_REQUIRED') {
   if (count !== 1) fail(code, file, '', `Template requires exactly one ${name} placeholder.`);
 }
 
+function paragraphSlots(source, length, file) {
+  const names = [...source.matchAll(/{{\s*([^}]+?)\s*}}/g)].map((match) => match[1].trim());
+  const aggregate = names.filter((name) => name === 'rendered.paragraphs').length;
+  const indexed = names.filter((name) => /^rendered\.(?:inlineParagraphsByIndex|paragraphsByIndex)\./.test(name));
+  if (aggregate === 1 && !indexed.length) return;
+  if (aggregate || indexed.length !== length || Array.from({ length }, (_, index) => index).some((index) =>
+    indexed.filter((name) => name === `rendered.paragraphsByIndex.${index}` || name === `rendered.inlineParagraphsByIndex.${index}`).length !== 1)) {
+    fail('E_TEMPLATE_REQUIRED', file, '', 'Render paragraphs once as an aggregate, or each index exactly once using wrapped or inline fragments.');
+  }
+}
+
+function itemActionSlots(source, item, file) {
+  const names = [...source.matchAll(/{{\s*([^}]+?)\s*}}/g)].map(match => match[1].trim());
+  if (!names.some(name => name.startsWith('itemAction.'))) return false;
+  if (!item.action || item.actions?.length || names.includes('rendered.actions')) {
+    fail('E_TEMPLATE_REQUIRED', file, '', 'Single-action composition requires one action and cannot mix aggregate or multiple actions.');
+  }
+  for (const field of ['href', 'label', ...['eyebrow', 'description', 'helper'].filter(key => item.action[key])]) {
+    slot(source, `itemAction.${field}`, file);
+  }
+  return true;
+}
+
 function link(href, label, extra = '') {
   return `<a href="${escape(href)}"${extra}>${escape(label)}</a>`;
 }
 function listLinks(links) {
-  return `<ul>${links.map((item) => `<li>${link(item.href, item.label ?? item.title)}</li>`).join('')}</ul>`;
+  return `<ul>${links.map((item) => `<li><a href="${escape(item.href)}">${linkCopy(item)}</a></li>`).join('')}</ul>`;
+}
+function linkCopy(item) {
+  return (item.eyebrow ? `<span class="link-eyebrow">${escape(item.eyebrow)}</span>` : '')
+    + escape(item.label ?? item.title)
+    + ['description', 'helper'].map((key) => item[key] ? `<span class="link-${key}">${escape(item[key])}</span>` : '').join('');
 }
 function relationshipLinks(label, links) {
   return raw(links.length ? `<section><h2>${escape(label)}</h2>${listLinks(links)}</section>` : '');
@@ -74,6 +103,14 @@ function assertDocument(html, page, locale, context, file) {
   const one = (tag, condition) => select(tag, condition).length === 1;
   const meta = (name) => select('meta', (node) => attribute(node, 'name')?.toLowerCase() === name);
   const inHead = (node) => node.parentNode?.tagName === 'head';
+  const globalLandmark = (node) => {
+    let ancestor = node.parentNode;
+    while (ancestor) {
+      if (['article', 'aside', 'main', 'nav', 'section', 'blockquote', 'figure'].includes(ancestor.tagName)) return false;
+      ancestor = ancestor.parentNode;
+    }
+    return true;
+  };
   const canonical = select('link', (node) => attribute(node, 'rel')?.toLowerCase().split(/\s+/).includes('canonical'));
   const heading = select('h1');
   const titles = select('title');
@@ -82,7 +119,7 @@ function assertDocument(html, page, locale, context, file) {
   while (headingParent && headingParent !== main[0]) headingParent = headingParent.parentNode;
   const valid = nodes.some((node) => node.nodeName === '#documentType' && node.name === 'html')
     && one('html', (node) => attribute(node, 'lang') === locale && attribute(node, 'dir') === context.language.direction)
-    && one('head') && one('body') && one('header') && one('footer')
+    && one('head') && one('body') && one('header', globalLandmark) && one('footer', globalLandmark)
     && main.length === 1 && attribute(main[0], 'id') === 'main' && headingParent === main[0]
     && heading.length === 1 && normalized(textOf(heading[0])) === normalized(page.content[locale].title)
     && titles.length === 1 && inHead(titles[0]) && normalized(textOf(titles[0])) === normalized(context.derived.metaTitle)
@@ -118,11 +155,13 @@ export function renderPreparedProject(prepared) {
       const pageAssets = prepared.pageAssets.get(`${page.key}:${code}`);
       const context = { ...view, rendered: {} };
       const rendered = context.rendered;
-      const paragraphs = (values) => raw(values.map((value) => `<p>${escape(value)}</p>`).join(''));
-      rendered.body = paragraphs(page.content[code].body?.paragraphs ?? []);
       let firstImage = true;
-      const actionHtml = (action) => link(action.href ?? (project.pages.find((entry) => entry.key === action.page).routes[code].path
-        + (action.fragment ? `#${action.fragment}` : '')), action.label);
+      const actionHref = (action) => action.href ?? (project.pages.find((entry) => entry.key === action.page).routes[code].path
+        + (action.fragment ? `#${action.fragment}` : ''));
+      const actionHtml = (action) => `<a href="${escape(actionHref(action))}">${linkCopy(action)}</a>`;
+      const prose = (value) => inlineHtml(value, actionHtml);
+      const paragraphs = (values) => raw(values.map((value) => `<p>${prose(value)}</p>`).join(''));
+      rendered.body = paragraphs(page.content[code].body?.paragraphs ?? []);
       const imageHtml = (key) => {
         const asset = pageAssets.find((entry) => entry.key === key);
         if (!asset) return '';
@@ -133,16 +172,49 @@ export function renderPreparedProject(prepared) {
       const sections = page.config.sectionOrder.map((key) => {
         const section = { title: '', paragraphs: [], items: [], actions: [], image: '', ...page.content[code].sections[key] };
         const source = `templates/sections/${key}.html`;
-        for (const field of ['paragraphs', 'items', 'actions', 'image']) {
+        if (section.paragraphs.length) paragraphSlots(templates.get(source), section.paragraphs.length, source);
+        for (const field of ['items', 'actions', 'image']) {
           if (section[field].length) slot(templates.get(source), `rendered.${field}`, source);
         }
         const image = imageHtml(section.image);
+        const itemHtml = (item) => {
+          if (typeof item === 'string') return `<li>${escape(item)}</li>`;
+          const heading = item.headingLink ? link(actionHref(item.headingLink), item.title) : escape(item.title);
+          const fields = {
+            image: imageHtml(item.image),
+            heading: `<h3>${heading}</h3>`,
+            description: `<p>${prose(item.description)}</p>`,
+            eyebrow: item.eyebrow ? `<p class="item-eyebrow">${escape(item.eyebrow)}</p>` : '',
+            helper: item.helper ? `<p class="item-helper">${escape(item.helper)}</p>` : '',
+            metadata: item.metadata ? `<p class="item-metadata">${prose(item.metadata)}</p>` : '',
+            examples: item.examples ? `<ul class="item-examples">${item.examples.map((value) => `<li>${prose(value)}</li>`).join('')}</ul>` : '',
+            actions: [item.action, ...(item.actions ?? [])].filter(Boolean).map(actionHtml).join(''),
+          };
+          if (section.itemTemplate) {
+            const file = `templates/items/${section.itemTemplate}.html`;
+            const composedAction = itemActionSlots(templates.get(file), item, file);
+            for (const [name, value] of Object.entries(fields)) {
+              if (value && !(name === 'actions' && composedAction)) slot(templates.get(file), `rendered.${name}`, file);
+            }
+            const html = template(file, { ...context, section, item,
+              ...(composedAction ? { itemAction: { ...item.action, href: actionHref(item.action) } } : {}),
+              rendered: Object.fromEntries(Object.entries(fields).map(([name, value]) => [name, raw(value)])) });
+            if (composedAction) {
+              let count = 0;
+              visitHtml(parse(html), node => { if (node.tagName === 'a' && attribute(node, 'href') === actionHref(item.action)) count++; });
+              if (count !== 1) fail('E_TEMPLATE_REQUIRED', file, '', 'Single-action composition must produce exactly one anchor for its resolved destination.');
+            }
+            return html;
+          }
+          return `<li${item.id ? ` id="${escape(item.id)}"` : ''}>${fields.image}${fields.eyebrow}${fields.heading}${fields.description}${fields.helper}${fields.metadata}${fields.examples}${fields.actions}</li>`;
+        };
+        const itemContent = section.items.map(itemHtml).join('');
         const sectionContext = { ...context, section, rendered: {
           heading: raw(section.title ? `<h2>${escape(section.title)}</h2>` : ''),
           paragraphs: paragraphs(section.paragraphs),
-          items: raw(section.items.length ? `<ul>${section.items.map((item) => typeof item === 'string'
-            ? `<li>${escape(item)}</li>`
-            : `<li>${imageHtml(item.image)}<h3>${escape(item.title)}</h3><p>${escape(item.description)}</p>${item.action ? actionHtml(item.action) : ''}</li>`).join('')}</ul>` : ''),
+          paragraphsByIndex: section.paragraphs.map((value) => raw(`<p>${prose(value)}</p>`)),
+          inlineParagraphsByIndex: section.paragraphs.map((value) => raw(prose(value))),
+          items: raw(section.items.length ? (section.itemTemplate ? itemContent : `<ul>${itemContent}</ul>`) : ''),
           actions: raw(section.actions.map(actionHtml).join('')),
           image: raw(image),
         } };
